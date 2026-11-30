@@ -2,10 +2,10 @@ import type { Dict } from './fr';
 
 export const en: Dict = {
     meta: {
-        homeTitle: 'Website carbon calculator: free carbon footprint test',
-        homeDescription: 'Calculate the carbon footprint of a web page or website for free: page weight measured by Google PageSpeed Insights, hosting checked by the Green Web Foundation, CO₂ estimated with the Sustainable Web Design v4 model.',
-        ogTitle: 'Website carbon calculator: CarbWeb',
-        ogDescription: 'Calculate the carbon footprint of a web page for free with the Sustainable Web Design v4 model.',
+        homeTitle: 'Website carbon calculator: CO₂ per page view | CarbWeb',
+        homeDescription: 'Free website carbon calculator: measure the CO₂ your site emits per visit in 20 seconds, get an A+ to F rating and files to fix. Sustainable Web Design model.',
+        ogTitle: 'What is the carbon footprint of your website?',
+        ogDescription: 'Measure the CO₂ per visit, get a rating from A+ to F and the fixes to make. Free, no sign-up.',
         appDescription: 'Calculate the carbon footprint of a web page for free with the Sustainable Web Design v4 model (CO2.js).',
         features: ['Carbon footprint of a page or a whole website', 'Quantified fixes', 'Google PageSpeed Insights data', 'Sustainable Web Design v4 model (CO2.js)', 'Green hosting check', 'Embeddable widget and badge'],
         notFoundTitle: 'Page not found',
@@ -191,43 +191,120 @@ export const en: Dict = {
     },
 
     home: {
-        kicker: 'Sustainable web intelligence',
-        titleA: 'The web has',
-        titleB: 'weight.',
-        intro: 'Every byte counts. Measure your website’s carbon footprint and optimise it for a greener, faster internet.',
+        kicker: 'Free calculator · made in Switzerland',
+        titleA: 'Calculate the carbon footprint',
+        titleB: 'of your website',
+        intro: 'Enter an address: in 20 seconds, CarbWeb measures the page weight, estimates the grams of CO₂ emitted on each visit, gives a rating from A+ to F and lists the files to fix to make it lighter.',
+        trust: ['Free, no sign-up', 'Sustainable Web Design v4 model', 'Google PageSpeed Insights data', 'Hosting checked by the Green Web Foundation'],
+
+        examplesTitle: 'A few real results',
+        examplesText: 'Home pages of Swiss cantonal websites, measured on mobile in the latest barometer.',
+        examplesLink: 'See the ranking of all 26 cantons →',
+
+        featuresTitle: 'What you get',
         features: [
-            { icon: '⚡️', title: 'Speed', text: 'Lighter pages load faster.' },
-            { icon: '🌱', title: 'Ecology', text: 'Less CO₂ per visit.' },
-            { icon: '📈', title: 'SEO', text: 'Google cares about speed too.' },
+            { icon: '🏷️', title: 'A rating from A+ to F', text: 'The official Sustainable Web Design rating, the same as the leading calculators use, so you can compare your website with others.' },
+            { icon: '🌍', title: 'Grams of CO₂ per visit', text: 'With the global average electricity mix, and also with Swiss electricity, which is far less carbon-intensive.' },
+            { icon: '🛠️', title: 'Quantified fixes', text: 'Images, JavaScript and CSS to optimise, file by file, with the saving in KB and the rating you would get after the fixes.' },
+            { icon: '🗂️', title: 'Whole-website analysis', text: 'Up to 15 pages picked from your sitemap, an average, the heaviest page and the fixes shared by several pages.' },
+            { icon: '🔗', title: 'A shareable report', text: 'Every analysis has its own page, with the history of measurements: handy for tracking your progress or convincing a client.' },
+            { icon: '🧩', title: 'A widget and a badge', text: 'Show your website’s rating in a corner of the screen or in the footer, updated with every analysis.' },
         ],
+
+        stepsTitle: 'How it works',
+        steps: [
+            { title: 'Google loads the page', text: 'PageSpeed Insights opens the address like a visitor on mobile or desktop and measures the weight of every file.' },
+            { title: 'CarbWeb checks the hosting', text: 'The Green Web Foundation tells whether the host uses renewable electricity.' },
+            { title: 'Weight becomes CO₂', text: 'The CO2.js library applies the Sustainable Web Design v4 model: about 0.15 g of CO₂ per megabyte transferred.' },
+        ],
+
+        guideTitle: 'The carbon footprint of a website, explained',
+        guide: [
+            {
+                title: 'What is the carbon footprint of a website?',
+                paragraphs: [
+                    'Displaying a web page uses electricity in three places: in the data centre that hosts it, on the network that carries it and on the device that displays it. Manufacturing those servers, cables and phones also has a CO₂ cost.',
+                    'The carbon footprint of a website adds up these emissions and brings them down to a single visit. It is expressed in grams of CO₂ equivalent per page view. The median mobile web page weighs 2.3 MB and emits about 0.34 g per visit; a well-optimised page gets below 0.1 g.',
+                ],
+            },
+            {
+                title: 'How is it calculated?',
+                paragraphs: [
+                    'Nobody measures the consumption of every server in the world directly: it is estimated from the volume of data transferred, the only figure that can be measured reliably for any website. That is the principle of the Sustainable Web Design model, used by most recognised calculators.',
+                    'CarbWeb has Google load the page, adds up the weight of every file (HTML, images, scripts, fonts…), then applies this model. The coefficients and limits are published in full in the [methodology](/methodologie).',
+                ],
+            },
+            {
+                title: 'Why make your website lighter?',
+                paragraphs: ['A lighter website is not just better for the climate:'],
+                list: [
+                    '**It loads faster**, especially on mobile and on an average connection.',
+                    '**It ranks better on Google**, which takes loading speed into account (Core Web Vitals).',
+                    '**It costs less** in bandwidth and hosting.',
+                    '**It strengthens your CSR / ESG reporting** with a measurable figure tracked over time.',
+                ],
+            },
+            {
+                title: 'How can you reduce your website’s carbon footprint?',
+                paragraphs: ['The biggest gains almost always come from the same places:'],
+                list: [
+                    'Convert images to **WebP or AVIF** and serve them at their display size.',
+                    'Load images and videos **only when they become visible**.',
+                    '**Remove unnecessary JavaScript** and limit third-party scripts (analytics, chat, advertising).',
+                    'Limit the number of **fonts** and weights loaded.',
+                    'Play **videos on demand** rather than autoplaying them.',
+                    'Choose a **host powered by renewable electricity**.',
+                ],
+                after: 'CarbWeb lists these fixes for your page, with the saving from each one.',
+            },
+            {
+                title: 'What about Switzerland?',
+                paragraphs: [
+                    'Swiss electricity emits about 37 g of CO₂ per kWh, compared with nearly 500 g on the global average. A website hosted and viewed in Switzerland therefore emits much less: CarbWeb shows this figure alongside the standard result.',
+                    'To put Swiss websites in context, CarbWeb publishes a [barometer of the websites of all 26 cantons](/barometre), measured with the same method.',
+                ],
+            },
+        ],
+
         barometerTitle: 'Swiss websites barometer',
         barometerText: 'The weight and carbon footprint of the official websites of all 26 cantons, measured with the same method.',
         devTitle: 'Widget, badge and API',
-        devText: 'Show your site’s rating in a corner of the screen or with a badge, or fetch the reports as JSON.',
+        devText: 'Show your website’s rating in a corner of the screen or with a badge, or fetch the reports as JSON.',
         faqTitle: 'Frequently asked questions',
         faqMore: 'The calculation and its limits are explained in detail in the [methodology](/methodologie).',
+        ctaTitle: 'Is your website too heavy?',
+        ctaText: 'CarbWeb is developed by Helveit, a web agency in Geneva. We can apply the fixes or build you a light, fast website that ranks well.',
+        ctaButton: 'Talk to Helveit',
     },
 
     faq: [
         {
             question: 'How do you calculate the carbon footprint of a website?',
-            answer: 'CarbWeb has Google PageSpeed Insights load the page to measure the weight of all its resources, checks the hosting with the Green Web Foundation, then converts the data transferred into CO₂ with the Sustainable Web Design v4 model: about 0.15 g of CO₂ per megabyte per visit.',
-        },
-        {
-            question: 'Which tool can measure a website’s environmental impact?',
-            answer: 'CarbWeb relies on Google PageSpeed Insights, the Green Web Foundation and the CO2.js library, like most well-known calculators. The result is an estimate per visit, with a rating from A+ to F on the Sustainable Web Design scale.',
+            answer: 'Enter the page address in CarbWeb. Google PageSpeed Insights loads it and measures the weight of all its resources, the Green Web Foundation checks the hosting, then the Sustainable Web Design v4 model converts the data transferred into CO₂: about 0.15 g per megabyte per visit.',
         },
         {
             question: 'How much CO₂ does an average web page emit?',
-            answer: 'The median mobile page weighs about 2.3 MB (HTTP Archive, 2024), or about 0.34 g of CO₂ per visit under the Sustainable Web Design v4 model. A light 500 KB page emits about 0.07 g.',
+            answer: 'The median mobile page weighs about 2.3 MB (HTTP Archive, 2024), or about 0.34 g of CO₂ per visit under the Sustainable Web Design v4 model. A light 500 KB page emits about 0.07 g. At 10,000 visits a month, the median page accounts for about 41 kg of CO₂ a year.',
+        },
+        {
+            question: 'What does the A+ to F rating mean?',
+            answer: 'It is the official Sustainable Web Design rating, based on the grams of CO₂ per visit: A+ up to 0.040 g, A up to 0.079 g, B up to 0.145 g, C up to 0.209 g, D up to 0.278 g, E up to 0.359 g, F above that. The median web page gets an E.',
         },
         {
             question: 'How can I reduce my website’s carbon footprint?',
-            answer: 'The most effective step is to make pages lighter: images compressed as WebP or AVIF and served at the right size, less JavaScript, fewer fonts, videos that only play on demand. A host powered by renewable electricity also cuts the data centre share.',
+            answer: 'The most effective step is to make pages lighter: images in WebP or AVIF served at the right size, lazy-loaded images, less JavaScript and fewer third-party scripts, a limited number of fonts, videos that only play on demand. A host powered by renewable electricity also cuts the data centre share.',
         },
         {
-            question: 'Is it free to calculate my website’s carbon footprint?',
-            answer: 'Yes, CarbWeb is completely free with no sign-up. You can analyse any public page, on mobile or desktop, or a whole website.',
+            question: 'Can I analyse a whole website, not just one page?',
+            answer: 'Yes. Choose “The whole site (up to 15 pages)”: CarbWeb picks up to 15 pages from your sitemap, measures them in a few minutes and calculates an average, with the heaviest page and the fixes that recur across several pages.',
+        },
+        {
+            question: 'How is it different from Website Carbon or Ecograder?',
+            answer: 'The calculation relies on the same model (Sustainable Web Design v4, via CO2.js), so the ratings are comparable. CarbWeb adds quantified fixes file by file, the rating after fixes, the figure with Swiss electricity, whole-website analysis and a report in French, German or English.',
+        },
+        {
+            question: 'Is it free?',
+            answer: 'Yes, CarbWeb is completely free with no sign-up. You can analyse any public page, on mobile or desktop, or a whole website. The code is published under the MIT licence.',
         },
     ],
 
@@ -340,7 +417,7 @@ export const en: Dict = {
     },
 
     methodology: {
-        metaTitle: 'Methodology: how CarbWeb calculates a website’s carbon footprint',
+        metaTitle: 'How website carbon emissions are calculated (SWD v4 model)',
         metaDescription: 'CarbWeb measures page weight with Google PageSpeed Insights, checks hosting with the Green Web Foundation and converts it all into CO₂ with the Sustainable Web Design v4 model (CO2.js). Formulas, coefficients and limits.',
         ogTitle: 'CarbWeb methodology',
         ogDescription: 'The Sustainable Web Design v4 model, the data used and the limits of the calculation, explained simply.',

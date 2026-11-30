@@ -2,10 +2,10 @@ import type { Dict } from './fr';
 
 export const de: Dict = {
     meta: {
-        homeTitle: 'CO2-Fussabdruck einer Website berechnen: kostenlose Analyse',
-        homeDescription: 'Berechnen Sie kostenlos den CO2-Fussabdruck einer Webseite oder Website: Seitengewicht gemessen mit Google PageSpeed Insights, Hosting geprüft durch die Green Web Foundation, CO₂ geschätzt mit dem Modell Sustainable Web Design v4.',
-        ogTitle: 'CO2-Fussabdruck einer Website berechnen: CarbWeb',
-        ogDescription: 'Berechnen Sie kostenlos den CO2-Fussabdruck einer Webseite mit dem Modell Sustainable Web Design v4.',
+        homeTitle: 'CO2-Fussabdruck einer Website berechnen | CarbWeb',
+        homeDescription: 'Kostenloser Website-CO2-Rechner: Messen Sie in 20 Sekunden den CO₂-Ausstoss pro Besuch, erhalten Sie eine Note von A+ bis F und die zu optimierenden Dateien.',
+        ogTitle: 'Wie gross ist der CO2-Fussabdruck Ihrer Website?',
+        ogDescription: 'Messen Sie den CO₂-Ausstoss pro Besuch, erhalten Sie eine Note von A+ bis F und die nötigen Korrekturen. Kostenlos, ohne Registrierung.',
         appDescription: 'Berechnen Sie kostenlos den CO2-Fussabdruck einer Webseite mit dem Modell Sustainable Web Design v4 (CO2.js).',
         features: ['CO2-Fussabdruck einer Seite oder Website', 'Bezifferte Optimierungen', 'Daten von Google PageSpeed Insights', 'Modell Sustainable Web Design v4 (CO2.js)', 'Prüfung auf grünes Hosting', 'Widget und Badge zum Einbinden'],
         notFoundTitle: 'Seite nicht gefunden',
@@ -191,43 +191,120 @@ export const de: Dict = {
     },
 
     home: {
-        kicker: 'Nachhaltige Web-Intelligenz',
-        titleA: 'Das Web hat ein',
-        titleB: 'Gewicht.',
-        intro: 'Jedes Byte zählt. Messen Sie den CO2-Fussabdruck Ihrer Website und optimieren Sie sie für ein grüneres und schnelleres Internet.',
+        kicker: 'Kostenloser Rechner · in der Schweiz entwickelt',
+        titleA: 'Berechnen Sie den CO2-Fussabdruck',
+        titleB: 'Ihrer Website',
+        intro: 'Geben Sie eine Adresse ein: In 20 Sekunden misst der Website-CO2-Rechner CarbWeb das Seitengewicht, schätzt den CO2-Ausstoss Ihrer Website pro Besuch in Gramm, vergibt eine Note von A+ bis F und listet die Dateien auf, die Sie optimieren sollten.',
+        trust: ['Kostenlos und ohne Registrierung', 'Modell Sustainable Web Design v4', 'Daten von Google PageSpeed Insights', 'Hosting geprüft durch die Green Web Foundation'],
+
+        examplesTitle: 'Einige echte Ergebnisse',
+        examplesText: 'Startseiten der Kantonswebsites, beim letzten Barometer auf dem Smartphone gemessen.',
+        examplesLink: 'Zur Rangliste der 26 Kantone →',
+
+        featuresTitle: 'Das erhalten Sie',
         features: [
-            { icon: '⚡️', title: 'Geschwindigkeit', text: 'Leichtere Seiten laden schneller.' },
-            { icon: '🌱', title: 'Ökologie', text: 'Weniger CO₂-Emissionen pro Besuch.' },
-            { icon: '📈', title: 'SEO', text: 'Auch für Google zählt die Geschwindigkeit.' },
+            { icon: '🏷️', title: 'Eine Note von A+ bis F', text: 'Die offizielle Note von Sustainable Web Design, dieselbe wie bei den führenden Rechnern, damit Sie Ihre Website mit anderen vergleichen können.' },
+            { icon: '🌍', title: 'Gramm CO₂ pro Besuch', text: 'Berechnet mit dem weltweiten Strommix und zusätzlich mit dem deutlich CO₂-ärmeren Schweizer Strom.' },
+            { icon: '🛠️', title: 'Bezifferte Optimierungen', text: 'Bilder, JavaScript und CSS zum Optimieren, Datei für Datei, mit der Einsparung in KB und der Note, die Sie nach den Korrekturen erreichen würden.' },
+            { icon: '🗂️', title: 'Analyse der ganzen Website', text: 'Bis zu 15 Seiten aus Ihrer Sitemap, ein Durchschnittswert, die schwerste Seite und die Korrekturen, die mehrere Seiten betreffen.' },
+            { icon: '🔗', title: 'Ein Bericht zum Teilen', text: 'Jede Analyse hat ihre eigene Seite mit dem Verlauf der Messungen: praktisch, um Ihre Fortschritte zu verfolgen oder einen Kunden zu überzeugen.' },
+            { icon: '🧩', title: 'Ein Widget und ein Badge', text: 'Zeigen Sie die Note Ihrer Website in einer Bildschirmecke oder in der Fusszeile an, bei jeder Analyse aktualisiert.' },
         ],
+
+        stepsTitle: 'So funktioniert es',
+        steps: [
+            { title: 'Google lädt die Seite', text: 'PageSpeed Insights öffnet die Adresse wie ein Besucher auf dem Smartphone oder Computer und misst das Gewicht jeder Datei.' },
+            { title: 'CarbWeb prüft das Hosting', text: 'Die Green Web Foundation zeigt an, ob der Hoster erneuerbaren Strom nutzt.' },
+            { title: 'Aus Gewicht wird CO₂', text: 'Die Bibliothek CO2.js wendet das Modell Sustainable Web Design v4 an: rund 0.15 g CO₂ pro übertragenem Megabyte.' },
+        ],
+
+        guideTitle: 'Der CO2-Fussabdruck einer Website, einfach erklärt',
+        guide: [
+            {
+                title: 'Was ist der CO2-Fussabdruck einer Website?',
+                paragraphs: [
+                    'Eine Webseite anzuzeigen verbraucht an drei Orten Strom: im Rechenzentrum, das sie hostet, im Netz, das sie überträgt, und auf dem Gerät, das sie anzeigt. Auch die Herstellung dieser Server, Kabel und Smartphones verursacht CO₂.',
+                    'Der CO2-Fussabdruck einer Website addiert diese Emissionen und rechnet sie auf einen Besuch um. Er wird in Gramm CO₂-Äquivalent pro Seitenaufruf angegeben. Die mobile Median-Webseite wiegt 2.3 MB und verursacht rund 0.34 g pro Besuch; eine gut optimierte Seite liegt unter 0.1 g.',
+                ],
+            },
+            {
+                title: 'Wie berechnet man den CO2-Ausstoss einer Website?',
+                paragraphs: [
+                    'Der Stromverbrauch aller Server der Welt lässt sich nicht direkt messen: Er wird anhand der übertragenen Datenmenge geschätzt, der einzigen Grösse, die sich für jede Website zuverlässig messen lässt. Das ist das Prinzip des Modells Sustainable Web Design, das die meisten anerkannten Rechner verwenden.',
+                    'CarbWeb lässt die Seite von Google laden, addiert das Gewicht aller Dateien (HTML, Bilder, Skripte, Schriften…) und wendet dann dieses Modell an. Die Koeffizienten und Grenzen im Detail sind in der [Methodik](/methodologie) veröffentlicht.',
+                ],
+            },
+            {
+                title: 'Warum sollten Sie Ihre Website schlanker machen?',
+                paragraphs: ['Eine leichtere Website ist nicht nur besser fürs Klima:'],
+                list: [
+                    '**Sie lädt schneller**, vor allem auf dem Smartphone und bei durchschnittlicher Verbindung.',
+                    '**Sie rankt besser bei Google**, das die Ladegeschwindigkeit berücksichtigt (Core Web Vitals).',
+                    '**Sie kostet weniger** an Bandbreite und Hosting.',
+                    '**Sie stärkt Ihre Nachhaltigkeitsberichterstattung (ESG)** mit einer messbaren Kennzahl, die sich über die Zeit verfolgen lässt.',
+                ],
+            },
+            {
+                title: 'Wie reduzieren Sie den CO2-Fussabdruck Ihrer Website?',
+                paragraphs: ['Die grössten Einsparungen kommen fast immer aus denselben Bereichen:'],
+                list: [
+                    'Bilder in **WebP oder AVIF** umwandeln und in ihrer Anzeigegrösse ausliefern.',
+                    'Bilder und Videos **erst laden, wenn sie sichtbar werden**.',
+                    '**Unnötiges JavaScript entfernen** und Drittanbieter-Skripte begrenzen (Statistik, Chat, Werbung).',
+                    'Die Anzahl geladener **Schriften** und Schriftschnitte begrenzen.',
+                    '**Videos erst auf Klick** starten statt automatisch abspielen.',
+                    'Einen **Hoster mit erneuerbarem Strom** wählen.',
+                ],
+                after: 'CarbWeb listet diese Korrekturen für Ihre Seite auf, jeweils mit der möglichen Einsparung.',
+            },
+            {
+                title: 'Und in der Schweiz?',
+                paragraphs: [
+                    'Schweizer Strom verursacht rund 37 g CO₂ pro kWh, gegenüber fast 500 g im weltweiten Durchschnitt. Eine in der Schweiz gehostete und aufgerufene Website verursacht also deutlich weniger: CarbWeb zeigt diesen Wert zusätzlich zum Standardergebnis an.',
+                    'Um Schweizer Websites einzuordnen, veröffentlicht CarbWeb ein [Barometer der Websites der 26 Kantone](/barometre), mit derselben Methode gemessen.',
+                ],
+            },
+        ],
+
         barometerTitle: 'Barometer der Schweizer Websites',
         barometerText: 'Gewicht und CO2-Fussabdruck der offiziellen Websites der 26 Kantone, mit derselben Methode gemessen.',
         devTitle: 'Widget, Badge und API',
         devText: 'Zeigen Sie die Note Ihrer Website in einer Bildschirmecke oder mit einem Badge an, oder rufen Sie die Berichte als JSON ab.',
         faqTitle: 'Häufige Fragen',
         faqMore: 'Die Details der Berechnung und ihre Grenzen werden in der [Methodik](/methodologie) erklärt.',
+        ctaTitle: 'Ist Ihre Website zu schwer?',
+        ctaText: 'CarbWeb wird von Helveit entwickelt, einer Webagentur in Genf. Wir können die Korrekturen umsetzen oder eine leichte, schnelle und gut auffindbare Website für Sie erstellen.',
+        ctaButton: 'Mit Helveit sprechen',
     },
 
     faq: [
         {
             question: 'Wie berechnet man den CO2-Fussabdruck einer Website?',
-            answer: 'CarbWeb lässt die Seite von Google PageSpeed Insights laden, um das Gewicht aller Ressourcen zu messen, prüft das Hosting bei der Green Web Foundation und rechnet die übertragenen Daten mit dem Modell Sustainable Web Design v4 in CO₂ um: rund 0.15 g CO₂ pro Megabyte und Besuch.',
-        },
-        {
-            question: 'Mit welchem Tool misst man die Umweltwirkung einer Website?',
-            answer: 'CarbWeb stützt sich auf Google PageSpeed Insights, die Green Web Foundation und die Bibliothek CO2.js, wie die meisten anerkannten Rechner. Das Ergebnis ist eine Schätzung pro Besuch, mit einer Note von A+ bis F nach der Skala von Sustainable Web Design.',
+            answer: 'Geben Sie die Adresse der Seite in CarbWeb ein. Google PageSpeed Insights lädt sie und misst das Gewicht aller Ressourcen, die Green Web Foundation prüft das Hosting, und das Modell Sustainable Web Design v4 rechnet die übertragenen Daten in CO₂ um: rund 0.15 g pro Megabyte und Besuch.',
         },
         {
             question: 'Wie viel CO₂ verursacht eine Webseite im Durchschnitt?',
-            answer: 'Die mobile Median-Webseite wiegt rund 2.3 MB (HTTP Archive, 2024), was nach dem Modell Sustainable Web Design v4 etwa 0.34 g CO₂ pro Besuch entspricht. Eine leichte Seite mit 500 KB verursacht rund 0.07 g.',
+            answer: 'Die mobile Median-Webseite wiegt rund 2.3 MB (HTTP Archive, 2024), was nach dem Modell Sustainable Web Design v4 etwa 0.34 g CO₂ pro Besuch entspricht. Eine leichte Seite mit 500 KB verursacht rund 0.07 g. Bei 10\'000 Besuchen pro Monat ergibt die Median-Seite rund 41 kg CO₂ pro Jahr.',
+        },
+        {
+            question: 'Was bedeutet die Note von A+ bis F?',
+            answer: 'Es ist die offizielle Note von Sustainable Web Design, berechnet aus den Gramm CO₂ pro Besuch: A+ bis 0.040 g, A bis 0.079 g, B bis 0.145 g, C bis 0.209 g, D bis 0.278 g, E bis 0.359 g, F darüber. Die Median-Webseite erhält ein E.',
         },
         {
             question: 'Wie reduziere ich den CO2-Fussabdruck meiner Website?',
-            answer: 'Am wirksamsten ist es, die Seiten schlanker zu machen: komprimierte Bilder im Format WebP oder AVIF in passender Grösse, weniger JavaScript, wenige Schriften, Videos erst auf Klick. Ein mit erneuerbarem Strom betriebener Hoster senkt zudem den Anteil der Rechenzentren.',
+            answer: 'Am wirksamsten ist es, die Seiten schlanker zu machen: Bilder im Format WebP oder AVIF in passender Grösse, verzögertes Laden der Bilder, weniger JavaScript und Drittanbieter-Skripte, wenige Schriften, Videos erst auf Klick. Ein mit erneuerbarem Strom betriebener Hoster senkt zudem den Anteil der Rechenzentren.',
         },
         {
-            question: 'Ist die Berechnung des CO2-Fussabdrucks meiner Website kostenlos?',
-            answer: 'Ja, CarbWeb ist vollständig kostenlos und ohne Registrierung. Sie können jede öffentliche Seite analysieren, mobil oder auf dem Desktop, oder eine ganze Website.',
+            question: 'Kann man eine ganze Website analysieren und nicht nur eine Seite?',
+            answer: 'Ja. Wählen Sie «Ganze Website (bis zu 15 Seiten)»: CarbWeb wählt bis zu 15 Seiten aus Ihrer Sitemap aus, misst sie in wenigen Minuten und berechnet einen Durchschnitt, mit der schwersten Seite und den Korrekturen, die auf mehreren Seiten vorkommen.',
+        },
+        {
+            question: 'Was ist der Unterschied zu Website Carbon oder Ecograder?',
+            answer: 'Die Berechnung beruht auf demselben Modell (Sustainable Web Design v4, über CO2.js), die Noten sind also vergleichbar. CarbWeb ergänzt bezifferte Korrekturen Datei für Datei, die Note nach den Korrekturen, den Wert mit Schweizer Strom, die Analyse einer ganzen Website und einen Bericht auf Deutsch, Französisch oder Englisch.',
+        },
+        {
+            question: 'Ist CarbWeb kostenlos?',
+            answer: 'Ja, CarbWeb ist vollständig kostenlos und ohne Registrierung. Sie können jede öffentliche Seite analysieren, in der Mobil- oder Desktop-Version, oder eine ganze Website. Der Code ist unter der MIT-Lizenz veröffentlicht.',
         },
     ],
 
@@ -340,7 +417,7 @@ export const de: Dict = {
     },
 
     methodology: {
-        metaTitle: 'Methodik: So berechnet CarbWeb den CO2-Fussabdruck einer Website',
+        metaTitle: 'Berechnungsmethode für den CO2-Ausstoss von Websites (SWD v4)',
         metaDescription: 'CarbWeb misst das Seitengewicht mit Google PageSpeed Insights, prüft das Hosting mit der Green Web Foundation und rechnet alles mit dem Modell Sustainable Web Design v4 (CO2.js) in CO₂ um. Formeln, Koeffizienten und Grenzen.',
         ogTitle: 'Methodik von CarbWeb',
         ogDescription: 'Das Modell Sustainable Web Design v4, die verwendeten Daten und die Grenzen der Berechnung, einfach erklärt.',
