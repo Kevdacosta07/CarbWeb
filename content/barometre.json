@@ -28,19 +28,7 @@
           "code": "AI",
           "name": "Appenzell Rhodes-Intérieures",
           "url": "https://www.ai.ch/",
-          "finalUrl": "https://www.ai.ch/",
-          "totalBytes": 10851,
-          "requests": 4,
-          "co2PerVisit": 0.001,
-          "co2PerVisitSwiss": 0.001,
-          "grade": "A+",
-          "performance": 100,
-          "isGreenHosted": true,
-          "hostedBy": "Cloudflare",
-          "potentialGrade": null,
-          "potentialSavingsBytes": 0,
-          "images": 4223,
-          "javascript": 0
+          "error": true
         },
         {
           "code": "AR",

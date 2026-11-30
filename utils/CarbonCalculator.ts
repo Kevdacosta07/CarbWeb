@@ -199,6 +199,23 @@ async function checkGreenHosting(url: string): Promise<{ green: boolean; hostedB
     }
 }
 
+// Certains sites (Cloudflare, pare-feu applicatifs) renvoient à Google une page d'erreur ou de vérification
+// au lieu du vrai contenu. Mesurer cette page donnerait un résultat faux : on refuse l'analyse.
+const BLOCK_MARKERS = ['/cdn-cgi/styles/cf.errors.css', '/cdn-cgi/challenge-platform/', '/cdn-cgi/images/cf-no-screenshot-error'];
+
+export function isBlockedPage(urls: string[], documentStatus?: number): boolean {
+    if (documentStatus && documentStatus >= 400) return true;
+    return urls.some((u) => BLOCK_MARKERS.some((m) => u.includes(m)));
+}
+
+function assertRealPage(audits: Audits): void {
+    const requests = tableItems(audits, 'network-requests');
+    const doc = requests.find((r) => String(r.resourceType).toLowerCase() === 'document');
+    if (isBlockedPage(requests.map((r) => String(r.url || '')), Number(doc?.statusCode) || undefined)) {
+        throw new Error('Le site a bloqué le robot de Google ou renvoyé une page d’erreur : la vraie page n’a pas pu être mesurée.');
+    }
+}
+
 // ---------------------------------------------------------------------------
 // Analyse complète
 // ---------------------------------------------------------------------------
@@ -207,6 +224,7 @@ export async function analyzeWebsite(url: string, strategy: Strategy = 'mobile')
     const [lhr, hosting] = await Promise.all([runPageSpeed(url, strategy), checkGreenHosting(url)]);
     const audits: Audits = lhr.audits;
 
+    assertRealPage(audits);
     const transfer = transferSizes(audits);
     const { breakdown, total } = breakdownFrom(audits);
     const totalBytes = total || [...transfer.values()].reduce((s, v) => s + v, 0);

@@ -71,7 +71,7 @@ export function CarbonAnalyzer() {
             console.error('Erreur d\'analyse:', err);
             if (err.message?.includes('Clé API')) {
                 setError('Service temporairement indisponible. Vérifiez la configuration API.');
-            } else if (err.message?.includes('Trop d')) {
+            } else if (err.message?.includes('Trop d') || err.message?.includes('bloqué le robot')) {
                 setError(err.message);
             } else if (err.message?.includes('quota') || err.message?.includes('limit')) {
                 setError('Limite API atteinte. Veuillez réessayer plus tard.');

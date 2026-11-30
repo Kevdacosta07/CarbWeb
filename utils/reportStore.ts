@@ -28,9 +28,24 @@ function fileFor(slug: string): string {
     return path.join(REPORTS_DIR, `${encodeURIComponent(slug)}.json`);
 }
 
+// Écarte les mesures faites sur une page d'erreur ou de blocage (enregistrées avant la détection).
+function isBlockedResult(result: CarbonAnalysisResult | undefined): boolean {
+    return !!result && result.largestResources.some((r) => r.url.includes('/cdn-cgi/'))
+        && result.largestResources.some((r) => /cf\.errors|cf-no-screenshot|challenge-platform/.test(r.url));
+}
+
 export async function readReport(slug: string): Promise<StoredReport | null> {
     try {
-        return JSON.parse(await fs.readFile(fileFor(slug), 'utf8')) as StoredReport;
+        const report = JSON.parse(await fs.readFile(fileFor(slug), 'utf8')) as StoredReport;
+        for (const strategy of ['mobile', 'desktop'] as Strategy[]) {
+            const result = report.latest[strategy];
+            if (result && isBlockedResult(result)) {
+                report.history = report.history.filter((h) => h.date !== result.analyzedAt);
+                delete report.latest[strategy];
+            }
+        }
+        if (!report.latest.mobile && !report.latest.desktop) return null;
+        return report;
     } catch {
         return null;
     }
