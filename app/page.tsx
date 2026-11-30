@@ -57,8 +57,8 @@ export default function Home() {
                 </Link>
                 <Link href="/developpeurs" className="group rounded-3xl p-8 border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 hover:border-emerald-500/50 transition-colors">
                     <div className="text-3xl mb-3" aria-hidden="true">🧩</div>
-                    <h2 className="text-xl font-bold mb-2 group-hover:text-emerald-600">Badge et API</h2>
-                    <p className="text-sm text-stone-600 dark:text-stone-400">Affichez la note de votre site avec un badge, ou récupérez les rapports en JSON.</p>
+                    <h2 className="text-xl font-bold mb-2 group-hover:text-emerald-600">Widget, badge et API</h2>
+                    <p className="text-sm text-stone-600 dark:text-stone-400">Affichez la note de votre site dans un coin de l’écran ou avec un badge, ou récupérez les rapports en JSON.</p>
                 </Link>
             </div>
 

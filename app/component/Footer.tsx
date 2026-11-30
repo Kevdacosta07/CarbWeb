@@ -29,7 +29,7 @@ export function Footer() {
                             Baromètre
                         </Link>
                         <Link href="/developpeurs" className="hover:text-emerald-600 dark:hover:text-emerald-500 transition-colors">
-                            Badge et API
+                            Widget et API
                         </Link>
                         <Link href="/#faq" className="hover:text-emerald-600 dark:hover:text-emerald-500 transition-colors">
                             Questions

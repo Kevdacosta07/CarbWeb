@@ -22,7 +22,7 @@ export function Navigation() {
         { href: '/', label: 'Analyseur' },
         { href: '/methodologie', label: 'Méthodologie' },
         { href: '/barometre', label: 'Baromètre' },
-        { href: '/developpeurs', label: 'Badge et API' }
+        { href: '/developpeurs', label: 'Widget et API' }
     ];
 
     return (

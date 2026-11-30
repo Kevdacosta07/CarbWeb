@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-    title: 'Badge et API : afficher et récupérer l’empreinte carbone d’une page',
+    title: 'Widget, badge et API : afficher l’empreinte carbone de votre site',
     description: 'Intégrez le badge CarbWeb à votre site, lancez une analyse ou récupérez un rapport en JSON avec l’API publique de CarbWeb.',
     alternates: { canonical: '/developpeurs' },
 };
@@ -15,9 +15,24 @@ export default function DeveloppeursPage() {
         <div className="min-h-screen bg-[#FDFCF8] dark:bg-[#0C0C0C] text-stone-900 dark:text-stone-100">
             <main className="pt-32 pb-20 px-6 max-w-4xl mx-auto space-y-10">
                 <header className="text-center mb-6">
-                    <h1 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">Badge et <span className="text-emerald-600 dark:text-emerald-500">API</span></h1>
+                    <h1 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">Widget, badge et <span className="text-emerald-600 dark:text-emerald-500">API</span></h1>
                     <p className="text-xl text-stone-600 dark:text-stone-400 max-w-2xl mx-auto">Affichez la note de votre site ou utilisez les mesures de CarbWeb dans vos propres outils. C’est gratuit et sans inscription.</p>
                 </header>
+
+                <section className={card} aria-labelledby="widget">
+                    <h2 id="widget" className="text-2xl font-bold mb-3">Le widget</h2>
+                    <p className="text-stone-600 dark:text-stone-400 mb-4">
+                        Une pastille discrète en bas à droite de votre site affiche la note et les grammes de CO₂ par visite. Un clic ouvre le détail (poids, électricité suisse, hébergement) et le lien vers le rapport. C&apos;est celle que vous voyez en bas de cette page, pour carbweb.ch.
+                    </p>
+                    <code className={code}>{`<script src="https://carbweb.ch/widget.js" data-page="exemple.ch" defer></script>`}</code>
+                    <ul className="text-sm text-stone-600 dark:text-stone-400 mt-4 space-y-2 list-disc pl-5">
+                        <li>Analysez d&apos;abord votre page sur <Link href="/" className="text-emerald-600 underline underline-offset-4">l&apos;accueil</Link> : sans rapport, le widget ne s&apos;affiche pas.</li>
+                        <li><span className="font-mono">data-page</span> : la page mesurée (par défaut, le domaine du site).</li>
+                        <li><span className="font-mono">data-position=&quot;bottom-left&quot;</span> : à gauche plutôt qu&apos;à droite.</li>
+                        <li><span className="font-mono">data-theme</span> : <span className="font-mono">auto</span> (par défaut), <span className="font-mono">light</span> ou <span className="font-mono">dark</span>.</li>
+                        <li>Le widget est isolé dans un Shadow DOM : il ne modifie pas les styles de votre site et pèse environ 7 Ko.</li>
+                    </ul>
+                </section>
 
                 <section className={card} aria-labelledby="badge">
                     <h2 id="badge" className="text-2xl font-bold mb-3">Le badge</h2>

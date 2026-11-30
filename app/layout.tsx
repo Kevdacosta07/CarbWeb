@@ -5,6 +5,7 @@ import './globals.css';
 import { faq } from './faq';
 import { Navigation } from "@/app/component/Navigation";
 import { Footer } from "@/app/component/Footer";
+import { SiteWidget } from "@/app/component/SiteWidget";
 
 const outfit = Outfit({ 
   subsets: ['latin'],
@@ -148,6 +149,7 @@ export default function RootLayout({
                 {children}
             </div>
             <Footer />
+            <SiteWidget />
         </body>
         </html>
     );

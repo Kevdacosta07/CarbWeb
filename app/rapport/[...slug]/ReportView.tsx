@@ -18,6 +18,7 @@ export function ReportView({ report, initialStrategy }: { report: StoredReport; 
 
     const reportUrl = `${SITE}/rapport/${report.slug}`;
     const badgeUrl = `${SITE}/badge/${report.slug}.svg`;
+    const widgetCode = `<script src="${SITE}/widget.js" data-page="${report.slug}" defer></script>`;
     const embed = `<a href="${reportUrl}"><img src="${badgeUrl}" alt="Empreinte carbone de ${report.slug}, mesurée par CarbWeb" height="24"></a>`;
 
     const analyze = async (target: Strategy, force: boolean) => {
@@ -105,6 +106,23 @@ export function ReportView({ report, initialStrategy }: { report: StoredReport; 
                         {copied === 'badge' ? 'Copié' : 'Copier le code'}
                     </button>
                 </div>
+            </section>
+
+            {/* Widget */}
+            <section className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-3xl p-6" aria-labelledby="widget-title">
+                <h2 id="widget-title" className="text-xl font-bold mb-2">Afficher la note sur votre site</h2>
+                <p className="text-sm text-stone-600 dark:text-stone-400 mb-4">
+                    Ajoutez cette ligne avant la fin de la balise <code className="font-mono">&lt;body&gt;</code> : une pastille avec la note apparaît en bas à droite de chaque page. Un clic ouvre le détail et le lien vers ce rapport. <strong>Aperçu en direct : regardez en bas à droite de cet écran.</strong>
+                </p>
+                <div className="flex flex-col sm:flex-row gap-3">
+                    <textarea readOnly value={widgetCode} rows={2} aria-label="Code du widget" className="flex-1 min-w-0 px-4 py-2 rounded-xl bg-stone-50 dark:bg-stone-800 font-mono text-xs" />
+                    <button type="button" onClick={() => copy(widgetCode, 'widget')} className="px-4 py-2 rounded-xl bg-stone-900 text-white dark:bg-white dark:text-stone-900 text-sm font-medium self-start">
+                        {copied === 'widget' ? 'Copié' : 'Copier le code'}
+                    </button>
+                </div>
+                <p className="text-xs text-stone-500 mt-3">
+                    Options : <span className="font-mono">data-position=&quot;bottom-left&quot;</span> pour la placer à gauche, <span className="font-mono">data-theme=&quot;light&quot;</span> ou <span className="font-mono">&quot;dark&quot;</span> pour forcer les couleurs. La note se met à jour à chaque nouvelle analyse.
+                </p>
             </section>
 
             {/* Historique */}
