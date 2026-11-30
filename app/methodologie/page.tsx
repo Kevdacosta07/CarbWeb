@@ -60,7 +60,7 @@ const limitations = [
     {
         category: 'Une moyenne mondiale de l\'électricité',
         description: 'Le calcul utilise l\'intensité carbone moyenne mondiale (494 g CO₂/kWh). Or elle varie énormément selon les pays : environ 37 g CO₂/kWh en Suisse selon les données Ember reprises par CO2.js.',
-        impact: 'Pour une page de 2,3 Mo servie et consultée en Suisse, CO2.js donne environ 0,14 g au lieu de 0,34 g, soit environ 60 % de moins. Nous gardons la moyenne mondiale pour que les résultats restent comparables d\'un site à l\'autre et avec les autres outils.',
+        impact: 'Pour une page de 2,3 Mo servie et consultée en Suisse, CO2.js donne environ 0,14 g au lieu de 0,34 g, soit environ 60 % de moins. La note et le chiffre principal utilisent la moyenne mondiale pour rester comparables avec les autres outils ; le rapport affiche aussi le chiffre calculé avec l\'électricité suisse.',
     },
     {
         category: 'Une première visite, sans cache',
@@ -202,7 +202,7 @@ export default function MethodologiePage() {
                                     </div>
                                 ))}
                                 <p className={`text-sm ${muted}`}>
-                                    CarbWeb n&apos;enregistre pas les pages analysées. Un résultat est gardé quelques heures en mémoire pour éviter de relancer la même analyse.
+                                    Chaque analyse réussie est enregistrée et publiée sur une page de rapport publique, avec l&apos;historique des mesures de la page. Une page mesurée il y a moins de 6 heures n&apos;est pas réanalysée. CarbWeb n&apos;enregistre aucune donnée sur les visiteurs qui lancent l&apos;analyse.
                                 </p>
                             </div>
                         </section>
@@ -307,6 +307,21 @@ export default function MethodologiePage() {
                                         <li>les grammes de CO₂ par visite, jusqu&apos;à 20 points, selon les mêmes seuils que la note A+ à F ;</li>
                                         <li>un hébergement vert, 10 points.</li>
                                     </ul>
+                                </div>
+                                <div className={card}>
+                                    <h3 className="text-lg font-bold mb-3">Corrections et note après corrections</h3>
+                                    <p className={`${muted} text-sm mb-4`}>
+                                        Les corrections viennent des audits de Lighthouse : livraison des images (format, compression, taille d&apos;affichage), JavaScript inutilisé, ancien ou en double, CSS inutilisé ou non minifié. Pour chaque fichier, CarbWeb retient l&apos;économie annoncée la plus élevée, sans dépasser le poids réellement transféré.
+                                    </p>
+                                    <p className={`${muted} text-sm`}>
+                                        La note « après corrections » applique le même modèle au poids obtenu une fois ces économies déduites. C&apos;est une estimation : le gain réel dépend de la façon dont les corrections sont faites.
+                                    </p>
+                                </div>
+                                <div className={card}>
+                                    <h3 className="text-lg font-bold mb-3">Chiffre suisse</h3>
+                                    <p className={`${muted} text-sm`}>
+                                        Le rapport affiche aussi l&apos;empreinte calculée avec l&apos;intensité carbone de l&apos;électricité suisse pour le centre de données, le réseau et l&apos;appareil (données Ember reprises par CO2.js). Il correspond à un site hébergé en Suisse et consulté depuis la Suisse. La part liée à la fabrication du matériel reste calculée avec la moyenne mondiale.
+                                    </p>
                                 </div>
                                 <div className={card}>
                                     <h3 className="text-lg font-bold mb-3">Projection annuelle et équivalences</h3>

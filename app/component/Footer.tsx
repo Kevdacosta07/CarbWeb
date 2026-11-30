@@ -21,9 +21,15 @@ export function Footer() {
                     </div>
 
                     {/* Links */}
-                    <div className="flex items-center gap-6 text-sm font-medium text-stone-600 dark:text-stone-400">
+                    <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-sm font-medium text-stone-600 dark:text-stone-400">
                         <Link href="/methodologie" className="hover:text-emerald-600 dark:hover:text-emerald-500 transition-colors">
                             Méthodologie
+                        </Link>
+                        <Link href="/barometre" className="hover:text-emerald-600 dark:hover:text-emerald-500 transition-colors">
+                            Baromètre
+                        </Link>
+                        <Link href="/developpeurs" className="hover:text-emerald-600 dark:hover:text-emerald-500 transition-colors">
+                            Badge et API
                         </Link>
                         <Link href="/#faq" className="hover:text-emerald-600 dark:hover:text-emerald-500 transition-colors">
                             Questions

@@ -1,17 +1,13 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { URLValidator } from '@/utils/urlValidator';
 import { AnalysisModal } from './AnalysisModal';
-import type { CarbonAnalysisResult } from '@/utils/types';
 
-interface CarbonAnalyzerProps {
-    onAnalysis: (data: CarbonAnalysisResult) => void;
-    isLoading: boolean;
-    setIsLoading: (loading: boolean) => void;
-}
-
-export function CarbonAnalyzer({ onAnalysis, isLoading, setIsLoading }: CarbonAnalyzerProps) {
+export function CarbonAnalyzer() {
+    const router = useRouter();
+    const [isLoading, setIsLoading] = useState(false);
     const [url, setUrl] = useState('');
     const [error, setError] = useState('');
     const [analysisStage, setAnalysisStage] = useState('');
@@ -27,6 +23,7 @@ export function CarbonAnalyzer({ onAnalysis, isLoading, setIsLoading }: CarbonAn
         setError('');
         setAnalysisStage('');
         setIsLoading(true);
+        let navigating = false;
 
         try {
             setAnalysisStage('Validation de l\'URL...');
@@ -62,21 +59,20 @@ export function CarbonAnalyzer({ onAnalysis, isLoading, setIsLoading }: CarbonAn
             });
             const analysisResult = await response.json();
             if (!response.ok) {
-                if (response.status === 429) throw new Error('limit');
+                if (response.status === 429) throw new Error(analysisResult?.error || 'limit');
                 throw new Error(analysisResult?.error || 'PageSpeed');
             }
 
-            const resultWithStrategy = {
-                ...analysisResult,
-                strategy: strategy
-            };
-
-            onAnalysis(resultWithStrategy);
+            setAnalysisStage('Ouverture du rapport...');
+            navigating = true;
+            router.push(`/rapport/${analysisResult.slug}${strategy === 'desktop' ? '?vue=desktop' : ''}`);
 
         } catch (err: any) {
             console.error('Erreur d\'analyse:', err);
             if (err.message?.includes('Clé API')) {
                 setError('Service temporairement indisponible. Vérifiez la configuration API.');
+            } else if (err.message?.includes('Trop d')) {
+                setError(err.message);
             } else if (err.message?.includes('quota') || err.message?.includes('limit')) {
                 setError('Limite API atteinte. Veuillez réessayer plus tard.');
             } else if (err.message?.includes('PageSpeed')) {
@@ -87,9 +83,11 @@ export function CarbonAnalyzer({ onAnalysis, isLoading, setIsLoading }: CarbonAn
                 setError(`Échec de l'analyse: ${err.message || 'Erreur inconnue'}`);
             }
         } finally {
-            setIsLoading(false);
-            setAnalysisStage('');
-            setCurrentAnalysisUrl('');
+            if (!navigating) {
+                setIsLoading(false);
+                setAnalysisStage('');
+                setCurrentAnalysisUrl('');
+            }
         }
     };
 
@@ -152,6 +150,10 @@ export function CarbonAnalyzer({ onAnalysis, isLoading, setIsLoading }: CarbonAn
                     </button>
                 </div>
             </div>
+
+            <p className="mt-4 text-center text-xs text-stone-500 dark:text-stone-400">
+                Le résultat est publié sur une page de rapport publique, que vous pourrez partager.
+            </p>
 
             {error && (
                 <div className="mt-4 text-center animate-in fade-in slide-in-from-top-2">

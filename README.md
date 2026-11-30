@@ -115,19 +115,14 @@ La clé Google PageSpeed Insights est lue côté serveur dans la variable `PAGES
 - **Monitoring** : Suivi des performances et de la disponibilité
 - **Sécurité** : HTTPS, validation des entrées, protection CSRF
 
-## 📈 Roadmap
+## 🧭 Fonctionnalités
 
-### Version actuelle (v1.0)
-- ✅ Analyse basique d'empreinte carbone
-- ✅ Interface utilisateur responsive
-- ✅ Conseils écologiques
-- ✅ Page méthodologie
-
-### Prochaines versions
-- 🔄 Analyse comparative multi-sites
-- 🔄 Historique des analyses
-- 🔄 API publique pour développeurs
-- 🔄 Intégration avec outils de monitoring
+- **Rapport public par page** : `/rapport/<domaine>[/chemin]`, avec historique des mesures (fichiers JSON dans `data/reports`, volume Docker `./data`).
+- **Corrections chiffrées** : images, JavaScript et CSS signalés par Lighthouse, avec l'économie en octets et en CO₂, et la note estimée après corrections.
+- **Chiffre suisse** : même calcul avec l'électricité suisse (CO2.js, données Ember).
+- **Badge** : `/badge/<domaine>.svg`, à intégrer avec un lien vers le rapport.
+- **API** : `POST /api/analyze`, `GET /api/rapport?url=`, `GET /api/barometre` (voir `/developpeurs`).
+- **Baromètre** : `/barometre`, sites listés dans `content/barometre-sites.json`. Le workflow « Baromètre » (lancement manuel) mesure les sites, enregistre l'édition dans `content/barometre.json`, pousse le commit et redéploie.
 
 ## 📝 Documentation
 

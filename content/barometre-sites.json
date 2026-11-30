@@ -1,0 +1,135 @@
+{
+  "title": "Sites officiels des 26 cantons",
+  "sites": [
+    {
+      "code": "AG",
+      "name": "Argovie",
+      "url": "https://www.ag.ch/"
+    },
+    {
+      "code": "AI",
+      "name": "Appenzell Rhodes-Intérieures",
+      "url": "https://www.ai.ch/"
+    },
+    {
+      "code": "AR",
+      "name": "Appenzell Rhodes-Extérieures",
+      "url": "https://ar.ch/"
+    },
+    {
+      "code": "BE",
+      "name": "Berne",
+      "url": "https://www.be.ch/de/start.html"
+    },
+    {
+      "code": "BL",
+      "name": "Bâle-Campagne",
+      "url": "https://www.baselland.ch/"
+    },
+    {
+      "code": "BS",
+      "name": "Bâle-Ville",
+      "url": "https://www.bs.ch/"
+    },
+    {
+      "code": "FR",
+      "name": "Fribourg",
+      "url": "https://www.fr.ch/"
+    },
+    {
+      "code": "GE",
+      "name": "Genève",
+      "url": "https://www.ge.ch/"
+    },
+    {
+      "code": "GL",
+      "name": "Glaris",
+      "url": "https://www.gl.ch/"
+    },
+    {
+      "code": "GR",
+      "name": "Grisons",
+      "url": "https://www.gr.ch/DE/Seiten/welcome.aspx"
+    },
+    {
+      "code": "JU",
+      "name": "Jura",
+      "url": "https://www.jura.ch/"
+    },
+    {
+      "code": "LU",
+      "name": "Lucerne",
+      "url": "https://www.lu.ch/"
+    },
+    {
+      "code": "NE",
+      "name": "Neuchâtel",
+      "url": "https://www.ne.ch/"
+    },
+    {
+      "code": "NW",
+      "name": "Nidwald",
+      "url": "https://www.nw.ch/"
+    },
+    {
+      "code": "OW",
+      "name": "Obwald",
+      "url": "https://www.ow.ch/"
+    },
+    {
+      "code": "SG",
+      "name": "Saint-Gall",
+      "url": "https://www.sg.ch/"
+    },
+    {
+      "code": "SH",
+      "name": "Schaffhouse",
+      "url": "https://sh.ch/CMS/Webseite/Kanton-Schaffhausen-1756-DE.html"
+    },
+    {
+      "code": "SO",
+      "name": "Soleure",
+      "url": "https://so.ch/"
+    },
+    {
+      "code": "SZ",
+      "name": "Schwytz",
+      "url": "https://www.sz.ch/"
+    },
+    {
+      "code": "TG",
+      "name": "Thurgovie",
+      "url": "https://www.tg.ch/"
+    },
+    {
+      "code": "TI",
+      "name": "Tessin",
+      "url": "https://www.ti.ch/"
+    },
+    {
+      "code": "UR",
+      "name": "Uri",
+      "url": "https://www.ur.ch/"
+    },
+    {
+      "code": "VD",
+      "name": "Vaud",
+      "url": "https://www.vd.ch/"
+    },
+    {
+      "code": "VS",
+      "name": "Valais",
+      "url": "https://www.vs.ch/"
+    },
+    {
+      "code": "ZG",
+      "name": "Zoug",
+      "url": "https://zg.ch/de"
+    },
+    {
+      "code": "ZH",
+      "name": "Zurich",
+      "url": "https://www.zh.ch/de.html"
+    }
+  ]
+}

@@ -21,7 +21,8 @@ export function Navigation() {
     const navItems: { href: string; label: string; external?: boolean }[] = [
         { href: '/', label: 'Analyseur' },
         { href: '/methodologie', label: 'Méthodologie' },
-        { href: '/#faq', label: 'Questions' }
+        { href: '/barometre', label: 'Baromètre' },
+        { href: '/developpeurs', label: 'Badge et API' }
     ];
 
     return (
