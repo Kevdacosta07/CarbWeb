@@ -20,5 +20,5 @@ export function proxy(request: NextRequest) {
 
 export const config = {
     // Pas pour l'API, le badge, les fichiers internes de Next.js ni les fichiers publics
-    matcher: ['/((?!api/|badge/|_next/|widget\\.js|favicon\\.ico|og-image\\.png|robots\\.txt|sitemap\\.xml).*)'],
+    matcher: ['/((?!api/|badge/|hero/|_next/|widget\\.js|favicon\\.ico|og-image\\.png|robots\\.txt|sitemap\\.xml).*)'],
 };

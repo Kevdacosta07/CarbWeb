@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import barometre from '@/content/barometre.json';
-import { CarbonAnalyzer } from '@/app/component/CarbonAnalyzer';
+import { HomeHero } from '@/app/component/HomeHero';
 import { isLocale, localePath, type Locale } from '@/i18n/config';
 import { getDict } from '@/i18n/get';
 import { Rich } from '@/i18n/Rich';
@@ -43,33 +43,10 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
     return (
         <div className="min-h-screen bg-[#FDFCF8] dark:bg-[#0C0C0C] text-stone-900 dark:text-stone-100 font-sans selection:bg-emerald-500/20">
-            <main className="relative pt-32 pb-24 px-6">
-                {/* Halo discret derrière le titre */}
-                <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.12),transparent_60%)]" />
+            <HomeHero dict={dict} />
 
+            <main className="relative pb-24 px-6">
                 <div className="relative max-w-5xl mx-auto">
-                    {/* En-tête et analyseur */}
-                    <header className="flex flex-col items-center text-center mb-12">
-                        <div className="mb-8 px-4 py-1.5 rounded-full border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/70 dark:bg-emerald-900/10 text-[11px] sm:text-xs font-semibold uppercase tracking-wider sm:tracking-widest text-emerald-700 dark:text-emerald-400">
-                            {t.kicker}
-                        </div>
-                        <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight mb-6 text-balance leading-[1.05]">
-                            {t.titleA}{' '}
-                            <span className="text-emerald-600 dark:text-emerald-500">{t.titleB}</span>
-                        </h1>
-                        <p className="text-lg md:text-xl text-stone-600 dark:text-stone-400 max-w-2xl leading-relaxed">{t.intro}</p>
-                    </header>
-
-                    <CarbonAnalyzer />
-
-                    <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-stone-500 dark:text-stone-400">
-                        {t.trust.map((item) => (
-                            <li key={item} className="flex items-center gap-2">
-                                <span aria-hidden="true" className="text-emerald-500">✓</span>{item}
-                            </li>
-                        ))}
-                    </ul>
-
                     {/* Exemples réels */}
                     {sample.length === 3 && (
                         <section className={section} aria-labelledby="examples-title">
