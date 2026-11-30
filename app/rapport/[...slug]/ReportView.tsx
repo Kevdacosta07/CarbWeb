@@ -41,6 +41,21 @@ export function ReportView({ report, initialStrategy }: { report: StoredReport; 
         }
     };
 
+    const [siteBusy, setSiteBusy] = useState(false);
+    const analyzeSite = async () => {
+        setSiteBusy(true);
+        setError('');
+        try {
+            const res = await fetch('/api/site', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: report.url }) });
+            const json = await res.json();
+            if (!res.ok) throw new Error(json.error || 'Analyse du site impossible');
+            router.push(`/rapport/site/${json.host}`);
+        } catch (e) {
+            setError(e instanceof Error ? e.message : 'Analyse du site impossible');
+            setSiteBusy(false);
+        }
+    };
+
     const copy = async (text: string, what: string) => {
         try {
             await navigator.clipboard.writeText(text);
@@ -76,6 +91,10 @@ export function ReportView({ report, initialStrategy }: { report: StoredReport; 
                     <button type="button" onClick={() => analyze(strategy, true)} disabled={busy !== null}
                         className="px-4 py-2 rounded-xl text-sm font-medium border border-stone-200 dark:border-stone-800 hover:border-emerald-500 disabled:opacity-50">
                         {busy ? 'Analyse en cours (environ 20 s)…' : 'Relancer l’analyse'}
+                    </button>
+                    <button type="button" onClick={analyzeSite} disabled={busy !== null || siteBusy}
+                        className="px-4 py-2 rounded-xl text-sm font-medium border border-stone-200 dark:border-stone-800 hover:border-emerald-500 disabled:opacity-50">
+                        {siteBusy ? 'Lancement…' : 'Analyser tout le site'}
                     </button>
                 </div>
                 {error && <p role="alert" className="mt-3 text-sm text-red-600">{error}</p>}

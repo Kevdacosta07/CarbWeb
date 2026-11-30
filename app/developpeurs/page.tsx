@@ -30,6 +30,7 @@ export default function DeveloppeursPage() {
                         <li><span className="font-mono">data-page</span> : la page mesurée (par défaut, le domaine du site).</li>
                         <li><span className="font-mono">data-position=&quot;bottom-left&quot;</span> : à gauche plutôt qu&apos;à droite.</li>
                         <li><span className="font-mono">data-theme</span> : <span className="font-mono">auto</span> (par défaut), <span className="font-mono">light</span> ou <span className="font-mono">dark</span>.</li>
+                        <li>Pour un domaine seul (<span className="font-mono">data-page=&quot;exemple.ch&quot;</span>), le widget et le badge affichent la moyenne du site si une analyse du site entier a été faite, sinon la mesure de l&apos;accueil.</li>
                         <li>Le widget est isolé dans un Shadow DOM : il ne modifie pas les styles de votre site et pèse environ 7 Ko.</li>
                     </ul>
                 </section>
@@ -58,6 +59,22 @@ Content-Type: application/json
                         <li>Une page mesurée il y a moins de 6 heures renvoie le résultat enregistré.</li>
                         <li>Limite : 10 nouvelles analyses par adresse IP toutes les 10 minutes (réponse 429 au-delà).</li>
                         <li>Chaque résultat est publié sur <span className="font-mono">/rapport/&lt;slug&gt;</span>.</li>
+                    </ul>
+                </section>
+
+                <section className={card} aria-labelledby="site-api">
+                    <h2 id="site-api" className="text-2xl font-bold mb-3">Analyser un site entier</h2>
+                    <code className={code}>{`POST https://carbweb.ch/api/site
+Content-Type: application/json
+
+{ "url": "exemple.ch" }
+
+GET https://carbweb.ch/api/site?url=exemple.ch`}</code>
+                    <ul className="text-sm text-stone-600 dark:text-stone-400 mt-4 space-y-2 list-disc pl-5">
+                        <li>Le POST lance l&apos;analyse en arrière-plan (réponse 202) : jusqu&apos;à 15 pages, en quelques minutes.</li>
+                        <li>Le GET renvoie l&apos;avancement (<span className="font-mono">status: &quot;running&quot;</span>, liste des pages) puis le résumé (<span className="font-mono">summary</span> : moyenne, médiane, note, corrections communes).</li>
+                        <li>Un même site est réanalysé au plus une fois par jour. Limite : 3 analyses de site par adresse IP et par heure.</li>
+                        <li>Le rapport est publié sur <span className="font-mono">/rapport/site/exemple.ch</span>.</li>
                     </ul>
                 </section>
 

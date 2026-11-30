@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server';
 import { readReport, slugFromSegments } from '@/utils/reportStore';
+import { readSite } from '@/utils/siteStore';
 
 // Badge SVG à intégrer : https://carbweb.ch/badge/exemple.ch.svg
 const GRADE_COLORS: Record<string, string> = {
@@ -28,11 +29,14 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
     segments[segments.length - 1] = segments[segments.length - 1].replace(/\.svg$/i, '');
     const slug = slugFromSegments(segments);
     const report = await readReport(slug);
-    const result = report?.latest.mobile ?? report?.latest.desktop;
+    const site = slug.includes('/') ? null : (await readSite(slug))?.summary;
+    const pageResult = report?.latest.mobile ?? report?.latest.desktop;
+    // Domaine seul : la moyenne du site entier est prioritaire sur la mesure de l'accueil
+    const result = site ? { co2PerVisit: site.avgCo2, grade: site.grade } : pageResult;
 
     const svg = result
         ? badge('CarbWeb', `${result.co2PerVisit.toFixed(2).replace('.', ',')} g CO₂ · ${result.grade}`, GRADE_COLORS[result.grade] || '#57534e',
-            `${slug} : ${result.co2PerVisit.toFixed(2).replace('.', ',')} g de CO₂ par visite, note ${result.grade} (CarbWeb)`)
+            `${slug} : ${result.co2PerVisit.toFixed(2).replace('.', ',')} g de CO₂ par visite${site ? ' en moyenne' : ''}, note ${result.grade} (CarbWeb)`)
         : badge('CarbWeb', 'non mesuré', '#57534e', `${slug} n'a pas encore été mesuré par CarbWeb`);
 
     return new Response(svg, {

@@ -61,3 +61,48 @@ export interface StoredReport {
     latest: Partial<Record<Strategy, CarbonAnalysisResult>>;
     history: HistoryEntry[];
 }
+
+export interface SitePage {
+    url: string;
+    slug: string;
+    status: 'pending' | 'running' | 'done' | 'error';
+    totalBytes?: number;
+    co2PerVisit?: number;
+    grade?: string;
+    error?: string;
+}
+
+export interface SharedFix {
+    url: string;
+    kind: string; // famille de correction (images, javascript, css)
+    pages: number; // nombre de pages mesurées où ce fichier est signalé
+    wastedBytes: number; // économie sur une page
+}
+
+export interface SiteSummary {
+    pagesMeasured: number;
+    avgBytes: number;
+    avgCo2: number;
+    medianCo2: number;
+    grade: string;
+    avgCo2Swiss: number;
+    heaviest: { url: string; slug: string; co2PerVisit: number; totalBytes: number };
+    lightest: { url: string; slug: string; co2PerVisit: number; totalBytes: number };
+    potentialAvgCo2: number | null;
+    potentialGrade: string | null;
+    sharedFixes: SharedFix[];
+}
+
+export interface SiteReport {
+    host: string;
+    home: string;
+    status: 'running' | 'done' | 'error';
+    source: 'sitemap' | 'liens' | 'accueil';
+    startedAt: string;
+    finishedAt?: string;
+    isGreenHosted?: boolean;
+    hostedBy?: string;
+    pages: SitePage[];
+    summary?: SiteSummary;
+    error?: string;
+}

@@ -13,6 +13,7 @@ export function CarbonAnalyzer() {
     const [analysisStage, setAnalysisStage] = useState('');
     const [currentAnalysisUrl, setCurrentAnalysisUrl] = useState('');
     const [strategy, setStrategy] = useState<'mobile' | 'desktop'>('mobile');
+    const [scope, setScope] = useState<'page' | 'site'>('page');
 
     const analyzeWebsite = async () => {
         if (!url.trim()) {
@@ -50,6 +51,21 @@ export function CarbonAnalyzer() {
                 return;
             }
 
+            if (scope === 'site') {
+                setAnalysisStage('Recherche des pages du site...');
+                const siteRes = await fetch('/api/site', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: normalizedUrl })
+                });
+                const siteJson = await siteRes.json();
+                if (!siteRes.ok) throw new Error(siteJson?.error || 'Analyse du site impossible');
+                setAnalysisStage('Ouverture du rapport du site...');
+                navigating = true;
+                router.push(`/rapport/site/${siteJson.host}`);
+                return;
+            }
+
             setAnalysisStage(`Analyse des performances ${strategy === 'mobile' ? 'mobiles' : 'bureau'} et de l'hébergement...`);
 
             const response = await fetch('/api/analyze', {
@@ -71,7 +87,7 @@ export function CarbonAnalyzer() {
             console.error('Erreur d\'analyse:', err);
             if (err.message?.includes('Clé API')) {
                 setError('Service temporairement indisponible. Vérifiez la configuration API.');
-            } else if (err.message?.includes('Trop d') || err.message?.includes('bloqué le robot')) {
+            } else if (err.message?.includes('Trop d') || err.message?.includes('bloqué le robot') || err.message?.includes('site')) {
                 setError(err.message);
             } else if (err.message?.includes('quota') || err.message?.includes('limit')) {
                 setError('Limite API atteinte. Veuillez réessayer plus tard.');
@@ -105,6 +121,22 @@ export function CarbonAnalyzer() {
                 url={currentAnalysisUrl}
             />
 
+            <div role="radiogroup" aria-label="Que mesurer ?" className="flex justify-center gap-2 mb-4">
+                {([['page', 'Une page'], ['site', 'Tout le site (jusqu’à 15 pages)']] as const).map(([value, label]) => (
+                    <button
+                        key={value}
+                        type="button"
+                        role="radio"
+                        aria-checked={scope === value}
+                        onClick={() => setScope(value)}
+                        disabled={isLoading}
+                        className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-colors ${scope === value ? 'bg-stone-900 text-white border-stone-900 dark:bg-white dark:text-stone-900 dark:border-white' : 'border-stone-200 dark:border-stone-800 text-stone-500 hover:text-stone-900 dark:hover:text-white'}`}
+                    >
+                        {label}
+                    </button>
+                ))}
+            </div>
+
             <div className="relative group">
                 {/* Glow effect */}
                 <div className="absolute -inset-1 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition duration-500"></div>
@@ -112,7 +144,7 @@ export function CarbonAnalyzer() {
                 <div className="relative bg-white dark:bg-stone-900 rounded-2xl shadow-2xl shadow-stone-200/50 dark:shadow-black/50 border border-stone-200 dark:border-stone-800 p-2 flex flex-col sm:flex-row items-center gap-2">
                     
                     {/* Strategy Selector */}
-                    <div className="flex p-1 bg-stone-100 dark:bg-stone-800 rounded-xl shrink-0">
+                    <div className={`p-1 bg-stone-100 dark:bg-stone-800 rounded-xl shrink-0 ${scope === 'site' ? 'hidden' : 'flex'}`}>
                         <button
                             onClick={() => setStrategy('mobile')}
                             className={`p-2 rounded-lg transition-all ${strategy === 'mobile' ? 'bg-white dark:bg-stone-700 shadow-sm text-stone-900 dark:text-white' : 'text-stone-400 hover:text-stone-600'}`}
@@ -152,7 +184,9 @@ export function CarbonAnalyzer() {
             </div>
 
             <p className="mt-4 text-center text-xs text-stone-500 dark:text-stone-400">
-                Le résultat est publié sur une page de rapport publique, que vous pourrez partager.
+                {scope === 'site'
+                    ? 'CarbWeb choisit jusqu’à 15 pages dans le plan du site et les mesure sur mobile, en quelques minutes. Le résultat est publié sur une page de rapport publique.'
+                    : 'Le résultat est publié sur une page de rapport publique, que vous pourrez partager.'}
             </p>
 
             {error && (

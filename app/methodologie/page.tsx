@@ -22,6 +22,7 @@ const sections: NavSection[] = [
     { id: 'calculations', title: 'Le calcul', icon: '🧮' },
     { id: 'rating', title: 'La note A+ à F', icon: '🏷️' },
     { id: 'score', title: 'Score et projections', icon: '📈' },
+    { id: 'site', title: 'Analyse d’un site', icon: '🗂️' },
     { id: 'limitations', title: 'Limites', icon: '⚠️' },
     { id: 'bibliography', title: 'Sources', icon: '📚' },
 ];
@@ -332,6 +333,28 @@ export default function MethodologiePage() {
                                         Les équivalences (arbres, kilomètres en voiture, smartphones) reposent sur des ordres de grandeur courants : 22 kg de CO₂ absorbés par un arbre et par an, 180 g par kilomètre en voiture, 85 kg pour fabriquer un smartphone. Elles servent à se représenter un chiffre, pas à le mesurer.
                                     </p>
                                 </div>
+                            </div>
+                        </section>
+
+                        {/* Analyse d'un site */}
+                        <section id="site" className="scroll-mt-32">
+                            <h2 className={h2}><span aria-hidden="true" className="text-4xl">🗂️</span> Analyse d&apos;un site entier</h2>
+                            <div className={card}>
+                                <p className={`${muted} mb-4`}>
+                                    CarbWeb ne mesure pas toutes les pages d&apos;un site : la plupart se ressemblent, et chaque mesure prend 15 à 40 secondes. Il choisit un échantillon d&apos;au plus 15 pages :
+                                </p>
+                                <ul className={`${muted} text-sm space-y-2 list-disc pl-5 mb-4`}>
+                                    <li>les adresses viennent du plan du site (<span className="font-mono">sitemap.xml</span>, annoncé dans <span className="font-mono">robots.txt</span>), ou à défaut des liens de la page d&apos;accueil ;</li>
+                                    <li>l&apos;accueil est toujours mesuré, puis une page de chaque section (/services, /blog…) à tour de rôle, en privilégiant les pages principales ;</li>
+                                    <li>les fichiers (PDF, images), les pages de connexion, de panier ou de recherche sont écartés ;</li>
+                                    <li>chaque page est mesurée sur mobile avec la même méthode qu&apos;une analyse simple. Une page mesurée depuis moins de 24 heures n&apos;est pas remesurée.</li>
+                                </ul>
+                                <p className={`${muted} text-sm mb-4`}>
+                                    La <strong>moyenne</strong> donne le même poids à chaque page mesurée. La note du site est celle qui correspond au poids moyen d&apos;une page. Le rapport indique aussi la médiane, la page la plus lourde et la plus légère, et les fichiers à corriger qui reviennent sur plusieurs pages.
+                                </p>
+                                <p className={`${muted} text-sm`}>
+                                    Limite : une moyenne pondérée par le trafic réel serait plus juste, puisque l&apos;accueil est souvent bien plus visité qu&apos;une page profonde. Il faudrait pour cela accéder aux statistiques du site.
+                                </p>
                             </div>
                         </section>
 

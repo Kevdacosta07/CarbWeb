@@ -23,10 +23,18 @@
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
     function render(report, position, theme) {
+        var site = report.site;
         var r = report.latest && (report.latest.mobile || report.latest.desktop);
+        if (site) {
+            // Moyenne du site entier : prioritaire sur la mesure d'une seule page
+            r = {
+                grade: site.grade, co2PerVisit: site.avgCo2, totalBytes: site.avgBytes,
+                co2PerVisitSwiss: site.avgCo2Swiss, isGreenHosted: site.isGreenHosted
+            };
+        }
         if (!r) return;
         var color = COLORS[r.grade] || '#57534e';
-        var reportUrl = ORIGIN + '/rapport/' + report.slug;
+        var reportUrl = ORIGIN + (site ? '/rapport/site/' + site.host : '/rapport/' + report.slug);
         var dark = theme === 'dark' || (theme === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
         var bg = dark ? '#1c1917' : '#ffffff', fg = dark ? '#fafaf9' : '#1c1917', muted = dark ? '#a8a29e' : '#57534e', line = dark ? '#44403c' : '#e7e5e4';
 
@@ -53,10 +61,10 @@
             'li{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid ' + line + '}' +
             '</style>' +
             '<div class="card" id="card" role="dialog" aria-label="Empreinte carbone de cette page" hidden>' +
-            '<div class="muted">Empreinte carbone de ' + esc(report.slug) + '</div>' +
+            '<div class="muted">Empreinte carbone de ' + esc(report.slug) + (site ? ' · moyenne de ' + site.pagesMeasured + ' pages' : '') + '</div>' +
             '<div class="big"><b>' + esc(r.grade) + '</b><span>' + grams(r.co2PerVisit) + ' de CO₂ par visite</span></div>' +
             '<ul>' +
-            '<li><span class="muted">Poids de la page</span><span>' + mb(r.totalBytes) + '</span></li>' +
+            '<li><span class="muted">' + (site ? 'Poids moyen d’une page' : 'Poids de la page') + '</span><span>' + mb(r.totalBytes) + '</span></li>' +
             '<li><span class="muted">Électricité suisse</span><span>' + grams(r.co2PerVisitSwiss) + '</span></li>' +
             '<li><span class="muted">Hébergement vert</span><span>' + (r.isGreenHosted ? 'Oui' : 'Non') + '</span></li>' +
             '</ul>' +

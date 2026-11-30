@@ -122,6 +122,7 @@ La clé Google PageSpeed Insights est lue côté serveur dans la variable `PAGES
 - **Chiffre suisse** : même calcul avec l'électricité suisse (CO2.js, données Ember).
 - **Badge** : `/badge/<domaine>.svg`, à intégrer avec un lien vers le rapport.
 - **API** : `POST /api/analyze`, `GET /api/rapport?url=`, `GET /api/barometre` (voir `/developpeurs`).
+- **Analyse d'un site entier** : `/api/site` choisit jusqu'à 15 pages (plan du site et liens de l'accueil, protection SSRF), les mesure en arrière-plan et publie `/rapport/site/<domaine>` avec moyenne, médiane, note et corrections communes. Le widget et le badge d'un domaine affichent cette moyenne quand elle existe.
 - **Baromètre** : `/barometre`, sites listés dans `content/barometre-sites.json`. Le workflow « Baromètre » (lancement manuel) mesure les sites, enregistre l'édition dans `content/barometre.json`, pousse le commit et redéploie.
 
 ## 📝 Documentation

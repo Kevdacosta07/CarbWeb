@@ -12,9 +12,11 @@ export function SiteWidget() {
     const pathname = usePathname();
 
     useEffect(() => {
-        const page = pathname.startsWith('/rapport/')
-            ? decodeURIComponent(pathname.slice('/rapport/'.length))
-            : 'carbweb.ch';
+        const page = pathname.startsWith('/rapport/site/')
+            ? decodeURIComponent(pathname.slice('/rapport/site/'.length))
+            : pathname.startsWith('/rapport/')
+                ? decodeURIComponent(pathname.slice('/rapport/'.length))
+                : 'carbweb.ch';
         const mount = () => window.CarbWeb?.mount({ page });
 
         if (window.CarbWeb) {
