@@ -38,8 +38,9 @@ CarbWeb est un outil d'analyse qui permet de mesurer l'impact environnemental de
 ## 🛠️ Architecture technique
 
 ### Stack technologique
-- **Next.js 15.3.3** - Framework React avec App Router
-- **React 19.0.0** - Bibliothèque UI
+- **Next.js 16** - Framework React avec App Router
+- **React 19** - Bibliothèque UI
+- **CO2.js** - Calcul des émissions (Sustainable Web Design v4)
 - **TypeScript** - Langage de programmation typé
 - **Tailwind CSS** - Framework CSS utilitaire
 - **Docker** - Conteneurisation pour le déploiement
@@ -77,22 +78,14 @@ CarbWeb est un outil d'analyse qui permet de mesurer l'impact environnemental de
 
 ## 🌍 Méthodologie de calcul
 
-L'application utilise une méthodologie scientifique basée sur :
+CarbWeb utilise [CO2.js](https://github.com/thegreenwebfoundation/co2.js) (Green Web Foundation) avec le modèle **Sustainable Web Design v4** :
 
-1. **Analyse des ressources**
-    - Taille des fichiers téléchargés
-    - Nombre de requêtes HTTP
-    - Optimisation des images et médias
+- poids transféré de la page mesuré par Google PageSpeed Insights (Lighthouse, mobile ou ordinateur) ;
+- hébergement vérifié avec l'API Greencheck v3 de la Green Web Foundation ;
+- 0,300 kWh par Go transféré × 494 g CO₂/kWh (moyenne mondiale), soit environ 0,148 g de CO₂ par Mo ;
+- note officielle SWD de A+ à F.
 
-2. **Calcul énergétique**
-    - Consommation des data centers
-    - Efficacité du réseau de distribution
-    - Mix énergétique par région géographique
-
-3. **Conversion en CO2**
-    - Facteurs d'émission actualisés (0.081 milligramme par byte)
-    - Prise en compte du cycle de vie complet
-    - Normalisation par visite utilisateur
+Détail, coefficients et limites : https://carbweb.ch/methodologie
 
 ## 🔧 Fonctionnalités techniques
 
@@ -102,11 +95,9 @@ L'application utilise une méthodologie scientifique basée sur :
 - Vérification de l'hébergement vert via Green Web Foundation
 - Calcul précis de l'empreinte carbone
 
-### Calculs avancés
-- Coefficient CO2 de 0.081 milligramme par byte
-- Réduction de 5% pour l'hébergement vert
-- Comparaison avec la médiane web (0.8g CO2)
-- Projections annuelles basées sur le trafic estimé
+### Configuration
+
+La clé Google PageSpeed Insights est lue côté serveur dans la variable `PAGESPEED_API_KEY` (fichier `.env.local`, jamais commité). La route `/api/analyze` met les résultats en cache 6 h et limite à 10 analyses par IP toutes les 10 minutes.
 
 ## 📊 Métriques fournies
 

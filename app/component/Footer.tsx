@@ -25,14 +25,9 @@ export function Footer() {
                         <Link href="/methodologie" className="hover:text-emerald-600 dark:hover:text-emerald-500 transition-colors">
                             Méthodologie
                         </Link>
-                        <a 
-                            href="https://github.com/Kevdacosta07/carbweb" 
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            className="hover:text-emerald-600 dark:hover:text-emerald-500 transition-colors"
-                        >
-                            GitHub
-                        </a>
+                        <Link href="/#faq" className="hover:text-emerald-600 dark:hover:text-emerald-500 transition-colors">
+                            Questions
+                        </Link>
                     </div>
 
                     {/* Credits */}

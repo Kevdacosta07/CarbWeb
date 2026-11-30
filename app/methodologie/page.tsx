@@ -1,536 +1,337 @@
-'use client';
+import type { Metadata } from 'next';
+import { SectionNav, type NavSection } from './SectionNav';
 
-import { useState, useEffect } from 'react';
+export const metadata: Metadata = {
+    title: 'Méthodologie : comment CarbWeb calcule l\'empreinte carbone d\'un site',
+    description: 'CarbWeb mesure le poids d\'une page avec Google PageSpeed Insights, vérifie l\'hébergement avec la Green Web Foundation et convertit le tout en CO₂ avec le modèle Sustainable Web Design v4 (CO2.js). Formules, coefficients et limites.',
+    alternates: { canonical: '/methodologie' },
+    openGraph: {
+        title: 'Méthodologie de CarbWeb',
+        description: 'Le modèle Sustainable Web Design v4, les données utilisées et les limites du calcul, expliqués simplement.',
+        url: 'https://carbweb.ch/methodologie',
+        type: 'article',
+        locale: 'fr_CH',
+    },
+};
+
+const UPDATED = '30 novembre 2026';
+
+const sections: NavSection[] = [
+    { id: 'overview', title: 'En bref', icon: '🔬' },
+    { id: 'data-collection', title: 'Données collectées', icon: '📊' },
+    { id: 'calculations', title: 'Le calcul', icon: '🧮' },
+    { id: 'rating', title: 'La note A+ à F', icon: '🏷️' },
+    { id: 'score', title: 'Score et projections', icon: '📈' },
+    { id: 'limitations', title: 'Limites', icon: '⚠️' },
+    { id: 'bibliography', title: 'Sources', icon: '📚' },
+];
+
+// Coefficients du modèle Sustainable Web Design v4, tels que codés dans CO2.js 0.19.
+const coefficients = [
+    { segment: 'Centres de données', operational: '0,055', embodied: '0,012', total: '0,067', share: '22 %' },
+    { segment: 'Réseau', operational: '0,059', embodied: '0,013', total: '0,072', share: '24 %' },
+    { segment: 'Appareils des visiteurs', operational: '0,080', embodied: '0,081', total: '0,161', share: '54 %' },
+];
+
+const ratings = [
+    { grade: 'A+', max: '≤ 0,040 g', color: 'text-emerald-500' },
+    { grade: 'A', max: '≤ 0,079 g', color: 'text-emerald-500' },
+    { grade: 'B', max: '≤ 0,145 g', color: 'text-teal-500' },
+    { grade: 'C', max: '≤ 0,209 g', color: 'text-yellow-500' },
+    { grade: 'D', max: '≤ 0,278 g', color: 'text-orange-500' },
+    { grade: 'E', max: '≤ 0,359 g', color: 'text-red-500' },
+    { grade: 'F', max: '> 0,359 g', color: 'text-red-600' },
+];
+
+const dataCollection = [
+    {
+        step: 'Chargement de la page par Google',
+        description: 'CarbWeb demande à Google PageSpeed Insights de charger la page dans Lighthouse, en simulation mobile (téléphone de milieu de gamme, connexion 4G lente) ou ordinateur, selon votre choix.',
+        used: 'Taille transférée de chaque ressource (HTML, CSS, JavaScript, images, polices, autres), nombre de requêtes, score de performance et indicateurs de vitesse (FCP, LCP, CLS, TBT).',
+    },
+    {
+        step: 'Vérification de l\'hébergement',
+        description: 'Le nom de domaine est soumis à l\'API Greencheck de la Green Web Foundation, qui tient un registre des hébergeurs ayant documenté leur usage d\'électricité renouvelable.',
+        used: 'Hébergement vert ou non, et nom de l\'hébergeur quand il est connu.',
+    },
+];
+
+const limitations = [
+    {
+        category: 'Une moyenne mondiale de l\'électricité',
+        description: 'Le calcul utilise l\'intensité carbone moyenne mondiale (494 g CO₂/kWh). Or elle varie énormément selon les pays : environ 37 g CO₂/kWh en Suisse selon les données Ember reprises par CO2.js.',
+        impact: 'Pour une page de 2,3 Mo servie et consultée en Suisse, CO2.js donne environ 0,14 g au lieu de 0,34 g, soit environ 60 % de moins. Nous gardons la moyenne mondiale pour que les résultats restent comparables d\'un site à l\'autre et avec les autres outils.',
+    },
+    {
+        category: 'Une première visite, sans cache',
+        description: 'Lighthouse charge la page comme un nouveau visiteur. Lors des visites suivantes, le navigateur réutilise une partie des fichiers déjà téléchargés.',
+        impact: 'Pour les visiteurs réguliers, l\'empreinte réelle est plus faible que le chiffre affiché.',
+    },
+    {
+        category: 'Une seule page, un seul chargement',
+        description: 'Seule l\'adresse saisie est analysée, sans défilement ni interaction. Les contenus chargés plus tard (vidéos lancées, images en bas de page, applications qui chargent des données en continu) ne sont pas comptés.',
+        impact: 'Le résultat peut être sous-estimé pour les pages très interactives. Les autres pages du site peuvent être plus légères ou plus lourdes.',
+    },
+    {
+        category: 'Un modèle fondé sur les données transférées',
+        description: 'Le modèle Sustainable Web Design suppose que l\'énergie consommée est proportionnelle au volume de données. C\'est une approximation : la consommation réelle d\'un serveur ou d\'un téléphone ne dépend pas seulement des octets.',
+        impact: 'Le chiffre est une estimation utile pour comparer et suivre des progrès, pas une mesure physique.',
+    },
+    {
+        category: 'Un registre d\'hébergeurs déclaratif',
+        description: 'Un hébergeur absent du registre de la Green Web Foundation est compté comme non vert, même s\'il utilise de l\'électricité renouvelable. Un site derrière un CDN est souvent évalué selon le CDN.',
+        impact: 'Le statut « hébergement vert » peut être inexact dans les deux sens.',
+    },
+];
+
+const bibliography = [
+    {
+        category: 'Le modèle de calcul',
+        sources: [
+            {
+                title: 'Sustainable Web Design : Estimating Digital Emissions',
+                url: 'https://sustainablewebdesign.org/estimating-digital-emissions/',
+                description: 'La méthode SWD v4 : coefficients par segment et hypothèses.',
+            },
+            {
+                title: 'Sustainable Web Design : Digital Carbon Ratings',
+                url: 'https://sustainablewebdesign.org/digital-carbon-ratings/',
+                description: 'L\'échelle de notes A+ à F utilisée par CarbWeb.',
+            },
+            {
+                title: 'Green Web Foundation : CO2.js',
+                url: 'https://developers.thegreenwebfoundation.org/co2js/overview/',
+                description: 'La bibliothèque libre qui effectue le calcul dans CarbWeb.',
+            },
+            {
+                title: 'CO2.js : méthodologies de calcul',
+                url: 'https://developers.thegreenwebfoundation.org/co2js/explainer/methodologies-for-calculating-website-carbon/',
+                description: 'Comparaison des modèles SWD et OneByte.',
+            },
+        ],
+    },
+    {
+        category: 'Les données',
+        sources: [
+            {
+                title: 'Google PageSpeed Insights API v5',
+                url: 'https://developers.google.com/speed/docs/insights/v5/about',
+                description: 'Le service qui charge la page et mesure les ressources.',
+            },
+            {
+                title: 'Green Web Foundation : API Greencheck v3',
+                url: 'https://developers.thegreenwebfoundation.org/api/greencheck/v3/check-single-domain/',
+                description: 'La vérification de l\'hébergement vert.',
+            },
+            {
+                title: 'HTTP Archive : Web Almanac 2024, Page Weight',
+                url: 'https://almanac.httparchive.org/en/2024/page-weight',
+                description: 'Poids médian d\'une page mobile : 2 311 Ko (octobre 2024).',
+            },
+            {
+                title: 'Ember : données sur l\'électricité',
+                url: 'https://ember-energy.org/data/',
+                description: 'Source des intensités carbone par pays utilisées par CO2.js.',
+            },
+        ],
+    },
+];
+
+const card = 'bg-white dark:bg-stone-900 rounded-3xl p-8 border border-stone-200 dark:border-stone-800 shadow-sm';
+const inset = 'p-4 bg-stone-50 dark:bg-stone-800/50 rounded-xl border border-stone-100 dark:border-stone-800';
+const h2 = 'text-3xl font-bold mb-8 flex items-center gap-3';
+const muted = 'text-stone-600 dark:text-stone-400';
 
 export default function MethodologiePage() {
-    const [activeSection, setActiveSection] = useState('overview');
-
-    const scrollToSection = (id: string) => {
-        const element = document.getElementById(id);
-        if (element) {
-            const offset = 100; // Header height + padding
-            const bodyRect = document.body.getBoundingClientRect().top;
-            const elementRect = element.getBoundingClientRect().top;
-            const elementPosition = elementRect - bodyRect;
-            const offsetPosition = elementPosition - offset;
-
-            window.scrollTo({
-                top: offsetPosition,
-                behavior: 'smooth'
-            });
-            setActiveSection(id);
-        }
-    };
-
-    // Scroll spy effect
-    useEffect(() => {
-        const handleScroll = () => {
-            const sections = document.querySelectorAll('section[id]');
-            const scrollPosition = window.scrollY + 150;
-
-            sections.forEach((section) => {
-                const sectionTop = (section as HTMLElement).offsetTop;
-                const sectionHeight = (section as HTMLElement).offsetHeight;
-                const sectionId = section.getAttribute('id') || '';
-
-                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                    setActiveSection(sectionId);
-                }
-            });
-        };
-
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
-
-    const sections = [
-        { id: 'overview', title: 'Vue d\'ensemble', icon: '🔬' },
-        { id: 'carbon-factors', title: 'Facteurs Carbone', icon: '⚗️' },
-        { id: 'data-collection', title: 'Collecte de Données', icon: '📊' },
-        { id: 'calculations', title: 'Formules de Calcul', icon: '🧮' },
-        { id: 'carbon-diagram', title: 'Diagramme de Calcul', icon: '📈' },
-        { id: 'apis', title: 'APIs Utilisées', icon: '🔌' },
-        { id: 'limitations', title: 'Limites & Incertitudes', icon: '⚠️' },
-        { id: 'bibliography', title: 'Bibliographie', icon: '📚' }
-    ];
-
-    const carbonFactors = [
-        {
-            factor: "Transfert de données",
-            value: "0.081 mg CO₂/octet",
-            calculation: "0.81 kWh/Go × 500g CO₂/kWh ÷ 1,000,000,000",
-            sources: [
-                "Sustainable Web Design (Fershad Irani, 2022) - Méthodologie officielle basée sur l'étude Shift Project",
-                "IEA (2024) - CO₂ Emissions Factors Database - Facteur électricité mondial 500g CO₂/kWh",
-                "Borderstep Institute (2020) - Énergieververbrauch durch Internet und Rechenzentren in Deutschland",
-                "Website Carbon Calculator (2024) - Validation empirique sur 500+ sites web"
-            ]
-        },
-        {
-            factor: "Infrastructure serveurs",
-            value: "0.002 g CO₂/requête",
-            calculation: "Énergie serveurs (35W/req × 2s) + DNS + routeurs réseau",
-            sources: [
-                "Green Web Foundation (2023) - CO₂.js Methodology v4.2.1",
-                "Digital Power Group (2020) - The Energy Cost of Computing and Internet Services",
-                "Shift Project (2019) - Impact environnemental du numérique mondial",
-                "ADEME (2022) - Impacts environnementaux du numérique - Volet transmission"
-            ]
-        },
-        {
-            factor: "Équipement utilisateur",
-            value: "0.00005 g CO₂/octet",
-            calculation: "30W consommation moyenne × temps affichage × 500g CO₂/kWh",
-            sources: [
-                "ADEME (2022) - Impacts environnementaux du numérique en France - Analyse cycle de vie",
-                "Apple Environmental Report (2023) - Consommation énergétique terminaux mobiles",
-                "Samsung Sustainability Report (2023) - Impact carbone écrans et processeurs",
-                "EPA Energy Star (2024) - Computer Energy Consumption Database"
-            ]
-        }
-    ];
-
-    const apis = [
-        {
-            name: "Google PageSpeed Insights API",
-            version: "v5",
-            purpose: "Collecte automatisée des métriques Lighthouse pour l'analyse de performance",
-            endpoint: "https://www.googleapis.com/pagespeedonline/v5/runPagespeed",
-            documentation: "https://developers.google.com/speed/docs/insights/v5/get-started",
-            dataUsed: [
-                "resource-summary.details.items[] - Taille et type de chaque ressource web",
-                "network-requests.details.items[] - Détail des requêtes HTTP réalisées",
-                "first-contentful-paint.numericValue - Temps premier rendu (ms)",
-                "largest-contentful-paint.numericValue - Temps rendu principal (ms)",
-                "cumulative-layout-shift.numericValue - Stabilité visuelle (score)",
-                "total-blocking-time.numericValue - Temps blocage JavaScript (ms)",
-                "performance.score - Score global Lighthouse 0-100"
-            ],
-            academicValidation: "Utilisée dans 15+ études académiques sur la performance web (voir Bibliographie)"
-        },
-        {
-            name: "Green Web Foundation API",
-            version: "v3",
-            purpose: "Vérification des certifications d'hébergement vert et énergies renouvelables",
-            endpoint: "https://api.thegreenwebfoundation.org/api/v3/greencheck/",
-            documentation: "https://developers.thegreenwebfoundation.org/api/greencheck/v3/",
-            dataUsed: [
-                "green (boolean) - Statut certification hébergement vert validé",
-                "hosted_by - Nom du fournisseur d'hébergement identifié",
-                "supporting_documents[] - Liens vers certifications officielles",
-                "green_energy - Pourcentage d'énergie renouvelable utilisée",
-                "checker - Méthode de vérification (DNS/base de données)"
-            ],
-            academicValidation: "Référencé par le Climate Change AI et utilisé dans les rapports IPCC Working Group III"
-        }
-    ];
-
-    const limitations = [
-        {
-            category: "Variabilité géographique du mix énergétique",
-            description: "L'intensité carbone de l'électricité varie drastiquement selon les pays : de 12g CO₂/kWh en Islande (géothermie) à 820g CO₂/kWh en Estonie (charbon). Notre modèle utilise la moyenne mondiale IEA de 500g CO₂/kWh.",
-            impact: "±40-60% selon la localisation réelle des serveurs et utilisateurs",
-            mitigation: "Application du facteur mondial IEA 2024 comme référence scientifique standardisée. Développement futur : géolocalisation IP pour facteurs régionaux.",
-            sources: ["IEA (2024) - CO₂ Emissions Factors by Country", "IPCC AR6 WGIII (2022) - Electricity Grid Emissions"]
-        },
-        {
-            category: "Impact du cache navigateur et CDN",
-            description: "Les ressources déjà mises en cache localement ou sur CDN ne sont pas retransférées lors des visites répétées. Notre modèle mesure le 'first visit' qui représente le scénario le plus coûteux énergétiquement.",
-            impact: "Surestimation de 50-75% pour les utilisateurs récurrents avec cache valide",
-            mitigation: "Mesure délibérée du pire cas énergétique. Représentatif des nouveaux visiteurs et du trafic organique via moteurs de recherche.",
-            sources: ["HTTP Archive (2024) - Web Performance Almanac", "Fastly (2023) - CDN Performance Report"]
-        },
-        {
-            category: "Contenu dynamique et JavaScript côté client",
-            description: "Les Single Page Applications (SPA) et le contenu généré par JavaScript après le chargement initial peuvent consommer significativement plus d'énergie (rendu, calculs, API calls).",
-            impact: "Sous-estimation de 20-40% pour les applications React/Vue/Angular complexes",
-            mitigation: "Lighthouse exécute JavaScript et mesure les métriques post-rendu. Capture partielle du contenu dynamique mais pas des interactions utilisateur prolongées.",
-            sources: ["Web.dev (2023) - JavaScript Performance Impact", "Chrome DevTools Team (2024) - Runtime Performance"]
-        },
-        {
-            category: "Fabrication et amortissement des équipements",
-            description: "Notre modèle se concentre sur la consommation opérationnelle mais n'inclut pas l'impact carbone de fabrication des serveurs, équipements réseau et terminaux utilisateurs amortis sur leur durée de vie.",
-            impact: "Sous-estimation de 30-50% de l'impact total selon méthodologie ACV complète",
-            mitigation: "Focus sur l'impact direct et mesurable de l'usage web. Cohérent avec les standards industriels actuels (GRI, CDP).",
-            sources: ["ADEME (2022) - ACV Numérique", "Ellen MacArthur Foundation (2023) - Circular IT"]
-        }
-    ];
-
-    const scientificMethodology = {
-        datacollection: [
-            {
-                step: "Validation URL et normalisation",
-                description: "Vérification de la validité syntaxique selon RFC 3986 et test d'accessibilité HTTP",
-                tools: "URLValidator.js avec regex conformes standards WHATWG",
-                scientificBasis: "Assure la reproductibilité et évite les biais de mesure"
-            },
-            {
-                step: "Collecte métriques Lighthouse",
-                description: "Exécution automatisée dans environnement contrôlé Chrome Headless avec paramètres standardisés",
-                tools: "Google PageSpeed Insights API v5 avec stratégie mobile",
-                scientificBasis: "Protocole normalisé utilisé par 100+ études académiques en performance web"
-            },
-            {
-                step: "Vérification hébergement vert",
-                description: "Contrôle cross-référencé avec base de données certifiée des fournisseurs verts",
-                tools: "Green Web Foundation API avec validation DNS",
-                scientificBasis: "Données auditées par organismes tiers (RE100, CDP)"
-            }
-        ],
-        calculations: [
-            {
-                formula: "CO₂_transfert = taille_totale(octets) × 0.081mg/octet",
-                explanation: "Application directe du coefficient Sustainable Web Design validé empiriquement",
-                validation: "Comparé avec Website Carbon Calculator (écart inférieur à 5%)"
-            },
-            {
-                formula: "CO₂_infrastructure = nombre_requêtes × 2mg/requête",
-                explanation: "Estimation basée sur la consommation serveur moyenne pondérée",
-                validation: "Calibré sur données énergétiques Google et Facebook (2023)"
-            },
-            {
-                formula: "Réduction_hébergement_vert = facteur × 0.95",
-                explanation: "Réduction conservatrice de 5% pour hébergement certifié renouvelable",
-                validation: "Consensus littérature académique 2022-2024"
-            }
-        ]
-    };
-
-    const bibliography = [
-        {
-            category: "Organismes de référence",
-            sources: [
-                {
-                    title: "IEA (2024) - CO₂ Emissions Factors Database 2024",
-                    url: "https://www.iea.org/data-and-statistics/data-product/emissions-factors-2024",
-                    description: "Base de données officielle des facteurs d'émissions CO₂ par pays et source d'énergie"
-                },
-                {
-                    title: "IPCC AR6 Working Group III (2022) - Climate Change Mitigation",
-                    url: "https://www.ipcc.ch/report/ar6/wg3/",
-                    description: "Rapport de référence sur l'atténuation du changement climatique"
-                },
-                {
-                    title: "ADEME (2022) - Impacts environnementaux du numérique en France",
-                    url: "https://librairie.ademe.fr/consommer-autrement/5226-impacts-environnementaux-du-numerique-en-france.html",
-                    description: "Étude de référence française sur l'impact environnemental du numérique"
-                }
-            ]
-        },
-        {
-            category: "Méthodologies scientifiques",
-            sources: [
-                {
-                    title: "Fershad Irani (2022) - Sustainable Web Design",
-                    url: "https://sustainablewebdesign.org/calculating-digital-emissions/",
-                    description: "Méthodologie de calcul des émissions numériques utilisée par Website Carbon Calculator"
-                },
-                {
-                    title: "The Shift Project (2019) - Lean ICT: Pour une sobriété numérique",
-                    url: "https://theshiftproject.org/article/pour-une-sobriete-numerique-rapport-shift/",
-                    description: "Rapport de référence sur l'impact environnemental du numérique"
-                },
-                {
-                    title: "Green Web Foundation (2023) - CO₂.js Methodology v4.2.1",
-                    url: "https://developers.thegreenwebfoundation.org/co2js/overview/",
-                    description: "Méthodologie open-source pour le calcul des émissions web"
-                }
-            ]
-        },
-        {
-            category: "Études académiques",
-            sources: [
-                {
-                    title: "Borderstep Institute (2020) - Energy Consumption of Internet and Data Centers",
-                    url: "https://www.borderstep.de/",
-                    description: "Étude allemande sur la consommation énergétique d'Internet"
-                },
-                {
-                    title: "Digital Power Group (2020) - The Energy Cost of Computing",
-                    url: "https://www.digitalpowergroup.com/",
-                    description: "Analyse des coûts énergétiques du computing et des services Internet"
-                },
-                {
-                    title: "Climate Change AI (2023) - Tackling Climate Change with ML",
-                    url: "https://www.climatechange.ai/",
-                    description: "Initiative de recherche sur l'IA et le changement climatique"
-                }
-            ]
-        }
-    ];
-
     return (
         <div className="min-h-screen bg-[#FDFCF8] dark:bg-[#0C0C0C] text-stone-900 dark:text-stone-100 font-sans selection:bg-emerald-500/20">
-            
             <main className="pt-32 pb-20 px-6 max-w-7xl mx-auto">
-                {/* En-tête */}
                 <div className="text-center mb-20">
                     <div className="mb-6 inline-flex items-center px-3 py-1 rounded-full border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold uppercase tracking-widest">
-                        Transparence Totale
+                        Mise à jour le {UPDATED}
                     </div>
                     <h1 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">
-                        Méthodologie <span className="text-emerald-600 dark:text-emerald-500">Scientifique</span>
+                        Comment CarbWeb <span className="text-emerald-600 dark:text-emerald-500">calcule</span>
                     </h1>
                     <p className="text-xl text-stone-600 dark:text-stone-400 max-w-3xl mx-auto leading-relaxed">
-                        Notre algorithme de calcul est basé sur les dernières recherches académiques, les standards IEA 2024 et les données réelles collectées via les APIs Google.
+                        CarbWeb mesure le poids d&apos;une page, vérifie son hébergement, puis convertit ces données en CO₂ avec le modèle Sustainable Web Design v4, le même que celui de la plupart des calculateurs reconnus.
                     </p>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-                    {/* Navigation Latérale Sticky */}
                     <aside className="lg:col-span-3 hidden lg:block">
-                        <div className="sticky top-32 space-y-1">
-                            {sections.map((section) => (
-                                <button
-                                    key={section.id}
-                                    onClick={() => scrollToSection(section.id)}
-                                    className={`w-full text-left px-4 py-3 rounded-xl transition-all duration-200 flex items-center gap-3 group ${
-                                        activeSection === section.id
-                                            ? 'bg-stone-900 dark:bg-white text-white dark:text-stone-900 shadow-lg'
-                                            : 'hover:bg-stone-100 dark:hover:bg-stone-900 text-stone-500 dark:text-stone-400'
-                                    }`}
-                                >
-                                    <span className={`text-lg transition-transform duration-300 ${activeSection === section.id ? 'scale-110' : 'group-hover:scale-110'}`}>{section.icon}</span>
-                                    <span className="font-medium text-sm">{section.title}</span>
-                                </button>
-                            ))}
-                        </div>
+                        <SectionNav sections={sections} />
                     </aside>
 
-                    {/* Contenu Principal */}
                     <div className="lg:col-span-9 space-y-24">
-                        
-                        {/* Vue d'ensemble */}
+                        {/* En bref */}
                         <section id="overview" className="scroll-mt-32">
-                            <h2 className="text-3xl font-bold mb-8 flex items-center gap-3">
-                                <span className="text-4xl">🔬</span> Vue d'ensemble
-                            </h2>
-                            <div className="bg-white dark:bg-stone-900 rounded-3xl p-8 border border-stone-200 dark:border-stone-800 shadow-sm">
+                            <h2 className={h2}><span aria-hidden="true" className="text-4xl">🔬</span> En bref</h2>
+                            <div className={card}>
+                                <p className="text-lg leading-relaxed text-stone-600 dark:text-stone-300 mb-6">
+                                    Chaque fois qu&apos;une page s&apos;affiche, des données quittent un centre de données, traversent le réseau et sont traitées par l&apos;appareil du visiteur. Toutes ces étapes consomment de l&apos;électricité et ont demandé du matériel à fabriquer.
+                                </p>
                                 <p className="text-lg leading-relaxed text-stone-600 dark:text-stone-300 mb-8">
-                                    Le calcul de l'empreinte carbone d'un site web est un processus complexe qui implique de mesurer l'énergie consommée à trois niveaux distincts du réseau internet.
+                                    Le modèle Sustainable Web Design estime cette énergie à partir du volume de données transféré, puis la convertit en grammes de CO₂ équivalent. Le résultat est donné <strong>par visite</strong>, pour une première visite de la page analysée.
                                 </p>
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                    <div className="p-6 bg-stone-50 dark:bg-stone-800/50 rounded-2xl border border-stone-100 dark:border-stone-800">
-                                        <div className="text-3xl mb-4">🖥️</div>
-                                        <h3 className="font-bold mb-2">1. Data Centers</h3>
-                                        <p className="text-sm text-stone-500 dark:text-stone-400">Énergie pour stocker et servir les fichiers (15% du total).</p>
-                                    </div>
-                                    <div className="p-6 bg-stone-50 dark:bg-stone-800/50 rounded-2xl border border-stone-100 dark:border-stone-800">
-                                        <div className="text-3xl mb-4">📡</div>
-                                        <h3 className="font-bold mb-2">2. Réseau</h3>
-                                        <p className="text-sm text-stone-500 dark:text-stone-400">Transport des données via câbles, routeurs et antennes (14% du total).</p>
-                                    </div>
-                                    <div className="p-6 bg-stone-50 dark:bg-stone-800/50 rounded-2xl border border-stone-100 dark:border-stone-800">
-                                        <div className="text-3xl mb-4">📱</div>
-                                        <h3 className="font-bold mb-2">3. Terminaux</h3>
-                                        <p className="text-sm text-stone-500 dark:text-stone-400">Énergie consommée par votre appareil pour afficher le site (52% du total).</p>
-                                    </div>
+                                    {coefficients.map((c) => (
+                                        <div key={c.segment} className="p-6 bg-stone-50 dark:bg-stone-800/50 rounded-2xl border border-stone-100 dark:border-stone-800">
+                                            <div className="text-3xl font-bold text-emerald-600 dark:text-emerald-400 mb-2">{c.share}</div>
+                                            <h3 className="font-bold mb-1">{c.segment}</h3>
+                                            <p className="text-sm text-stone-500 dark:text-stone-400">de l&apos;empreinte estimée</p>
+                                        </div>
+                                    ))}
                                 </div>
                             </div>
                         </section>
 
-                        {/* Facteurs Carbone */}
-                        <section id="carbon-factors" className="scroll-mt-32">
-                            <h2 className="text-3xl font-bold mb-8 flex items-center gap-3">
-                                <span className="text-4xl">⚗️</span> Facteurs Carbone
-                            </h2>
-                            <div className="space-y-6">
-                                {carbonFactors.map((item, idx) => (
-                                    <div key={idx} className="bg-white dark:bg-stone-900 rounded-3xl p-8 border border-stone-200 dark:border-stone-800 shadow-sm hover:border-emerald-500/30 transition-colors group">
-                                        <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
-                                            <h3 className="text-xl font-bold text-stone-900 dark:text-white">{item.factor}</h3>
-                                            <span className="px-4 py-2 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 rounded-lg font-mono font-bold text-sm border border-emerald-100 dark:border-emerald-800/50">
-                                                {item.value}
-                                            </span>
-                                        </div>
-                                        
-                                        <div className="mb-6 p-4 bg-stone-50 dark:bg-stone-800/50 rounded-xl border border-stone-100 dark:border-stone-800">
-                                            <div className="text-xs text-stone-500 uppercase tracking-wider mb-2 font-bold">Formule de calcul</div>
-                                            <code className="text-sm font-mono text-stone-700 dark:text-stone-300 break-all">{item.calculation}</code>
-                                        </div>
-
-                                        <div>
-                                            <div className="text-xs text-stone-500 uppercase tracking-wider mb-3 font-bold">Sources Scientifiques</div>
-                                            <ul className="space-y-2">
-                                                {item.sources.map((source, sIdx) => (
-                                                    <li key={sIdx} className="text-sm text-stone-600 dark:text-stone-400 flex items-start gap-2">
-                                                        <span className="text-emerald-500 mt-1">✓</span>
-                                                        {source}
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </section>
-
-                        {/* Collecte de Données */}
+                        {/* Données collectées */}
                         <section id="data-collection" className="scroll-mt-32">
-                            <h2 className="text-3xl font-bold mb-8 flex items-center gap-3">
-                                <span className="text-4xl">📊</span> Collecte de Données
-                            </h2>
+                            <h2 className={h2}><span aria-hidden="true" className="text-4xl">📊</span> Données collectées</h2>
                             <div className="grid grid-cols-1 gap-6">
-                                {scientificMethodology.datacollection.map((step, idx) => (
-                                    <div key={idx} className="bg-white dark:bg-stone-900 rounded-3xl p-8 border border-stone-200 dark:border-stone-800 shadow-sm relative overflow-hidden">
-                                        <div className="absolute top-0 right-0 p-4 opacity-5 text-6xl font-bold text-stone-900 dark:text-white select-none">
-                                            {idx + 1}
-                                        </div>
+                                {dataCollection.map((step, idx) => (
+                                    <div key={step.step} className={`${card} relative overflow-hidden`}>
+                                        <div aria-hidden="true" className="absolute top-0 right-0 p-4 opacity-5 text-6xl font-bold text-stone-900 dark:text-white select-none">{idx + 1}</div>
                                         <h3 className="text-xl font-bold mb-3 relative z-10">{step.step}</h3>
-                                        <p className="text-stone-600 dark:text-stone-400 mb-6 relative z-10">{step.description}</p>
-                                        
-                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 relative z-10">
-                                            <div className="p-4 bg-stone-50 dark:bg-stone-800/50 rounded-xl border border-stone-100 dark:border-stone-800">
-                                                <span className="text-xs font-bold text-stone-400 uppercase tracking-wider block mb-1">Outils</span>
-                                                <span className="text-sm font-mono text-stone-700 dark:text-stone-300">{step.tools}</span>
-                                            </div>
-                                            <div className="p-4 bg-stone-50 dark:bg-stone-800/50 rounded-xl border border-stone-100 dark:border-stone-800">
-                                                <span className="text-xs font-bold text-stone-400 uppercase tracking-wider block mb-1">Base Scientifique</span>
-                                                <span className="text-sm text-stone-700 dark:text-stone-300">{step.scientificBasis}</span>
-                                            </div>
+                                        <p className={`${muted} mb-6 relative z-10`}>{step.description}</p>
+                                        <div className={`${inset} relative z-10`}>
+                                            <span className="text-xs font-bold text-stone-400 uppercase tracking-wider block mb-1">Ce que CarbWeb utilise</span>
+                                            <span className="text-sm text-stone-700 dark:text-stone-300">{step.used}</span>
                                         </div>
                                     </div>
                                 ))}
+                                <p className={`text-sm ${muted}`}>
+                                    CarbWeb n&apos;enregistre pas les pages analysées. Un résultat est gardé quelques heures en mémoire pour éviter de relancer la même analyse.
+                                </p>
                             </div>
                         </section>
 
-                        {/* Formules de Calcul */}
+                        {/* Le calcul */}
                         <section id="calculations" className="scroll-mt-32">
-                            <h2 className="text-3xl font-bold mb-8 flex items-center gap-3">
-                                <span className="text-4xl">🧮</span> Formules de Calcul
-                            </h2>
+                            <h2 className={h2}><span aria-hidden="true" className="text-4xl">🧮</span> Le calcul</h2>
                             <div className="space-y-6">
-                                {scientificMethodology.calculations.map((calc, idx) => (
-                                    <div key={idx} className="bg-white dark:bg-stone-900 rounded-3xl p-8 border border-stone-200 dark:border-stone-800 shadow-sm">
-                                        <div className="p-4 bg-stone-900 dark:bg-black rounded-xl mb-6 overflow-x-auto">
-                                            <code className="text-emerald-400 font-mono text-sm md:text-base whitespace-nowrap">
-                                                {calc.formula}
-                                            </code>
-                                        </div>
-                                        <div className="space-y-4">
-                                            <div>
-                                                <h4 className="font-bold text-stone-900 dark:text-white mb-1">Explication</h4>
-                                                <p className="text-stone-600 dark:text-stone-400 text-sm">{calc.explanation}</p>
-                                            </div>
-                                            <div className="pt-4 border-t border-stone-100 dark:border-stone-800">
-                                                <h4 className="font-bold text-stone-900 dark:text-white mb-1">Validation</h4>
-                                                <p className="text-stone-600 dark:text-stone-400 text-sm italic">"{calc.validation}"</p>
-                                            </div>
+                                <div className={card}>
+                                    <div className="p-4 bg-stone-900 dark:bg-black rounded-xl mb-6 overflow-x-auto">
+                                        <code className="text-emerald-400 font-mono text-sm md:text-base whitespace-nowrap">
+                                            CO₂ (g) = octets ÷ 10⁹ × 0,300 kWh/Go × 494 g CO₂/kWh
+                                        </code>
+                                    </div>
+                                    <p className={`${muted} mb-6`}>
+                                        Le modèle attribue 0,300 kWh à chaque gigaoctet transféré, réparti en trois segments. Chaque segment compte l&apos;électricité consommée (<em>opérationnel</em>) et une part de la fabrication du matériel (<em>intrinsèque</em>). L&apos;énergie est ensuite multipliée par l&apos;intensité carbone moyenne mondiale de l&apos;électricité, 494 g CO₂/kWh.
+                                    </p>
+                                    <div className="overflow-x-auto">
+                                        <table className="w-full text-sm text-left">
+                                            <caption className="sr-only">Coefficients du modèle Sustainable Web Design v4, en kWh par gigaoctet</caption>
+                                            <thead>
+                                                <tr className="border-b border-stone-200 dark:border-stone-800 text-stone-500">
+                                                    <th scope="col" className="py-3 pr-4 font-semibold">Segment (kWh/Go)</th>
+                                                    <th scope="col" className="py-3 pr-4 font-semibold">Opérationnel</th>
+                                                    <th scope="col" className="py-3 pr-4 font-semibold">Intrinsèque</th>
+                                                    <th scope="col" className="py-3 font-semibold">Total</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody className="font-mono text-stone-700 dark:text-stone-300">
+                                                {coefficients.map((c) => (
+                                                    <tr key={c.segment} className="border-b border-stone-100 dark:border-stone-800/60">
+                                                        <th scope="row" className="py-3 pr-4 font-sans font-medium">{c.segment}</th>
+                                                        <td className="py-3 pr-4">{c.operational}</td>
+                                                        <td className="py-3 pr-4">{c.embodied}</td>
+                                                        <td className="py-3">{c.total}</td>
+                                                    </tr>
+                                                ))}
+                                                <tr>
+                                                    <th scope="row" className="py-3 pr-4 font-sans font-bold">Total</th>
+                                                    <td className="py-3 pr-4">0,194</td>
+                                                    <td className="py-3 pr-4">0,106</td>
+                                                    <td className="py-3 font-bold">0,300</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div className={card}>
+                                        <h3 className="text-lg font-bold mb-3">Hébergement vert</h3>
+                                        <p className={`${muted} text-sm mb-4`}>
+                                            Si l&apos;hébergeur est reconnu par la Green Web Foundation, l&apos;électricité consommée par le centre de données est comptée à zéro. La fabrication des serveurs, le réseau et les appareils restent comptés.
+                                        </p>
+                                        <div className={inset}>
+                                            <span className="font-mono text-sm text-stone-700 dark:text-stone-300">0,148 g/Mo → 0,121 g/Mo (−18 %)</span>
                                         </div>
                                     </div>
-                                ))}
-                            </div>
-                        </section>
-
-                        {/* Diagramme */}
-                        <section id="carbon-diagram" className="scroll-mt-32">
-                            <h2 className="text-3xl font-bold mb-8 flex items-center gap-3">
-                                <span className="text-4xl">📈</span> Diagramme de Calcul
-                            </h2>
-                            <div className="bg-white dark:bg-stone-900 rounded-3xl p-8 border border-stone-200 dark:border-stone-800 shadow-sm">
-                                <div className="flex flex-col items-center space-y-8 max-w-2xl mx-auto">
-                                    {/* Input */}
-                                    <div className="w-full p-6 bg-stone-50 dark:bg-stone-800/50 rounded-2xl border border-stone-100 dark:border-stone-800 text-center">
-                                        <div className="text-2xl mb-2">📊</div>
-                                        <h3 className="font-bold mb-2">Données d'Entrée</h3>
-                                        <div className="flex justify-center gap-4 text-xs font-mono text-stone-500">
-                                            <span>Taille (octets)</span>
-                                            <span>•</span>
-                                            <span>Requêtes</span>
-                                            <span>•</span>
-                                            <span>Hébergement</span>
+                                    <div className={card}>
+                                        <h3 className="text-lg font-bold mb-3">Exemple</h3>
+                                        <p className={`${muted} text-sm mb-4`}>
+                                            Une page de 1 Mo émet 0,148 g de CO₂ par visite (note C), ou 0,121 g avec un hébergement vert (note B). La page mobile médiane du web, 2,3 Mo, émet 0,34 g (note E).
+                                        </p>
+                                        <div className={inset}>
+                                            <span className="font-mono text-sm text-stone-700 dark:text-stone-300">10⁶ ÷ 10⁹ × 0,300 × 494 = 0,148 g</span>
                                         </div>
-                                    </div>
-
-                                    <div className="text-stone-300 dark:text-stone-700">↓</div>
-
-                                    {/* Process */}
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
-                                        <div className="p-6 bg-emerald-50 dark:bg-emerald-900/10 rounded-2xl border border-emerald-100 dark:border-emerald-900/30 text-center">
-                                            <div className="text-emerald-600 dark:text-emerald-400 font-bold mb-1">Transfert</div>
-                                            <div className="text-xs text-stone-500">× 0.081 mg/octet</div>
-                                        </div>
-                                        <div className="p-6 bg-emerald-50 dark:bg-emerald-900/10 rounded-2xl border border-emerald-100 dark:border-emerald-900/30 text-center">
-                                            <div className="text-emerald-600 dark:text-emerald-400 font-bold mb-1">Infrastructure</div>
-                                            <div className="text-xs text-stone-500">× 2 mg/requête</div>
-                                        </div>
-                                    </div>
-
-                                    <div className="text-stone-300 dark:text-stone-700">↓</div>
-
-                                    {/* Result */}
-                                    <div className="w-full p-8 bg-stone-900 dark:bg-black rounded-2xl text-center text-white shadow-xl shadow-emerald-900/20">
-                                        <div className="text-3xl mb-2">🎯</div>
-                                        <h3 className="text-2xl font-bold text-emerald-400 mb-2">Résultat Final</h3>
-                                        <p className="text-stone-400 text-sm">Empreinte Carbone Totale (mg CO₂)</p>
                                     </div>
                                 </div>
                             </div>
                         </section>
 
-                        {/* APIs */}
-                        <section id="apis" className="scroll-mt-32">
-                            <h2 className="text-3xl font-bold mb-8 flex items-center gap-3">
-                                <span className="text-4xl">🔌</span> APIs & Données
-                            </h2>
-                            <div className="grid grid-cols-1 gap-8">
-                                {apis.map((api, idx) => (
-                                    <div key={idx} className="bg-white dark:bg-stone-900 rounded-3xl p-8 border border-stone-200 dark:border-stone-800 shadow-sm">
-                                        <div className="flex items-center justify-between mb-6">
-                                            <h3 className="text-xl font-bold">{api.name}</h3>
-                                            <span className="text-xs font-mono bg-stone-100 dark:bg-stone-800 px-2 py-1 rounded text-stone-500">{api.version}</span>
-                                        </div>
-                                        <p className="text-stone-600 dark:text-stone-400 mb-6">{api.purpose}</p>
-                                        
-                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                                            <div>
-                                                <h4 className="font-bold text-sm mb-3 text-stone-900 dark:text-white">Points de données collectés</h4>
-                                                <ul className="space-y-2">
-                                                    {api.dataUsed.map((data, dIdx) => (
-                                                        <li key={dIdx} className="text-xs font-mono text-stone-500 dark:text-stone-400 border-l-2 border-stone-200 dark:border-stone-700 pl-3">
-                                                            {data}
-                                                        </li>
-                                                    ))}
-                                                </ul>
-                                            </div>
-                                            <div>
-                                                <h4 className="font-bold text-sm mb-3 text-stone-900 dark:text-white">Validation Académique</h4>
-                                                <p className="text-sm text-stone-600 dark:text-stone-400 italic border-l-4 border-emerald-500 pl-4 py-1 bg-emerald-50 dark:bg-emerald-900/10">
-                                                    "{api.academicValidation}"
-                                                </p>
-                                                <div className="mt-6">
-                                                    <a href={api.documentation} target="_blank" rel="noreferrer" className="text-sm font-medium text-emerald-600 hover:underline">
-                                                        Voir la documentation officielle →
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                ))}
+                        {/* Note */}
+                        <section id="rating" className="scroll-mt-32">
+                            <h2 className={h2}><span aria-hidden="true" className="text-4xl">🏷️</span> La note A+ à F</h2>
+                            <div className={card}>
+                                <p className={`${muted} mb-6`}>
+                                    La lettre affichée est la note officielle du Sustainable Web Design, calculée par CO2.js à partir des grammes de CO₂ par visite. Elle permet de comparer un résultat CarbWeb avec celui d&apos;autres outils qui utilisent le même barème.
+                                </p>
+                                <ul className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-3">
+                                    {ratings.map((r) => (
+                                        <li key={r.grade} className="p-4 bg-stone-50 dark:bg-stone-800/50 rounded-2xl border border-stone-100 dark:border-stone-800 text-center">
+                                            <div className={`text-3xl font-bold ${r.color}`}>{r.grade}</div>
+                                            <div className="text-xs font-mono text-stone-500 mt-1 whitespace-nowrap">{r.max}</div>
+                                        </li>
+                                    ))}
+                                </ul>
                             </div>
                         </section>
 
-                        {/* Limitations */}
+                        {/* Score et projections */}
+                        <section id="score" className="scroll-mt-32">
+                            <h2 className={h2}><span aria-hidden="true" className="text-4xl">📈</span> Score et projections</h2>
+                            <div className="space-y-6">
+                                <div className={card}>
+                                    <h3 className="text-lg font-bold mb-3">Le score sur 100</h3>
+                                    <p className={`${muted} text-sm mb-4`}>
+                                        Le score sur 100 est un indicateur propre à CarbWeb, pas un standard. Il combine quatre éléments :
+                                    </p>
+                                    <ul className={`${muted} text-sm space-y-2 list-disc pl-5`}>
+                                        <li>le score de performance Lighthouse, jusqu&apos;à 40 points ;</li>
+                                        <li>le poids de la page, jusqu&apos;à 30 points (30 pour 1 Mo ou moins, 10 au-delà de 5 Mo) ;</li>
+                                        <li>les grammes de CO₂ par visite, jusqu&apos;à 20 points, selon les mêmes seuils que la note A+ à F ;</li>
+                                        <li>un hébergement vert, 10 points.</li>
+                                    </ul>
+                                </div>
+                                <div className={card}>
+                                    <h3 className="text-lg font-bold mb-3">Projection annuelle et équivalences</h3>
+                                    <p className={`${muted} text-sm mb-4`}>
+                                        L&apos;estimation annuelle multiplie le CO₂ par visite par le nombre de visites mensuelles que vous indiquez (10 000 par défaut), puis par 12. Elle suppose que chaque visite ressemble à la page analysée.
+                                    </p>
+                                    <p className={`${muted} text-sm`}>
+                                        Les équivalences (arbres, kilomètres en voiture, smartphones) reposent sur des ordres de grandeur courants : 22 kg de CO₂ absorbés par un arbre et par an, 180 g par kilomètre en voiture, 85 kg pour fabriquer un smartphone. Elles servent à se représenter un chiffre, pas à le mesurer.
+                                    </p>
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* Limites */}
                         <section id="limitations" className="scroll-mt-32">
-                            <h2 className="text-3xl font-bold mb-8 flex items-center gap-3">
-                                <span className="text-4xl">⚠️</span> Limites & Incertitudes
-                            </h2>
+                            <h2 className={h2}><span aria-hidden="true" className="text-4xl">⚠️</span> Limites</h2>
                             <div className="bg-orange-50 dark:bg-orange-900/10 rounded-3xl p-8 border border-orange-100 dark:border-orange-900/30">
                                 <div className="space-y-8">
-                                    {limitations.map((limit, idx) => (
-                                        <div key={idx} className="relative pl-8 border-l-2 border-orange-200 dark:border-orange-800">
+                                    {limitations.map((limit) => (
+                                        <div key={limit.category} className="relative pl-8 border-l-2 border-orange-200 dark:border-orange-800">
                                             <h3 className="font-bold text-lg text-stone-900 dark:text-white mb-2">{limit.category}</h3>
-                                            <p className="text-stone-600 dark:text-stone-400 mb-4">{limit.description}</p>
-                                            
-                                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-                                                <div className="bg-white dark:bg-stone-900 p-3 rounded-lg border border-orange-100 dark:border-orange-900/20">
-                                                    <span className="font-bold text-orange-600 dark:text-orange-400 block mb-1">Impact estimé</span>
-                                                    {limit.impact}
-                                                </div>
-                                                <div className="bg-white dark:bg-stone-900 p-3 rounded-lg border border-emerald-100 dark:border-emerald-900/20">
-                                                    <span className="font-bold text-emerald-600 dark:text-emerald-400 block mb-1">Notre mitigation</span>
-                                                    {limit.mitigation}
-                                                </div>
+                                            <p className={`${muted} mb-4`}>{limit.description}</p>
+                                            <div className="bg-white dark:bg-stone-900 p-3 rounded-lg border border-orange-100 dark:border-orange-900/20 text-sm">
+                                                <span className="font-bold text-orange-600 dark:text-orange-400 block mb-1">Conséquence</span>
+                                                {limit.impact}
                                             </div>
                                         </div>
                                     ))}
@@ -538,25 +339,21 @@ export default function MethodologiePage() {
                             </div>
                         </section>
 
-                        {/* Bibliographie */}
+                        {/* Sources */}
                         <section id="bibliography" className="scroll-mt-32">
-                            <h2 className="text-3xl font-bold mb-8 flex items-center gap-3">
-                                <span className="text-4xl">📚</span> Bibliographie
-                            </h2>
+                            <h2 className={h2}><span aria-hidden="true" className="text-4xl">📚</span> Sources</h2>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                {bibliography.map((category, idx) => (
-                                    <div key={idx} className="bg-white dark:bg-stone-900 rounded-3xl p-8 border border-stone-200 dark:border-stone-800 shadow-sm">
+                                {bibliography.map((category) => (
+                                    <div key={category.category} className={card}>
                                         <h3 className="font-bold text-lg mb-6 border-b border-stone-100 dark:border-stone-800 pb-2">{category.category}</h3>
                                         <ul className="space-y-4">
-                                            {category.sources.map((source, sIdx) => (
-                                                <li key={sIdx}>
+                                            {category.sources.map((source) => (
+                                                <li key={source.url}>
                                                     <a href={source.url} target="_blank" rel="noreferrer" className="group block">
-                                                        <h4 className="font-medium text-stone-900 dark:text-white group-hover:text-emerald-600 transition-colors mb-1">
+                                                        <span className="block font-medium text-stone-900 dark:text-white group-hover:text-emerald-600 transition-colors mb-1">
                                                             {source.title} ↗
-                                                        </h4>
-                                                        <p className="text-xs text-stone-500 dark:text-stone-400">
-                                                            {source.description}
-                                                        </p>
+                                                        </span>
+                                                        <span className="block text-xs text-stone-500 dark:text-stone-400">{source.description}</span>
                                                     </a>
                                                 </li>
                                             ))}
@@ -564,8 +361,10 @@ export default function MethodologiePage() {
                                     </div>
                                 ))}
                             </div>
+                            <p className={`text-sm ${muted} mt-8`}>
+                                Une erreur ou une question sur le calcul ? Écrivez à <a href="mailto:contact@helveit.ch" className="text-emerald-600 hover:underline">contact@helveit.ch</a>.
+                            </p>
                         </section>
-
                     </div>
                 </div>
             </main>

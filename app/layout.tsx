@@ -2,6 +2,7 @@
 import type { Metadata } from 'next';
 import { Outfit } from 'next/font/google';
 import './globals.css';
+import { faq } from './faq';
 import { Navigation } from "@/app/component/Navigation";
 import { Footer } from "@/app/component/Footer";
 
@@ -14,7 +15,7 @@ const outfit = Outfit({
 export const metadata: Metadata = {
     metadataBase: new URL('https://carbweb.ch'),
     title: 'Calculer l\'empreinte carbone d\'un site web - Analyse gratuite et précise',
-    description: 'Calculez gratuitement l\'empreinte carbone de votre site web avec nos outils scientifiques basés sur les APIs Google et les standards IEA 2024. Analyse en temps réel et conseils d\'optimisation.',
+    description: 'Calculez gratuitement l\'empreinte carbone d\'une page web : poids mesuré par Google PageSpeed Insights, hébergement vérifié par la Green Web Foundation, CO₂ estimé avec le modèle Sustainable Web Design v4.',
     keywords: [
         'calculer empreinte carbone site web',
         'analyse CO2 site internet',
@@ -30,9 +31,9 @@ export const metadata: Metadata = {
     authors: [{ name: 'CarbWeb' }],
     openGraph: {
         title: 'Calculer l\'empreinte carbone d\'un site web - CarbWeb',
-        description: 'Calculez gratuitement l\'empreinte carbone de votre site web avec nos outils scientifiques basés sur les APIs Google et les standards IEA 2024.',
+        description: 'Calculez gratuitement l\'empreinte carbone d\'une page web avec le modèle Sustainable Web Design v4.',
         type: 'website',
-        locale: 'fr_FR',
+        locale: 'fr_CH',
         url: 'https://carbweb.ch',
         siteName: 'CarbWeb',
         images: [
@@ -86,26 +87,27 @@ export default function RootLayout({
                         "@context": "https://schema.org",
                         "@type": "WebApplication",
                         "name": "CarbWeb - Calculateur d'empreinte carbone web",
-                        "description": "Calculez gratuitement l'empreinte carbone de votre site web avec nos outils scientifiques basés sur les APIs Google et les standards IEA 2024.",
+                        "description": "Calculez gratuitement l'empreinte carbone d'une page web avec le modèle Sustainable Web Design v4 (CO2.js).",
                         "url": "https://carbweb.ch",
                         "applicationCategory": "DeveloperApplication",
                         "operatingSystem": "All",
                         "offers": {
                             "@type": "Offer",
                             "price": "0",
-                            "priceCurrency": "EUR"
+                            "priceCurrency": "CHF"
                         },
                         "featureList": [
                             "Calcul empreinte carbone site web",
                             "Analyse performance environnementale",
                             "Données Google PageSpeed Insights",
-                            "Facteurs CO2 IEA 2024",
+                            "Modèle Sustainable Web Design v4 (CO2.js)",
                             "Vérification hébergement vert",
                             "Conseils optimisation écologique"
                         ],
                         "creator": {
                             "@type": "Organization",
-                            "name": "CarbWeb"
+                            "name": "Helveit",
+                            "url": "https://helveit.ch"
                         }
                     }),
                 }}
@@ -118,32 +120,11 @@ export default function RootLayout({
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
                         "@type": "FAQPage",
-                        "mainEntity": [
-                            {
-                                "@type": "Question",
-                                "name": "Comment calculer l'empreinte carbone d'un site web ?",
-                                "acceptedAnswer": {
-                                    "@type": "Answer",
-                                    "text": "Pour calculer l'empreinte carbone d'un site web, nous analysons la taille des fichiers, le nombre de requêtes HTTP, et appliquons les facteurs CO2 officiels IEA 2024. Notre outil utilise les APIs Google PageSpeed Insights pour obtenir des données précises en temps réel."
-                                }
-                            },
-                            {
-                                "@type": "Question",
-                                "name": "Quel outil utiliser pour mesurer l'impact environnemental d'un site ?",
-                                "acceptedAnswer": {
-                                    "@type": "Answer",
-                                    "text": "CarbWeb utilise les APIs officielles Google PageSpeed Insights et Green Web Foundation pour mesurer précisément l'impact environnemental d'un site web. Les calculs sont basés sur les standards scientifiques IEA 2024."
-                                }
-                            },
-                            {
-                                "@type": "Question",
-                                "name": "Est-ce gratuit de calculer l'empreinte carbone de mon site web ?",
-                                "acceptedAnswer": {
-                                    "@type": "Answer",
-                                    "text": "Oui, notre calculateur d'empreinte carbone web est entièrement gratuit. Vous pouvez analyser n'importe quel site web et obtenir un rapport détaillé avec des conseils d'optimisation."
-                                }
-                            }
-                        ]
+                        "mainEntity": faq.map((item) => ({
+                            "@type": "Question",
+                            "name": item.question,
+                            "acceptedAnswer": { "@type": "Answer", "text": item.answer }
+                        }))
                     }),
                 }}
             />

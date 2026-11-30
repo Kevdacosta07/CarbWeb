@@ -18,10 +18,10 @@ export function Navigation() {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    const navItems = [
+    const navItems: { href: string; label: string; external?: boolean }[] = [
         { href: '/', label: 'Analyseur' },
         { href: '/methodologie', label: 'Méthodologie' },
-        { href: 'https://github.com/Kevdacosta07/CarbWeb', label: 'GitHub', external: true }
+        { href: '/#faq', label: 'Questions' }
     ];
 
     return (

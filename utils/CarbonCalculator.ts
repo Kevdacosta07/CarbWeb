@@ -1,3 +1,6 @@
+import 'server-only';
+import { co2 } from '@tgwf/co2';
+
 
 interface PageSpeedResult {
     score: number;
@@ -65,31 +68,25 @@ interface CarbonAnalysisResult {
 }
 
 export class CarbonCalculator {
-    // 🎯 COEFFICIENTS CORRECTS WEBSITE CARBON CALCULATOR
-    // Source exacte: Sustainable Web Design Model
-    private static readonly CO2_GRAMS_PER_BYTE = 0.000000081; // 0.081 milligramme par byte
+    // Modèle Sustainable Web Design v4, via CO2.js (Green Web Foundation).
+    // C'est le modèle qu'utilisent Website Carbon, Ecograder et la plupart des outils reconnus.
+    private static readonly swd = new co2({ model: 'swd', version: 4 });
+    private static readonly swdRated = new co2({ model: 'swd', version: 4, rating: true });
 
-    // Facteurs de réduction réalistes
-    private static readonly GREEN_HOSTING_REDUCTION = 0.95; // -5% pour hébergement vert
-
-    private static readonly WEB_MEDIAN_CO2 = 0.8; // grammes CO₂ médiane web 2024
-    private static readonly WEB_AVERAGE_SIZE_MB = 2.1; // Taille moyenne page web 2024
+    // Poids médian d'une page mobile : 2,3 Mo (HTTP Archive, Web Almanac 2024).
+    private static readonly WEB_MEDIAN_BYTES = 2_300_000;
+    private static readonly WEB_MEDIAN_CO2 = CarbonCalculator.swd.perByte(CarbonCalculator.WEB_MEDIAN_BYTES, false) as number;
+    private static readonly WEB_AVERAGE_SIZE_MB = 2.3;
     private static readonly BYTES_PER_MB = 1024 * 1024;
 
-    // Estimations de trafic mensuel réalistes
-    private static readonly MONTHLY_VISITORS = {
-        small: 1000,      // Blog personnel
-        medium: 5000,     // Site PME
-        large: 25000,     // Site populaire
-        enterprise: 100000 // Site major
-    };
+    // Hypothèse affichée pour la projection annuelle (l'utilisateur peut la modifier à l'écran).
+    private static readonly DEFAULT_MONTHLY_VISITORS = 10_000;
 
     /**
      Analyse complète avec choix mobile/desktop
      */
     static async analyzeWebsite(url: string, strategy: 'mobile' | 'desktop' = 'mobile'): Promise<CarbonAnalysisResult> {
         try {
-            console.log(`🔍 Début analyse carbone ${strategy.toUpperCase()} pour: ${url}`);
 
             // 1. Analyse des performances avec PageSpeed Insights (avec stratégie)
             const pageSpeedData = await this.getPageSpeedData(url, strategy);
@@ -113,7 +110,7 @@ export class CarbonCalculator {
                 url,
                 strategy, // Ajouter la stratégie
                 score: environmentalScore.score,
-                grade: environmentalScore.grade,
+                grade: this.swdRating(pageSpeedData.resources.totalBytes, greenHosting.green),
                 totalSize: pageSpeedData.resources.totalBytes / this.BYTES_PER_MB,
                 requests: pageSpeedData.resources.requests,
                 co2PerVisit: co2Calculations.co2PerVisit,
@@ -139,14 +136,6 @@ export class CarbonCalculator {
                 comparison
             };
 
-            console.log(`✅ Analyse ${strategy} terminée:`, {
-                co2PerVisit: result.co2PerVisit + 'g',
-                totalSize: result.totalSize.toFixed(1) + 'MB',
-                isGreenHosted: result.isGreenHosted,
-                score: result.score,
-                strategy: strategy
-            });
-
             return result;
 
         } catch (error) {
@@ -159,7 +148,7 @@ export class CarbonCalculator {
      * Récupération des données PageSpeed avec stratégie
      */
     private static async getPageSpeedData(url: string, strategy: 'mobile' | 'desktop' = 'mobile'): Promise<PageSpeedResult> {
-        const apiKey = process.env.NEXT_PUBLIC_PAGESPEED_API_KEY;
+        const apiKey = process.env.PAGESPEED_API_KEY;
         if (!apiKey) {
             throw new Error('Clé API PageSpeed Insights manquante');
         }
@@ -168,8 +157,6 @@ export class CarbonCalculator {
 
         // Utiliser la stratégie dans l'URL de l'API
         const apiUrl = `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=${encodeURIComponent(normalizedUrl)}&key=${apiKey}&category=performance&strategy=${strategy}`;
-
-        console.log(`📊 Appel PageSpeed API (${strategy}) pour: ${normalizedUrl}`);
 
         const response = await fetch(apiUrl);
 
@@ -264,9 +251,7 @@ export class CarbonCalculator {
     private static async checkGreenHosting(url: string): Promise<GreenHostingResult> {
         try {
             const domain = new URL(url.startsWith('http') ? url : `https://${url}`).hostname;
-            const apiUrl = `https://api.thegreenwebfoundation.org/greencheck/${domain}`;
-
-            console.log(`🌱 Vérification hébergement vert pour: ${domain}`);
+            const apiUrl = `https://api.thegreenwebfoundation.org/api/v3/greencheck/${encodeURIComponent(domain)}`;
 
             const response = await fetch(apiUrl);
 
@@ -279,8 +264,8 @@ export class CarbonCalculator {
 
             return {
                 green: data.green || false,
-                hostedby: data.hostedby,
-                hostedbywebsite: data.hostedbywebsite,
+                hostedby: data.hosted_by,
+                hostedbywebsite: data.hosted_by_website,
                 partner: data.partner
             };
 
@@ -291,33 +276,26 @@ export class CarbonCalculator {
     }
 
     /**
-     Coefficient exact
+     * Émissions par visite selon le modèle SWD v4 (CO2.js).
+     * Un hébergement vert réduit la part « centre de données » du calcul.
      */
     private static calculateCorrectCO2(pageSpeedData: PageSpeedResult, isGreenHosted: boolean): { co2PerVisit: number; annualCO2: number } {
-        const totalBytes = pageSpeedData.resources.totalBytes;
-        const sizeMB = totalBytes / this.BYTES_PER_MB;
-
-        console.log(`📊 Calcul CO2 CORRIGÉ pour ${totalBytes} bytes (${sizeMB.toFixed(2)} MB)`);
-
-        // Formule: CO2 = bytes × coefficient_exact
-        let co2PerVisit = totalBytes * this.CO2_GRAMS_PER_BYTE;
-
-        // Application de la réduction pour hébergement vert
-        if (isGreenHosted) {
-            co2PerVisit *= this.GREEN_HOSTING_REDUCTION;
-            console.log(`🌱 Réduction hébergement vert appliquée: -${((1 - this.GREEN_HOSTING_REDUCTION) * 100).toFixed(1)}%`);
-        }
-
-        // Calcul projection annuelle (estimation conservatrice)
-        const estimatedMonthlyVisitors = this.estimateMonthlyVisitors(sizeMB);
-        const annualCO2 = (co2PerVisit * estimatedMonthlyVisitors * 12) / 1000; // en kg
-
-        console.log(`💡 Calcul final: ${co2PerVisit.toFixed(3)}g CO₂ par visite`);
+        const co2PerVisit = this.swd.perByte(pageSpeedData.resources.totalBytes, isGreenHosted) as number;
+        const annualCO2 = (co2PerVisit * this.DEFAULT_MONTHLY_VISITORS * 12) / 1000; // en kg
 
         return {
-            co2PerVisit: Math.round(co2PerVisit * 1000) / 1000, // 3 décimales
-            annualCO2: Math.round(annualCO2 * 100) / 100 // 2 décimales
+            co2PerVisit: Math.round(co2PerVisit * 1000) / 1000,
+            annualCO2: Math.round(annualCO2 * 100) / 100
         };
+    }
+
+    /**
+     * Note officielle du Sustainable Web Design (A+ à F), calculée par CO2.js
+     * à partir des grammes de CO₂ par visite.
+     */
+    private static swdRating(totalBytes: number, isGreenHosted: boolean): string {
+        const result = this.swdRated.perByte(totalBytes, isGreenHosted) as unknown as { rating: string };
+        return result.rating;
     }
 
     /**
@@ -397,7 +375,7 @@ export class CarbonCalculator {
         }
 
         if (sizeMB > this.WEB_AVERAGE_SIZE_MB) {
-            suggestions.push('📉 Votre site est plus lourd que la moyenne web (2.1MB)');
+            suggestions.push('📉 Votre site est plus lourd que la page médiane du web (2,3 Mo)');
         }
 
         // Limiter à 8 suggestions maximum
@@ -422,10 +400,13 @@ export class CarbonCalculator {
         else score += 10;
 
         // Score basé sur l'empreinte carbone (0-20 points)
-        if (co2PerVisit <= 0.5) score += 20;
-        else if (co2PerVisit <= 1) score += 15;
-        else if (co2PerVisit <= 2) score += 10;
-        else score += 5;
+        // Seuils alignés sur la note Sustainable Web Design v4 (g CO₂ par visite)
+        if (co2PerVisit <= 0.079) score += 20;
+        else if (co2PerVisit <= 0.145) score += 16;
+        else if (co2PerVisit <= 0.209) score += 12;
+        else if (co2PerVisit <= 0.278) score += 8;
+        else if (co2PerVisit <= 0.359) score += 5;
+        else score += 2;
 
         // Bonus hébergement vert (0-10 points)
         if (isGreenHosted) score += 10;
@@ -465,7 +446,7 @@ export class CarbonCalculator {
             const reduction = Math.round((1 - vsMedian) * 100);
             vsAverage = `${reduction}% moins polluant que la médiane web`;
         } else if (vsMedian <= 1.1) {
-            vsAverage = "Proche de la médiane web (0.8g CO₂)";
+            vsAverage = `Proche de la médiane web (${CarbonCalculator.WEB_MEDIAN_CO2.toFixed(2)} g CO₂)`;
         } else if (vsMedian <= 1.5) {
             const increase = Math.round((vsMedian - 1) * 100);
             vsAverage = `${increase}% plus polluant que la médiane web`;
@@ -488,23 +469,10 @@ export class CarbonCalculator {
         const annualCO2FromDailyVisits = co2PerVisit * 365; // grammes par an
         const treesNeeded = annualCO2FromDailyVisits / 22000; // conversion en kg puis calcul arbres
 
-        console.log(`📊 Comparaison: ${co2PerVisit}g vs médiane ${this.WEB_MEDIAN_CO2}g = ratio ${vsMedian.toFixed(2)}`);
-        console.log(`📊 Résultat: "${vsAverage}"`);
-
         return {
             vsAverage,
             equivalentKm: Math.round(equivalentKm * 1000) / 1000, // 3 décimales
             treesNeeded: Math.round(treesNeeded * 1000) / 1000    // 3 décimales
         };
-    }
-
-    /**
-     * Estimation du trafic mensuel basé sur la taille
-     */
-    private static estimateMonthlyVisitors(sizeMB: number): number {
-        if (sizeMB <= 1) return this.MONTHLY_VISITORS.large; // Site léger = populaire
-        else if (sizeMB <= 3) return this.MONTHLY_VISITORS.medium;
-        else if (sizeMB <= 5) return this.MONTHLY_VISITORS.small;
-        else return this.MONTHLY_VISITORS.small / 2; // Site lourd = moins de visiteurs
     }
 }

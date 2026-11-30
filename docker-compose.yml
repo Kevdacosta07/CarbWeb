@@ -6,6 +6,8 @@ services:
     image: carbweb/app:latest
     container_name: carbweb_app
     restart: always
+    env_file:
+      - .env.local # PAGESPEED_API_KEY=... (fichier présent seulement sur le VPS)
     expose:
       - "3000"
     environment:

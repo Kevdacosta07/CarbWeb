@@ -5,6 +5,7 @@ import { CarbonAnalyzer } from '@/app/component/CarbonAnalyzer';
 import { CarbonResults } from '@/app/component/CarbonResults';
 import { EcoTips } from '@/app/component/EcoTips';
 import type { CarbonAnalysisResult } from '@/utils/types';
+import { faq } from './faq';
 
 export default function Home() {
   const [analysisData, setAnalysisData] = useState<CarbonAnalysisResult | null>(null);
@@ -89,6 +90,27 @@ export default function Home() {
                     </div>
                 </div>
             )}
+
+            {/* Questions fréquentes (mêmes textes que le JSON-LD FAQPage) */}
+            <section id="faq" aria-labelledby="faq-title" className="mt-32 scroll-mt-28">
+                <h2 id="faq-title" className="text-3xl md:text-4xl font-bold tracking-tight mb-10 text-center">
+                    Questions fréquentes
+                </h2>
+                <div className="max-w-3xl mx-auto divide-y divide-stone-200 dark:divide-stone-800 border-y border-stone-200 dark:border-stone-800">
+                    {faq.map((item) => (
+                        <details key={item.question} className="group py-5">
+                            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                                <h3 className="text-lg font-semibold">{item.question}</h3>
+                                <span aria-hidden="true" className="shrink-0 text-2xl text-emerald-600 dark:text-emerald-500 transition-transform duration-200 group-open:rotate-45">+</span>
+                            </summary>
+                            <p className="mt-4 text-stone-600 dark:text-stone-400 leading-relaxed">{item.answer}</p>
+                        </details>
+                    ))}
+                </div>
+                <p className="mt-8 text-center text-sm text-stone-500 dark:text-stone-400">
+                    Le détail du calcul et ses limites sont expliqués dans la <a href="/methodologie" className="text-emerald-600 dark:text-emerald-500 underline underline-offset-4">méthodologie</a>.
+                </p>
+            </section>
         </div>
       </main>
     </div>

@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { URLValidator } from '@/utils/urlValidator';
-import { CarbonCalculator } from '@/utils/CarbonCalculator';
 import { AnalysisModal } from './AnalysisModal';
 import type { CarbonAnalysisResult } from '@/utils/types';
 
@@ -31,7 +30,6 @@ export function CarbonAnalyzer({ onAnalysis, isLoading, setIsLoading }: CarbonAn
 
         try {
             setAnalysisStage('Validation de l\'URL...');
-            await new Promise(resolve => setTimeout(resolve, 500));
 
             const normalizedUrl = URLValidator.normalizeUrl(url);
             setCurrentAnalysisUrl(normalizedUrl);
@@ -47,7 +45,6 @@ export function CarbonAnalyzer({ onAnalysis, isLoading, setIsLoading }: CarbonAn
             }
 
             setAnalysisStage('Vérification de l\'accessibilité...');
-            await new Promise(resolve => setTimeout(resolve, 800));
 
             const existenceCheck = await URLValidator.checkWebsiteExists(normalizedUrl);
 
@@ -56,19 +53,18 @@ export function CarbonAnalyzer({ onAnalysis, isLoading, setIsLoading }: CarbonAn
                 return;
             }
 
-            setAnalysisStage(`Analyse des performances ${strategy === 'mobile' ? 'mobiles' : 'bureau'}...`);
-            await new Promise(resolve => setTimeout(resolve, 1000));
+            setAnalysisStage(`Analyse des performances ${strategy === 'mobile' ? 'mobiles' : 'bureau'} et de l'hébergement...`);
 
-            setAnalysisStage('Vérification de l\'hébergement vert...');
-            await new Promise(resolve => setTimeout(resolve, 800));
-
-            setAnalysisStage('Calcul de l\'empreinte carbone...');
-            await new Promise(resolve => setTimeout(resolve, 1200));
-
-            const analysisResult = await CarbonCalculator.analyzeWebsite(normalizedUrl, strategy);
-
-            setAnalysisStage('Finalisation du rapport...');
-            await new Promise(resolve => setTimeout(resolve, 600));
+            const response = await fetch('/api/analyze', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ url: normalizedUrl, strategy })
+            });
+            const analysisResult = await response.json();
+            if (!response.ok) {
+                if (response.status === 429) throw new Error('limit');
+                throw new Error(analysisResult?.error || 'PageSpeed');
+            }
 
             const resultWithStrategy = {
                 ...analysisResult,
