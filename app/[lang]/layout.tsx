@@ -41,6 +41,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
         },
         alternates: alternatesFor(lang, '/'),
         category: 'Technology',
+        // Validation de la propriété https://carbweb.ch/ dans Google Search Console
+        verification: { google: 'kUDvd9esscenpuIZDuH0a3SYR_ClJMohw_Zopi-8yGU' },
     };
 }
 
