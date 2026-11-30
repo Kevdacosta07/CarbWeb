@@ -4,10 +4,11 @@ import { readSite } from './siteStore';
 
 export interface ShowcaseEntry {
     host: string;
-    slug: string;
-    grade: string;
-    co2PerVisit: number;
-    pagesMeasured: number | null; // moyenne d'un site entier, sinon null (une seule page)
+    slug: string; // page CarbWeb affichée
+    ownPage: boolean; // le site affiche sa propre note
+    grade: string | null; // null : page pas encore mesurée
+    co2PerVisit: number | null;
+    pagesMeasured: number | null; // moyenne d'un site entier, sinon null
     kinds: EmbedKind[];
     firstSeen: string;
     url: string;
@@ -15,27 +16,30 @@ export interface ShowcaseEntry {
 
 const MAX_AGE_MS = 60 * 24 * 60 * 60 * 1000; // un site absent depuis 60 jours disparaît de la liste
 const ORDER = ['A+', 'A', 'B', 'C', 'D', 'E', 'F'];
+const bare = (h: string) => h.toLowerCase().replace(/^www\./, '');
 
-/** Sites qui affichent leur propre note, avec la mesure que montre leur widget ou badge. */
+/** Tous les sites où le script ou le badge CarbWeb a été vu et vérifié, avec la note qu'ils affichent. */
 export async function getShowcase(): Promise<ShowcaseEntry[]> {
-    const embeds = (await readEmbeds()).filter((e) => Date.now() - new Date(e.lastSeen).getTime() < MAX_AGE_MS);
-    const entries = await Promise.all(embeds.map(async (e): Promise<ShowcaseEntry | null> => {
-        const site = e.slug.includes('/') ? null : (await readSite(e.slug))?.summary;
-        const report = await readReport(e.slug);
+    const embeds = (await readEmbeds()).filter((e) => e.verified && Date.now() - new Date(e.lastSeen).getTime() < MAX_AGE_MS);
+    const entries = await Promise.all(embeds.map(async (e): Promise<ShowcaseEntry> => {
+        const own = e.slugs.find((s) => bare(s.split('/')[0]) === e.host);
+        const slug = own || e.slugs[0];
+        const site = slug.includes('/') ? null : (await readSite(slug))?.summary;
+        const report = await readReport(slug);
         const page = report?.latest.mobile ?? report?.latest.desktop;
-        if (!site && !page) return null;
         return {
             host: e.host,
-            slug: e.slug,
-            grade: site ? site.grade : page!.grade,
-            co2PerVisit: site ? site.avgCo2 : page!.co2PerVisit,
-            pagesMeasured: site ? site.pagesMeasured : null,
+            slug,
+            ownPage: Boolean(own),
+            grade: site?.grade ?? page?.grade ?? null,
+            co2PerVisit: site?.avgCo2 ?? page?.co2PerVisit ?? null,
+            pagesMeasured: site?.pagesMeasured ?? null,
             kinds: (Object.keys(e.kinds) as EmbedKind[]).sort(),
             firstSeen: e.firstSeen,
-            url: page?.url || `https://${e.host}/`,
+            url: e.pageUrl || `https://${e.host}/`,
         };
     }));
-    return entries
-        .filter((e): e is ShowcaseEntry => e !== null)
-        .sort((a, b) => ORDER.indexOf(a.grade) - ORDER.indexOf(b.grade) || a.co2PerVisit - b.co2PerVisit || a.host.localeCompare(b.host));
+    // Sites notés d'abord (de A+ à F), puis ceux sans note
+    const rank = (g: string | null) => (g ? ORDER.indexOf(g) : ORDER.length);
+    return entries.sort((a, b) => rank(a.grade) - rank(b.grade) || (a.co2PerVisit ?? 0) - (b.co2PerVisit ?? 0) || a.host.localeCompare(b.host));
 }

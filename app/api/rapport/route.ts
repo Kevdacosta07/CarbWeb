@@ -17,9 +17,9 @@ export async function GET(request: NextRequest) {
         ? { host: siteReport.host, finishedAt: siteReport.finishedAt, isGreenHosted: siteReport.isGreenHosted ?? false, ...siteReport.summary }
         : undefined;
 
-    if (!report && !site) return NextResponse.json({ error: 'Aucun rapport pour cette page' }, { status: 404, headers: cors });
-    // Appel venant du widget installé sur un site : on le note pour la liste des sites qui affichent leur note.
+    // Appel venant du widget installé sur un site : on le note pour la liste publique des sites qui utilisent le script.
     recordEmbed(request, slug, 'widget');
+    if (!report && !site) return NextResponse.json({ error: 'Aucun rapport pour cette page' }, { status: 404, headers: cors });
     const body = report ? { ...report, site } : { slug, url: `https://${slug}/`, latest: {}, history: [], site };
     return NextResponse.json(body, { headers: { ...cors, 'Cache-Control': 'public, max-age=300' } });
 }
