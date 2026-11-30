@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server';
 import { readReport, slugFromSegments } from '@/utils/reportStore';
 import { readSite } from '@/utils/siteStore';
+import { recordEmbed } from '@/utils/embedStore';
 
 // Badge SVG à intégrer : https://carbweb.ch/badge/exemple.ch.svg
 const GRADE_COLORS: Record<string, string> = {
@@ -41,6 +42,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     const pageResult = report?.latest.mobile ?? report?.latest.desktop;
     // Domaine seul : la moyenne du site entier est prioritaire sur la mesure de l'accueil
     const result = site ? { co2PerVisit: site.avgCo2, grade: site.grade } : pageResult;
+    if (result) recordEmbed(request, slug, 'badge');
 
     const co2 = result ? result.co2PerVisit.toFixed(2).replace('.', L.dec) : '';
     const svg = result

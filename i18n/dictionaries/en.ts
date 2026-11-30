@@ -23,6 +23,7 @@ export const en: Dict = {
             language: 'Language',
         },
         footer: {
+            showcase: 'Sites showing their rating',
             rights: 'All rights reserved.',
             questions: 'Questions',
             builtBy: 'Built by',
@@ -414,6 +415,30 @@ export const en: Dict = {
         ] as [string, string][],
         fieldsMore: 'The calculation is explained in detail in the [methodology](/methodologie).',
         licence: 'CarbWeb’s code is released under the MIT licence.',
+    },
+
+    showcase: {
+        nav: 'Sites showing their rating',
+        metaTitle: 'Websites that display their carbon footprint with CarbWeb',
+        metaDescription: 'The list of websites that display their CarbWeb carbon rating with the widget or badge: A+ to F rating, grams of CO₂ per visit and a detailed report.',
+        titleA: 'Sites that show',
+        titleB: 'their rating',
+        intro: 'These websites show their visitors the carbon footprint of their pages with the CarbWeb widget or badge. A simple, verifiable way to make their commitment visible.',
+        empty: 'No website displays its rating yet. Yours could be the first.',
+        cta: 'Add the widget to your site',
+        since: 'Since {date}',
+        widget: 'Widget',
+        badge: 'Badge',
+        average: 'average of {count} pages',
+        perVisit: 'CO₂ per visit',
+        report: 'See the report',
+        visit: 'Visit the site',
+        howTitle: 'Getting listed here',
+        howText: '[Analyse your site](/), then add the [widget or the badge](/developpeurs) to your pages. Your site appears here automatically as soon as it displays its own rating, usually within an hour.',
+        privacy: 'CarbWeb spots these sites from the address of the page that displays the widget or badge. Only the site’s domain is kept, no data about its visitors. A site that removes the widget drops off the list after 60 days. To be removed sooner: [contact@helveit.ch](mailto:contact@helveit.ch).',
+        homeTitle: 'Sites showing their rating',
+        homeText: 'Websites that show their carbon footprint to their visitors with CarbWeb.',
+        homeLink: 'See all sites →',
     },
 
     methodology: {

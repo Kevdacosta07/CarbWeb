@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { readReport, slugFor } from '@/utils/reportStore';
 import { readSite } from '@/utils/siteStore';
+import { recordEmbed } from '@/utils/embedStore';
 
 // Lecture publique d'un rapport déjà calculé : GET /api/rapport?url=exemple.ch
 // Pour un domaine seul (sans chemin), la moyenne du site est ajoutée dans « site » quand elle existe.
@@ -17,6 +18,8 @@ export async function GET(request: NextRequest) {
         : undefined;
 
     if (!report && !site) return NextResponse.json({ error: 'Aucun rapport pour cette page' }, { status: 404, headers: cors });
+    // Appel venant du widget installé sur un site : on le note pour la liste des sites qui affichent leur note.
+    recordEmbed(request, slug, 'widget');
     const body = report ? { ...report, site } : { slug, url: `https://${slug}/`, latest: {}, history: [], site };
     return NextResponse.json(body, { headers: { ...cors, 'Cache-Control': 'public, max-age=300' } });
 }

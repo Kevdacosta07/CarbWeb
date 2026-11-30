@@ -6,6 +6,12 @@ import { isLocale, localePath, type Locale } from '@/i18n/config';
 import { getDict } from '@/i18n/get';
 import { Rich } from '@/i18n/Rich';
 import { formatBytes, formatGrams, GRADE_TEXT_COLORS } from '@/utils/format';
+import { getShowcase } from '@/utils/showcase';
+import { ShowcaseList } from '@/app/component/ShowcaseList';
+
+// La liste des sites qui affichent leur note est relue au plus toutes les 10 minutes
+// (après un déploiement, la page est régénérée dès la première visite passé ce délai).
+export const revalidate = 600;
 
 type Row = { code: string; name: string; error?: boolean; co2PerVisit?: number; totalBytes?: number; grade?: string };
 
@@ -32,6 +38,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     const dict = getDict(lang);
     const t = dict.home;
     const sample = examples();
+    const showcase = (await getShowcase()).slice(0, 6);
     const cantons = dict.barometer.cantons;
 
     return (
@@ -90,6 +97,22 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                                     </div>
                                 ))}
                             </div>
+                        </section>
+                    )}
+
+                    {/* Sites qui affichent leur note (seulement s'il y en a) */}
+                    {showcase.length > 0 && (
+                        <section className={section} aria-labelledby="showcase-title">
+                            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-8">
+                                <div>
+                                    <h2 id="showcase-title" className={h2}>{dict.showcase.homeTitle}</h2>
+                                    <p className="mt-2 text-stone-600 dark:text-stone-400">{dict.showcase.homeText}</p>
+                                </div>
+                                <Link href={localePath(lang, '/sites')} className="text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:underline underline-offset-4 shrink-0">
+                                    {dict.showcase.homeLink}
+                                </Link>
+                            </div>
+                            <ShowcaseList entries={showcase} lang={lang} t={dict.showcase} />
                         </section>
                     )}
 

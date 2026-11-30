@@ -24,6 +24,7 @@ export const fr = {
             language: 'Langue',
         },
         footer: {
+            showcase: 'Ils affichent leur note',
             rights: 'Tous droits réservés.',
             questions: 'Questions',
             builtBy: 'Développé par',
@@ -415,6 +416,30 @@ export const fr = {
         ] as [string, string][],
         fieldsMore: 'Le détail du calcul est expliqué dans la [méthodologie](/methodologie).',
         licence: 'Le code de CarbWeb est publié sous licence MIT.',
+    },
+
+    showcase: {
+        nav: 'Ils affichent leur note',
+        metaTitle: 'Sites qui affichent leur empreinte carbone avec CarbWeb',
+        metaDescription: 'La liste des sites qui affichent leur note carbone CarbWeb avec le widget ou le badge : note de A+ à F, grammes de CO₂ par visite et rapport détaillé.',
+        titleA: 'Ils affichent',
+        titleB: 'leur note',
+        intro: 'Ces sites montrent à leurs visiteurs l’empreinte carbone de leurs pages avec le widget ou le badge CarbWeb. Une façon simple et vérifiable de rendre leur démarche visible.',
+        empty: 'Aucun site n’affiche encore sa note. Le vôtre peut être le premier.',
+        cta: 'Ajouter le widget à votre site',
+        since: 'Depuis {date}',
+        widget: 'Widget',
+        badge: 'Badge',
+        average: 'moyenne de {count} pages',
+        perVisit: 'CO₂ par visite',
+        report: 'Voir le rapport',
+        visit: 'Visiter le site',
+        howTitle: 'Apparaître dans cette liste',
+        howText: '[Analysez votre site](/), puis ajoutez le [widget ou le badge](/developpeurs) à vos pages. Votre site apparaît ici automatiquement dès qu’il affiche sa propre note, généralement dans l’heure.',
+        privacy: 'CarbWeb repère ces sites grâce à l’adresse de la page qui affiche le widget ou le badge. Seul le domaine du site est conservé, aucune donnée sur ses visiteurs. Un site qui retire le widget disparaît de la liste après 60 jours. Pour être retiré plus tôt : [contact@helveit.ch](mailto:contact@helveit.ch).',
+        homeTitle: 'Ils affichent leur note',
+        homeText: 'Des sites qui montrent leur empreinte carbone à leurs visiteurs avec CarbWeb.',
+        homeLink: 'Voir tous les sites →',
     },
 
     methodology: {

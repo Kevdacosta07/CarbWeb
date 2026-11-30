@@ -31,6 +31,9 @@ export function Footer() {
                         <Link href={localePath(lang, '/barometre')} className="hover:text-emerald-600 dark:hover:text-emerald-500 transition-colors">
                             {t.nav.barometer}
                         </Link>
+                        <Link href={localePath(lang, '/sites')} className="hover:text-emerald-600 dark:hover:text-emerald-500 transition-colors">
+                            {t.footer.showcase}
+                        </Link>
                         <Link href={localePath(lang, '/developpeurs')} className="hover:text-emerald-600 dark:hover:text-emerald-500 transition-colors">
                             {t.nav.developers}
                         </Link>

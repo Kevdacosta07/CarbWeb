@@ -23,6 +23,7 @@ export const de: Dict = {
             language: 'Sprache',
         },
         footer: {
+            showcase: 'Sie zeigen ihre Note',
             rights: 'Alle Rechte vorbehalten.',
             questions: 'Fragen',
             builtBy: 'Entwickelt von',
@@ -414,6 +415,30 @@ export const de: Dict = {
         ] as [string, string][],
         fieldsMore: 'Die Details der Berechnung werden in der [Methodik](/methodologie) erklärt.',
         licence: 'Der Code von CarbWeb ist unter der MIT-Lizenz veröffentlicht.',
+    },
+
+    showcase: {
+        nav: 'Sie zeigen ihre Note',
+        metaTitle: 'Websites, die ihren CO2-Fussabdruck mit CarbWeb zeigen',
+        metaDescription: 'Die Liste der Websites, die ihre CarbWeb-Note mit dem Widget oder Badge anzeigen: Note von A+ bis F, Gramm CO₂ pro Besuch und detaillierter Bericht.',
+        titleA: 'Sie zeigen',
+        titleB: 'ihre Note',
+        intro: 'Diese Websites zeigen ihren Besucherinnen und Besuchern den CO2-Fussabdruck ihrer Seiten mit dem CarbWeb-Widget oder -Badge. Ein einfacher und überprüfbarer Weg, ihr Engagement sichtbar zu machen.',
+        empty: 'Noch keine Website zeigt ihre Note an. Ihre kann die erste sein.',
+        cta: 'Widget auf Ihrer Website einbinden',
+        since: 'Seit {date}',
+        widget: 'Widget',
+        badge: 'Badge',
+        average: 'Durchschnitt von {count} Seiten',
+        perVisit: 'CO₂ pro Besuch',
+        report: 'Bericht ansehen',
+        visit: 'Website besuchen',
+        howTitle: 'In dieser Liste erscheinen',
+        howText: '[Analysieren Sie Ihre Website](/) und binden Sie danach das [Widget oder das Badge](/developpeurs) in Ihre Seiten ein. Ihre Website erscheint hier automatisch, sobald sie ihre eigene Note anzeigt, meist innerhalb einer Stunde.',
+        privacy: 'CarbWeb erkennt diese Websites an der Adresse der Seite, die das Widget oder Badge anzeigt. Gespeichert wird nur die Domain der Website, keine Daten über ihre Besucher. Eine Website, die das Widget entfernt, verschwindet nach 60 Tagen aus der Liste. Für eine frühere Entfernung: [contact@helveit.ch](mailto:contact@helveit.ch).',
+        homeTitle: 'Sie zeigen ihre Note',
+        homeText: 'Websites, die ihren Besuchern ihren CO2-Fussabdruck mit CarbWeb zeigen.',
+        homeLink: 'Alle Websites ansehen →',
     },
 
     methodology: {
