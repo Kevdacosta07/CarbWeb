@@ -4,6 +4,8 @@
  * Options : data-page (page mesurée, par défaut le domaine du site), data-position
  * (bottom-right par défaut, ou bottom-left), data-theme (auto, light ou dark), data-lang (fr, de, en ;
  * par défaut la langue de la page).
+ * data-target : sélecteur CSS d'un élément où afficher la pastille (dans la page, par exemple le pied de page)
+ * au lieu d'un coin de l'écran.
  * data-manual : ne rien afficher tout seul, puis appeler CarbWeb.mount({ page }) / CarbWeb.unmount().
  */
 (function () {
@@ -29,7 +31,7 @@
     function mb(bytes) { return (bytes / 1e6).toFixed(2).replace('.', T.dec) + ' ' + T.unit; }
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-    function render(report, position, theme, lang) {
+    function render(report, position, theme, lang, target) {
         T = TEXT[lang] || TEXT.fr;
         var langPrefix = lang === 'de' || lang === 'en' ? '/' + lang : '';
         var site = report.site;
@@ -49,7 +51,13 @@
 
         var host = document.createElement('div');
         host.setAttribute('data-carbweb-widget', '');
-        host.style.cssText = 'position:fixed;bottom:16px;' + position + ':16px;z-index:2147483000;';
+        if (target) {
+            // Pastille intégrée dans la page : la fiche s'ouvre au-dessus, alignée à gauche.
+            position = 'left';
+            host.style.cssText = 'position:relative;display:inline-block;vertical-align:middle;z-index:30;';
+        } else {
+            host.style.cssText = 'position:fixed;bottom:16px;' + position + ':16px;z-index:2147483000;';
+        }
         var root = host.attachShadow ? host.attachShadow({ mode: 'open' }) : host;
 
         root.innerHTML =
@@ -97,7 +105,7 @@
         document.addEventListener('click', onClick);
         listeners = [['keydown', onKey], ['click', onClick]];
         current = host;
-        document.body.appendChild(host);
+        (target || document.body).appendChild(host);
     }
 
     function unmount() {
@@ -118,7 +126,13 @@
         var mine = ++token;
         fetch(ORIGIN + '/api/rapport?url=' + encodeURIComponent(page))
             .then(function (res) { return res.ok ? res.json() : null; })
-            .then(function (report) { if (report && mine === token) render(report, position, theme, lang); })
+            .then(function (report) {
+                if (!report || mine !== token) return;
+                var target = null;
+                if (options.target) { try { target = document.querySelector(options.target); } catch (e) { target = null; } }
+                if (options.target && !target) return; // élément introuvable : ne rien afficher
+                render(report, position, theme, lang, target);
+            })
             .catch(function () { /* pas de rapport : rien à afficher */ });
     }
 
@@ -129,7 +143,8 @@
             page: script.getAttribute('data-page') || undefined,
             position: script.getAttribute('data-position') || undefined,
             theme: script.getAttribute('data-theme') || undefined,
-            lang: script.getAttribute('data-lang') || undefined
+            lang: script.getAttribute('data-lang') || undefined,
+            target: script.getAttribute('data-target') || undefined
         };
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { mount(opts); });
         else mount(opts);

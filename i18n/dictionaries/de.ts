@@ -380,6 +380,7 @@ export const de: Dict = {
             '`data-position="bottom-left"`: links statt rechts.',
             '`data-theme`: `auto` (Standard), `light` oder `dark`.',
             '`data-lang`: `fr`, `de` oder `en` (standardmässig die Sprache Ihrer Seite).',
+            '`data-target="#carbweb"`: die Pastille in einem Element Ihrer Seite anzeigen (zum Beispiel in der Fusszeile) statt in einer Bildschirmecke. Fügen Sie dazu einfach `<div id="carbweb"></div>` an der gewünschten Stelle ein.',
             'Für eine reine Domain (`data-page="exemple.ch"`) zeigen Widget und Badge den Durchschnitt der Website, wenn eine Analyse der ganzen Website durchgeführt wurde, sonst die Messung der Startseite.',
             'Das Widget ist in einem Shadow DOM isoliert: Es verändert die Styles Ihrer Website nicht und wiegt rund 9 KB.',
         ],

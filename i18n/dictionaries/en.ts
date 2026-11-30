@@ -380,6 +380,7 @@ export const en: Dict = {
             '`data-position="bottom-left"`: on the left instead of the right.',
             '`data-theme`: `auto` (default), `light` or `dark`.',
             '`data-lang`: `fr`, `de` or `en` (by default, your page’s language).',
+            '`data-target="#carbweb"`: show the pill inside an element of your page (for example the footer) instead of a corner of the screen. Just add `<div id="carbweb"></div>` where you want it.',
             'For a bare domain (`data-page="exemple.ch"`), the widget and badge show the site average if a whole-site analysis has been run, otherwise the homepage measurement.',
             'The widget is isolated in a Shadow DOM: it does not change your site’s styles and weighs about 9 KB.',
         ],

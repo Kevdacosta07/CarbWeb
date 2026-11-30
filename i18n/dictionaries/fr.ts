@@ -381,6 +381,7 @@ export const fr = {
             '`data-position="bottom-left"` : à gauche plutôt qu’à droite.',
             '`data-theme` : `auto` (par défaut), `light` ou `dark`.',
             '`data-lang` : `fr`, `de` ou `en` (par défaut, la langue de votre page).',
+            '`data-target="#carbweb"` : afficher la pastille dans un élément de votre page (par exemple le pied de page) plutôt que dans un coin de l’écran. Ajoutez simplement `<div id="carbweb"></div>` à l’endroit voulu.',
             'Pour un domaine seul (`data-page="exemple.ch"`), le widget et le badge affichent la moyenne du site si une analyse du site entier a été faite, sinon la mesure de l’accueil.',
             'Le widget est isolé dans un Shadow DOM : il ne modifie pas les styles de votre site et pèse environ 9 Ko.',
         ],
