@@ -1,5 +1,7 @@
 'use client';
 
+import { useLocale } from '@/i18n/LocaleProvider';
+
 interface AnalysisModalProps {
     isOpen: boolean;
     stage: string;
@@ -7,6 +9,7 @@ interface AnalysisModalProps {
 }
 
 export function AnalysisModal({ isOpen, stage, url }: AnalysisModalProps) {
+    const { t } = useLocale();
     if (!isOpen) return null;
 
     return (
@@ -25,7 +28,7 @@ export function AnalysisModal({ isOpen, stage, url }: AnalysisModalProps) {
 
                 {/* Status Text */}
                 <h3 className="text-2xl font-bold text-stone-900 dark:text-white mb-2 tracking-tight">
-                    Analyse en cours
+                    {t.analyzer.modalTitle}
                 </h3>
                 
                 {url && (
@@ -38,7 +41,7 @@ export function AnalysisModal({ isOpen, stage, url }: AnalysisModalProps) {
                 <div className="flex items-center gap-3 px-4 py-2 bg-white dark:bg-stone-900 rounded-full border border-stone-200 dark:border-stone-800 shadow-sm">
                     <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
                     <span className="text-sm font-medium text-stone-600 dark:text-stone-300">
-                        {stage || 'Initialisation...'}
+                        {stage || t.analyzer.modalInit}
                     </span>
                 </div>
 

@@ -2,25 +2,27 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { hostFor, readSite } from '@/utils/siteStore';
 import { formatGrams } from '@/utils/format';
+import { alternatesFor, fmt, isLocale, type Locale } from '@/i18n/config';
+import { getDict } from '@/i18n/get';
 import { SiteReportView } from './SiteReportView';
 
 export const dynamic = 'force-dynamic';
 
-type Props = { params: Promise<{ host: string }> };
+type Props = { params: Promise<{ lang: string; host: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-    const host = hostFor(decodeURIComponent((await params).host));
+    const p = await params;
+    const lang = (isLocale(p.lang) ? p.lang : 'fr') as Locale;
+    const t = getDict(lang).reportMeta;
+    const host = hostFor(decodeURIComponent(p.host));
     const site = host ? await readSite(host) : null;
-    if (!site) return { title: 'Rapport introuvable', robots: { index: false } };
+    if (!site || !host) return { title: t.notFound, robots: { index: false } };
     const s = site.summary;
-    const title = s
-        ? `Empreinte carbone du site ${host} : ${formatGrams(s.avgCo2)} par page en moyenne (note ${s.grade})`
-        : `Analyse du site ${host} en cours`;
     return {
-        title,
-        description: s ? `Moyenne de ${s.pagesMeasured} pages mesurées par CarbWeb, avec les corrections communes à plusieurs pages.` : undefined,
+        title: s ? fmt(t.siteTitle, { host, co2: formatGrams(s.avgCo2, 2, lang), grade: s.grade }) : fmt(t.siteRunning, { host }),
+        description: s ? fmt(t.siteDescription, { count: s.pagesMeasured }) : undefined,
         robots: { index: false, follow: true },
-        alternates: { canonical: `/rapport/site/${host}` },
+        alternates: alternatesFor(lang, `/rapport/site/${host}`),
     };
 }
 

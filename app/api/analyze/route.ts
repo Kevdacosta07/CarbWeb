@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { analyzeWebsite } from '@/utils/CarbonCalculator';
 import { freshResult, saveResult, slugFor } from '@/utils/reportStore';
 import type { Strategy } from '@/utils/types';
+import { codeFromMessage } from '@/i18n/errors';
 
 // La clé PageSpeed reste sur le serveur (PAGESPEED_API_KEY) : elle n'est jamais envoyée au navigateur.
 // Chaque analyse réussie est enregistrée et publiée sur /rapport/<page>.
@@ -47,13 +48,13 @@ export async function POST(request: NextRequest) {
     try {
         body = await request.json();
     } catch {
-        return NextResponse.json({ error: 'Requête invalide' }, { status: 400 });
+        return NextResponse.json({ error: 'Requête invalide', code: 'invalid_url' }, { status: 400 });
     }
 
     const url = normalize(body.url);
     const slug = url ? slugFor(url.toString()) : null;
     if (!url || !slug) {
-        return NextResponse.json({ error: 'URL invalide' }, { status: 400 });
+        return NextResponse.json({ error: 'URL invalide', code: 'invalid_url' }, { status: 400 });
     }
     const strategy: Strategy = body.strategy === 'desktop' ? 'desktop' : 'mobile';
 
@@ -61,7 +62,7 @@ export async function POST(request: NextRequest) {
     if (cached) return NextResponse.json({ slug, result: cached, cached: true });
 
     if (rateLimited(clientIp(request))) {
-        return NextResponse.json({ error: 'Trop d’analyses en peu de temps. Réessayez dans quelques minutes.' }, { status: 429 });
+        return NextResponse.json({ error: 'Trop d’analyses en peu de temps. Réessayez dans quelques minutes.', code: 'rate_limited' }, { status: 429 });
     }
 
     const key = `${strategy}:${slug}`;
@@ -77,6 +78,6 @@ export async function POST(request: NextRequest) {
     } catch (error) {
         const message = error instanceof Error ? error.message : 'Erreur inconnue';
         const status = message.includes('(429)') ? 503 : 502;
-        return NextResponse.json({ error: message }, { status });
+        return NextResponse.json({ error: message, code: codeFromMessage(message) }, { status });
     }
 }

@@ -117,6 +117,8 @@ La clé Google PageSpeed Insights est lue côté serveur dans la variable `PAGES
 
 ## 🧭 Fonctionnalités
 
+- **Trois langues** : français à la racine, allemand sous `/de`, anglais sous `/en` (`proxy.ts`, `app/[lang]`, dictionnaires dans `i18n/dictionaries`). Le widget suit la langue de la page (`data-lang`), le badge accepte `?lang=de|en`.
+
 - **Rapport public par page** : `/rapport/<domaine>[/chemin]`, avec historique des mesures (fichiers JSON dans `data/reports`, volume Docker `./data`).
 - **Corrections chiffrées** : images, JavaScript et CSS signalés par Lighthouse, avec l'économie en octets et en CO₂, et la note estimée après corrections.
 - **Chiffre suisse** : même calcul avec l'électricité suisse (CO2.js, données Ember).
@@ -138,3 +140,7 @@ CarbWeb contribue à la sensibilisation environnementale du secteur web en fourn
 ---
 
 *Ce projet s'inscrit dans une démarche de développement durable et de responsabilité numérique.*
+
+## 📄 Licence
+
+Code publié sous licence [MIT](LICENSE). Les données du baromètre peuvent être reprises avec la mention « Baromètre CarbWeb » et un lien vers https://carbweb.ch/barometre.

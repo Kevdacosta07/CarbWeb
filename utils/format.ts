@@ -1,12 +1,25 @@
 // Formats d'affichage partagés (client et serveur). 1 Ko = 1 000 octets, comme dans la méthodologie.
-export function formatBytes(bytes: number): string {
-    if (!bytes || bytes < 1000) return `${Math.round(bytes || 0)} o`;
-    if (bytes < 1_000_000) return `${Math.round(bytes / 1000).toLocaleString('fr-CH')} Ko`;
-    return `${(bytes / 1_000_000).toLocaleString('fr-CH', { maximumFractionDigits: 2 })} Mo`;
+import { intlLocale, type Locale } from '@/i18n/config';
+
+const UNITS: Record<Locale, { b: string; kb: string; mb: string }> = {
+    fr: { b: 'o', kb: 'Ko', mb: 'Mo' },
+    de: { b: 'B', kb: 'KB', mb: 'MB' },
+    en: { b: 'B', kb: 'KB', mb: 'MB' },
+};
+
+export function formatNumber(n: number, lang: Locale = 'fr', digits = 1): string {
+    return n.toLocaleString(intlLocale[lang], { maximumFractionDigits: digits });
 }
 
-export function formatGrams(g: number, digits = 2): string {
-    return `${g.toLocaleString('fr-CH', { minimumFractionDigits: digits, maximumFractionDigits: digits })} g`;
+export function formatBytes(bytes: number, lang: Locale = 'fr'): string {
+    const u = UNITS[lang];
+    if (!bytes || bytes < 1000) return `${Math.round(bytes || 0)} ${u.b}`;
+    if (bytes < 1_000_000) return `${Math.round(bytes / 1000).toLocaleString(intlLocale[lang])} ${u.kb}`;
+    return `${(bytes / 1_000_000).toLocaleString(intlLocale[lang], { maximumFractionDigits: 2 })} ${u.mb}`;
+}
+
+export function formatGrams(g: number, digits = 2, lang: Locale = 'fr'): string {
+    return `${g.toLocaleString(intlLocale[lang], { minimumFractionDigits: digits, maximumFractionDigits: digits })} g`;
 }
 
 export function shortUrl(url: string, max = 60): string {
@@ -20,8 +33,12 @@ export function shortUrl(url: string, max = 60): string {
     }
 }
 
-export function formatDate(iso: string): string {
-    return new Date(iso).toLocaleString('fr-CH', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Zurich' });
+export function formatDate(iso: string, lang: Locale = 'fr', withTime = true): string {
+    return new Date(iso).toLocaleString(intlLocale[lang], {
+        day: 'numeric', month: 'long', year: 'numeric',
+        ...(withTime ? { hour: '2-digit', minute: '2-digit' } : {}),
+        timeZone: 'Europe/Zurich',
+    });
 }
 
 export const GRADE_TEXT_COLORS: Record<string, string> = {

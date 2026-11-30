@@ -1,0 +1,24 @@
+import { NextResponse, type NextRequest } from 'next/server';
+
+// Le français est servi à la racine (/, /methodologie…), l'allemand et l'anglais sous /de et /en.
+// Les adresses sans préfixe sont réécrites en interne vers /fr ; /fr/... est redirigé vers la racine.
+export function proxy(request: NextRequest) {
+    const { pathname } = request.nextUrl;
+
+    if (pathname === '/fr' || pathname.startsWith('/fr/')) {
+        const url = request.nextUrl.clone();
+        url.pathname = pathname.slice(3) || '/';
+        return NextResponse.redirect(url, 308);
+    }
+    if (pathname === '/de' || pathname.startsWith('/de/') || pathname === '/en' || pathname.startsWith('/en/')) {
+        return NextResponse.next();
+    }
+    const url = request.nextUrl.clone();
+    url.pathname = `/fr${pathname === '/' ? '' : pathname}`;
+    return NextResponse.rewrite(url);
+}
+
+export const config = {
+    // Pas pour l'API, le badge, les fichiers internes de Next.js ni les fichiers publics
+    matcher: ['/((?!api/|badge/|_next/|widget\\.js|favicon\\.ico|og-image\\.png|robots\\.txt|sitemap\\.xml).*)'],
+};

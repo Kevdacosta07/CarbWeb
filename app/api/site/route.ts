@@ -26,10 +26,10 @@ export async function POST(request: NextRequest) {
     try {
         body = await request.json();
     } catch {
-        return NextResponse.json({ error: 'Requête invalide' }, { status: 400 });
+        return NextResponse.json({ error: 'Requête invalide', code: 'invalid_url' }, { status: 400 });
     }
     const host = typeof body.url === 'string' ? hostFor(body.url) : null;
-    if (!host) return NextResponse.json({ error: 'Adresse invalide' }, { status: 400 });
+    if (!host) return NextResponse.json({ error: 'Adresse invalide', code: 'invalid_url' }, { status: 400 });
 
     const existing = await readSite(host);
     if (existing && (isRunning(host) || (existing.status === 'done' && existing.finishedAt
@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ host, status: existing.status, reused: true });
     }
     if (rateLimited(request)) {
-        return NextResponse.json({ error: 'Trop d’analyses de site en peu de temps. Réessayez dans une heure.' }, { status: 429 });
+        return NextResponse.json({ error: 'Trop d’analyses de site en peu de temps. Réessayez dans une heure.', code: 'site_rate_limited' }, { status: 429 });
     }
     const site = await startSiteAnalysis(host);
     return NextResponse.json({ host, status: site.status, reused: false }, { status: 202 });

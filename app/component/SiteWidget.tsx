@@ -2,14 +2,15 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { stripLocale } from '@/i18n/config';
 
 declare global {
-    interface Window { CarbWeb?: { mount: (o?: { page?: string; position?: string; theme?: string }) => void; unmount: () => void } }
+    interface Window { CarbWeb?: { mount: (o?: { page?: string; position?: string; theme?: string; lang?: string }) => void; unmount: () => void } }
 }
 
 // Affiche le widget CarbWeb sur carbweb.ch : la note de carbweb.ch, ou sur un rapport celle de la page analysée (aperçu).
 export function SiteWidget() {
-    const pathname = usePathname();
+    const { lang, path: pathname } = stripLocale(usePathname());
 
     useEffect(() => {
         const page = pathname.startsWith('/rapport/site/')
@@ -17,7 +18,7 @@ export function SiteWidget() {
             : pathname.startsWith('/rapport/')
                 ? decodeURIComponent(pathname.slice('/rapport/'.length))
                 : 'carbweb.ch';
-        const mount = () => window.CarbWeb?.mount({ page });
+        const mount = () => window.CarbWeb?.mount({ page, lang });
 
         if (window.CarbWeb) {
             mount();
@@ -34,7 +35,7 @@ export function SiteWidget() {
             script.addEventListener('load', mount, { once: true });
         }
         return () => window.CarbWeb?.unmount();
-    }, [pathname]);
+    }, [pathname, lang]);
 
     return null;
 }

@@ -2,7 +2,8 @@
  * Widget CarbWeb : affiche la note carbone d'une page en bas de l'écran.
  * <script src="https://carbweb.ch/widget.js" data-page="exemple.ch" defer></script>
  * Options : data-page (page mesurée, par défaut le domaine du site), data-position
- * (bottom-right par défaut, ou bottom-left), data-theme (auto, light ou dark).
+ * (bottom-right par défaut, ou bottom-left), data-theme (auto, light ou dark), data-lang (fr, de, en ;
+ * par défaut la langue de la page).
  * data-manual : ne rien afficher tout seul, puis appeler CarbWeb.mount({ page }) / CarbWeb.unmount().
  */
 (function () {
@@ -16,13 +17,21 @@
     var current = null; // élément affiché
     var listeners = [];
 
+    var TEXT = {
+        fr: { title: 'Empreinte carbone de cette page', of: 'Empreinte carbone de ', avg: ' · moyenne de {n} pages', perVisit: ' de CO₂ par visite', weight: 'Poids de la page', avgWeight: 'Poids moyen d’une page', swiss: 'Électricité suisse', green: 'Hébergement vert', yes: 'Oui', no: 'Non', report: 'Voir le rapport complet →', by: 'Mesuré par CarbWeb, modèle Sustainable Web Design', unit: 'Mo', dec: ',' },
+        de: { title: 'CO₂-Fussabdruck dieser Seite', of: 'CO₂-Fussabdruck von ', avg: ' · Durchschnitt von {n} Seiten', perVisit: ' CO₂ pro Besuch', weight: 'Seitengewicht', avgWeight: 'Durchschnittliches Seitengewicht', swiss: 'Schweizer Strom', green: 'Grünes Hosting', yes: 'Ja', no: 'Nein', report: 'Vollständigen Bericht ansehen →', by: 'Gemessen von CarbWeb, Modell Sustainable Web Design', unit: 'MB', dec: '.' },
+        en: { title: 'Carbon footprint of this page', of: 'Carbon footprint of ', avg: ' · average of {n} pages', perVisit: ' of CO₂ per visit', weight: 'Page weight', avgWeight: 'Average page weight', swiss: 'Swiss electricity', green: 'Green hosting', yes: 'Yes', no: 'No', report: 'See the full report →', by: 'Measured by CarbWeb, Sustainable Web Design model', unit: 'MB', dec: '.' }
+    };
     var COLORS = { 'A+': '#059669', A: '#10b981', B: '#14b8a6', C: '#ca8a04', D: '#ea580c', E: '#dc2626', F: '#b91c1c' };
 
-    function grams(g) { return g.toFixed(2).replace('.', ',') + ' g'; }
-    function mb(bytes) { return (bytes / 1e6).toFixed(2).replace('.', ',') + ' Mo'; }
+    var T = TEXT.fr;
+    function grams(g) { return g.toFixed(2).replace('.', T.dec) + ' g'; }
+    function mb(bytes) { return (bytes / 1e6).toFixed(2).replace('.', T.dec) + ' ' + T.unit; }
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-    function render(report, position, theme) {
+    function render(report, position, theme, lang) {
+        T = TEXT[lang] || TEXT.fr;
+        var langPrefix = lang === 'de' || lang === 'en' ? '/' + lang : '';
         var site = report.site;
         var r = report.latest && (report.latest.mobile || report.latest.desktop);
         if (site) {
@@ -34,7 +43,7 @@
         }
         if (!r) return;
         var color = COLORS[r.grade] || '#57534e';
-        var reportUrl = ORIGIN + (site ? '/rapport/site/' + site.host : '/rapport/' + report.slug);
+        var reportUrl = ORIGIN + langPrefix + (site ? '/rapport/site/' + site.host : '/rapport/' + report.slug);
         var dark = theme === 'dark' || (theme === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
         var bg = dark ? '#1c1917' : '#ffffff', fg = dark ? '#fafaf9' : '#1c1917', muted = dark ? '#a8a29e' : '#57534e', line = dark ? '#44403c' : '#e7e5e4';
 
@@ -60,18 +69,18 @@
             'ul{list-style:none;padding:0;margin:8px 0 12px}' +
             'li{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid ' + line + '}' +
             '</style>' +
-            '<div class="card" id="card" role="dialog" aria-label="Empreinte carbone de cette page" hidden>' +
-            '<div class="muted">Empreinte carbone de ' + esc(report.slug) + (site ? ' · moyenne de ' + site.pagesMeasured + ' pages' : '') + '</div>' +
-            '<div class="big"><b>' + esc(r.grade) + '</b><span>' + grams(r.co2PerVisit) + ' de CO₂ par visite</span></div>' +
+            '<div class="card" id="card" role="dialog" aria-label="' + esc(T.title) + '" hidden>' +
+            '<div class="muted">' + esc(T.of) + esc(report.slug) + (site ? esc(T.avg.replace('{n}', site.pagesMeasured)) : '') + '</div>' +
+            '<div class="big"><b>' + esc(r.grade) + '</b><span>' + grams(r.co2PerVisit) + esc(T.perVisit) + '</span></div>' +
             '<ul>' +
-            '<li><span class="muted">' + (site ? 'Poids moyen d’une page' : 'Poids de la page') + '</span><span>' + mb(r.totalBytes) + '</span></li>' +
-            '<li><span class="muted">Électricité suisse</span><span>' + grams(r.co2PerVisitSwiss) + '</span></li>' +
-            '<li><span class="muted">Hébergement vert</span><span>' + (r.isGreenHosted ? 'Oui' : 'Non') + '</span></li>' +
+            '<li><span class="muted">' + esc(site ? T.avgWeight : T.weight) + '</span><span>' + mb(r.totalBytes) + '</span></li>' +
+            '<li><span class="muted">' + esc(T.swiss) + '</span><span>' + grams(r.co2PerVisitSwiss) + '</span></li>' +
+            '<li><span class="muted">' + esc(T.green) + '</span><span>' + (r.isGreenHosted ? T.yes : T.no) + '</span></li>' +
             '</ul>' +
-            '<a href="' + esc(reportUrl) + '" target="_blank" rel="noopener">Voir le rapport complet →</a>' +
-            '<div class="muted" style="margin-top:8px;font-size:11px">Mesuré par CarbWeb, modèle Sustainable Web Design</div>' +
+            '<a href="' + esc(reportUrl) + '" target="_blank" rel="noopener">' + esc(T.report) + '</a>' +
+            '<div class="muted" style="margin-top:8px;font-size:11px">' + esc(T.by) + '</div>' +
             '</div>' +
-            '<button class="pill" id="pill" type="button" aria-expanded="false" aria-controls="card" title="Empreinte carbone de cette page">' +
+            '<button class="pill" id="pill" type="button" aria-expanded="false" aria-controls="card" title="' + esc(T.title) + '">' +
             '<span class="grade">' + esc(r.grade) + '</span><span>' + grams(r.co2PerVisit) + ' CO₂</span>' +
             '</button>';
 
@@ -105,10 +114,11 @@
         var page = String(options.page || location.hostname).replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/+$/, '');
         var position = options.position === 'bottom-left' ? 'left' : 'right';
         var theme = options.theme || 'auto';
+        var lang = String(options.lang || document.documentElement.lang || 'fr').slice(0, 2).toLowerCase();
         var mine = ++token;
         fetch(ORIGIN + '/api/rapport?url=' + encodeURIComponent(page))
             .then(function (res) { return res.ok ? res.json() : null; })
-            .then(function (report) { if (report && mine === token) render(report, position, theme); })
+            .then(function (report) { if (report && mine === token) render(report, position, theme, lang); })
             .catch(function () { /* pas de rapport : rien à afficher */ });
     }
 
@@ -118,7 +128,8 @@
         var opts = {
             page: script.getAttribute('data-page') || undefined,
             position: script.getAttribute('data-position') || undefined,
-            theme: script.getAttribute('data-theme') || undefined
+            theme: script.getAttribute('data-theme') || undefined,
+            lang: script.getAttribute('data-lang') || undefined
         };
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { mount(opts); });
         else mount(opts);

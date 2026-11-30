@@ -1,32 +1,22 @@
-import { MetadataRoute } from 'next'
+import { MetadataRoute } from 'next';
+import { locales, localePath } from '@/i18n/config';
+
+const SITE = 'https://carbweb.ch';
+const PAGES: { path: string; changeFrequency: 'weekly' | 'monthly'; priority: number }[] = [
+    { path: '/', changeFrequency: 'weekly', priority: 1 },
+    { path: '/barometre', changeFrequency: 'monthly', priority: 0.9 },
+    { path: '/methodologie', changeFrequency: 'monthly', priority: 0.8 },
+    { path: '/developpeurs', changeFrequency: 'monthly', priority: 0.6 },
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = 'https://carbweb.ch'
-
-    return [
-        {
-            url: baseUrl,
+    return PAGES.flatMap((page) =>
+        locales.map((lang) => ({
+            url: `${SITE}${localePath(lang, page.path)}`,
             lastModified: new Date(),
-            changeFrequency: 'weekly',
-            priority: 1.0,
-        },
-        {
-            url: `${baseUrl}/barometre`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.9,
-        },
-        {
-            url: `${baseUrl}/developpeurs`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.6,
-        },
-        {
-            url: `${baseUrl}/methodologie`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.8,
-        },
-    ]
+            changeFrequency: page.changeFrequency,
+            priority: lang === 'fr' ? page.priority : Math.round(page.priority * 0.9 * 10) / 10,
+            alternates: { languages: Object.fromEntries(locales.map((l) => [l, `${SITE}${localePath(l, page.path)}`])) },
+        })),
+    );
 }
