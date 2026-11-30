@@ -4,7 +4,7 @@
 export const fr = {
     meta: {
         homeTitle: 'Calculer l’empreinte carbone d’un site web | CarbWeb',
-        homeDescription: 'Calculateur gratuit : mesurez en 20 secondes le CO₂ émis à chaque visite de votre site web, obtenez une note de A+ à F et la liste des fichiers à corriger. Modèle Sustainable Web Design.',
+        homeDescription: 'Calculateur gratuit : mesurez le CO₂ émis à chaque visite de votre site web, obtenez une note de A+ à F et la liste des fichiers à corriger.',
         ogTitle: 'Quelle est l’empreinte carbone de votre site web ?',
         ogDescription: 'Mesurez le CO₂ par visite, obtenez une note de A+ à F et les corrections à faire. Gratuit, sans inscription.',
         appDescription: 'Calculez gratuitement l’empreinte carbone d’une page web avec le modèle Sustainable Web Design v4 (CO2.js).',
