@@ -53,6 +53,11 @@ export const fr = {
             deviceDesktop: 'ordinateur',
             modalTitle: 'Analyse en cours',
             modalInit: 'Initialisation…',
+            modalTitleOf: 'Analyse de {site}',
+            modalStep: 'Étape {n} sur {total}',
+            modalDuration: 'Environ 20 à 40 secondes',
+            modalTipLabel: 'Le saviez-vous ?',
+            modalTips: ['Une page de 1 Mo émet environ 0,15 g de CO₂ par visite.', 'La page mobile médiane du web pèse 2,3 Mo, soit environ 0,34 g de CO₂ par visite.', 'L’électricité suisse émet environ 37 g de CO₂ par kWh, contre 494 g en moyenne mondiale.', 'Plus de la moitié de l’empreinte d’une visite vient de l’appareil du visiteur.', 'Un hébergement à l’électricité renouvelable réduit l’empreinte d’une page d’environ 18 %.', 'Les images sont souvent les fichiers les plus lourds : les passer en WebP ou en AVIF allège beaucoup une page.'],
         },
 
         errors: {

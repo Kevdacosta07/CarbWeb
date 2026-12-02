@@ -58,10 +58,7 @@ export function Navigation() {
             >
                 <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
                     {/* Logo */}
-                    <Link href={localePath(lang, '/')} className="group flex items-center gap-2">
-                        <div className="w-8 h-8 bg-stone-900 dark:bg-white rounded-lg flex items-center justify-center text-white dark:text-stone-900 font-bold text-lg transition-transform group-hover:rotate-3">
-                            C
-                        </div>
+                    <Link href={localePath(lang, '/')} className="flex items-center">
                         <span className="font-bold text-xl tracking-tight text-stone-900 dark:text-white">
                             CarbWeb<span className="text-emerald-500">.</span>
                         </span>

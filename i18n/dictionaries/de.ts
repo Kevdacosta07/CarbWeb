@@ -52,6 +52,11 @@ export const de: Dict = {
             deviceDesktop: 'Desktop',
             modalTitle: 'Analyse läuft',
             modalInit: 'Wird gestartet…',
+            modalTitleOf: 'Analyse von {site}',
+            modalStep: 'Schritt {n} von {total}',
+            modalDuration: 'Etwa 20 bis 40 Sekunden',
+            modalTipLabel: 'Schon gewusst?',
+            modalTips: ['Eine Seite von 1 MB verursacht etwa 0,15 g CO₂ pro Besuch.', 'Die mittlere mobile Webseite wiegt 2,3 MB, also etwa 0,34 g CO₂ pro Besuch.', 'Schweizer Strom verursacht etwa 37 g CO₂ pro kWh, gegenüber 494 g im weltweiten Durchschnitt.', 'Mehr als die Hälfte des Fussabdrucks eines Besuchs entsteht auf dem Gerät des Besuchers.', 'Hosting mit erneuerbarem Strom senkt den Fussabdruck einer Seite um etwa 18 %.', 'Bilder sind oft die schwersten Dateien: Mit WebP oder AVIF wird eine Seite deutlich leichter.'],
         },
 
         errors: {

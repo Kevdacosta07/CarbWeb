@@ -50,3 +50,9 @@ html {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
 }
+
+/* Aiguille de la jauge pendant l'analyse : elle balaie les notes de part et d'autre. */
+@keyframes carbweb-needle {
+    from { transform: rotate(-62deg); }
+    to { transform: rotate(62deg); }
+}

@@ -52,6 +52,11 @@ export const en: Dict = {
             deviceDesktop: 'desktop',
             modalTitle: 'Analysis in progress',
             modalInit: 'Starting…',
+            modalTitleOf: 'Analysing {site}',
+            modalStep: 'Step {n} of {total}',
+            modalDuration: 'About 20 to 40 seconds',
+            modalTipLabel: 'Did you know?',
+            modalTips: ['A 1 MB page emits about 0.15 g of CO₂ per visit.', 'The median mobile web page weighs 2.3 MB, about 0.34 g of CO₂ per visit.', 'Swiss electricity emits about 37 g of CO₂ per kWh, against 494 g on world average.', 'More than half of a visit’s footprint comes from the visitor’s device.', 'Hosting on renewable electricity cuts a page’s footprint by about 18%.', 'Images are often the heaviest files: switching to WebP or AVIF makes a page much lighter.'],
         },
 
         errors: {
