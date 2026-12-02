@@ -7,6 +7,7 @@ import { MEDIAN_CO2 } from '@/utils/CarbonCalculator';
 import { alternatesFor, fmt, isLocale, ogLocale, type Locale } from '@/i18n/config';
 import { getDict } from '@/i18n/get';
 import { Rich } from '@/i18n/Rich';
+import { Icon } from '@/app/component/Icon';
 
 type Row = {
     code: string; name: string; url: string; finalUrl?: string; error?: boolean;
@@ -116,7 +117,7 @@ export default async function BarometrePage({ params }: Props) {
                                             <td className="py-3 pr-3 font-mono">{g(r.co2PerVisit!)}</td>
                                             <td className="py-3 pr-3 font-mono text-stone-500">{g(r.co2PerVisitSwiss!)}</td>
                                             <td className="py-3 pr-3 font-mono">{formatBytes(r.totalBytes!, lang)}</td>
-                                            <td className="py-3 pr-3">{r.isGreenHosted ? '🌱' : '—'}</td>
+                                            <td className="py-3 pr-3">{r.isGreenHosted ? <span className="inline-flex text-emerald-600 dark:text-emerald-400" title="Green Web Foundation"><Icon name="leaf" className="w-5 h-5" /></span> : '-'}</td>
                                             <td className="py-3">
                                                 {r.potentialGrade && r.potentialGrade !== r.grade
                                                     ? <span><span className={`font-bold ${GRADE_TEXT_COLORS[r.potentialGrade] || ''}`}>{r.potentialGrade}</span> <span className="text-xs text-stone-500">(−{formatBytes(r.potentialSavingsBytes || 0, lang)})</span></span>

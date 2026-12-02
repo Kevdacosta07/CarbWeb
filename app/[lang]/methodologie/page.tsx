@@ -4,6 +4,7 @@ import { alternatesFor, intlLocale, isLocale, ogLocale, type Locale } from '@/i1
 import { getDict } from '@/i18n/get';
 import { Rich } from '@/i18n/Rich';
 import { SectionNav, type NavSection } from './SectionNav';
+import { Icon } from '@/app/component/Icon';
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -65,14 +66,14 @@ export default async function MethodologiePage({ params }: Props) {
     const n = (v: number, d = 3) => v.toLocaleString(intlLocale[lang], { minimumFractionDigits: d, maximumFractionDigits: d });
 
     const sections: NavSection[] = [
-        { id: 'overview', title: t.nav.overview, icon: '🔬' },
-        { id: 'data-collection', title: t.nav.data, icon: '📊' },
-        { id: 'calculations', title: t.nav.calc, icon: '🧮' },
-        { id: 'rating', title: t.nav.rating, icon: '🏷️' },
-        { id: 'score', title: t.nav.score, icon: '📈' },
-        { id: 'site', title: t.nav.site, icon: '🗂️' },
-        { id: 'limitations', title: t.nav.limits, icon: '⚠️' },
-        { id: 'bibliography', title: t.nav.sources, icon: '📚' },
+        { id: 'overview', title: t.nav.overview, icon: 'search' },
+        { id: 'data-collection', title: t.nav.data, icon: 'chart' },
+        { id: 'calculations', title: t.nav.calc, icon: 'calculator' },
+        { id: 'rating', title: t.nav.rating, icon: 'tag' },
+        { id: 'score', title: t.nav.score, icon: 'trend' },
+        { id: 'site', title: t.nav.site, icon: 'folders' },
+        { id: 'limitations', title: t.nav.limits, icon: 'alert' },
+        { id: 'bibliography', title: t.nav.sources, icon: 'book' },
     ];
     const totalOp = COEFFICIENTS.reduce((s, c) => s + c.operational, 0);
     const totalEmb = COEFFICIENTS.reduce((s, c) => s + c.embodied, 0);
@@ -97,7 +98,7 @@ export default async function MethodologiePage({ params }: Props) {
 
                     <div className="lg:col-span-9 space-y-24">
                         <section id="overview" className="scroll-mt-32">
-                            <h2 className={h2}><span aria-hidden="true" className="text-4xl">🔬</span> {t.nav.overview}</h2>
+                            <h2 className={h2}><span className="flex items-center justify-center w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 shrink-0"><Icon name="search" /></span> {t.nav.overview}</h2>
                             <div className={card}>
                                 <p className="text-lg leading-relaxed text-stone-600 dark:text-stone-300 mb-6">{t.overviewA}</p>
                                 <p className="text-lg leading-relaxed text-stone-600 dark:text-stone-300 mb-8"><Rich text={t.overviewB} lang={lang} /></p>
@@ -114,7 +115,7 @@ export default async function MethodologiePage({ params }: Props) {
                         </section>
 
                         <section id="data-collection" className="scroll-mt-32">
-                            <h2 className={h2}><span aria-hidden="true" className="text-4xl">📊</span> {t.nav.data}</h2>
+                            <h2 className={h2}><span className="flex items-center justify-center w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 shrink-0"><Icon name="chart" /></span> {t.nav.data}</h2>
                             <div className="grid grid-cols-1 gap-6">
                                 {t.dataSteps.map((step, idx) => (
                                     <div key={step.step} className={`${card} relative overflow-hidden`}>
@@ -132,7 +133,7 @@ export default async function MethodologiePage({ params }: Props) {
                         </section>
 
                         <section id="calculations" className="scroll-mt-32">
-                            <h2 className={h2}><span aria-hidden="true" className="text-4xl">🧮</span> {t.nav.calc}</h2>
+                            <h2 className={h2}><span className="flex items-center justify-center w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 shrink-0"><Icon name="calculator" /></span> {t.nav.calc}</h2>
                             <div className="space-y-6">
                                 <div className={card}>
                                     <div className="p-4 bg-stone-900 dark:bg-black rounded-xl mb-6 overflow-x-auto">
@@ -185,7 +186,7 @@ export default async function MethodologiePage({ params }: Props) {
                         </section>
 
                         <section id="rating" className="scroll-mt-32">
-                            <h2 className={h2}><span aria-hidden="true" className="text-4xl">🏷️</span> {t.nav.rating}</h2>
+                            <h2 className={h2}><span className="flex items-center justify-center w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 shrink-0"><Icon name="tag" /></span> {t.nav.rating}</h2>
                             <div className={card}>
                                 <p className={`${muted} mb-6`}>{t.ratingText}</p>
                                 <ul className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-3">
@@ -200,7 +201,7 @@ export default async function MethodologiePage({ params }: Props) {
                         </section>
 
                         <section id="score" className="scroll-mt-32">
-                            <h2 className={h2}><span aria-hidden="true" className="text-4xl">📈</span> {t.nav.score}</h2>
+                            <h2 className={h2}><span className="flex items-center justify-center w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 shrink-0"><Icon name="trend" /></span> {t.nav.score}</h2>
                             <div className="space-y-6">
                                 <div className={card}>
                                     <h3 className="text-lg font-bold mb-3">{t.scoreTitle}</h3>
@@ -225,7 +226,7 @@ export default async function MethodologiePage({ params }: Props) {
                         </section>
 
                         <section id="site" className="scroll-mt-32">
-                            <h2 className={h2}><span aria-hidden="true" className="text-4xl">🗂️</span> {t.siteTitle}</h2>
+                            <h2 className={h2}><span className="flex items-center justify-center w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 shrink-0"><Icon name="folders" /></span> {t.siteTitle}</h2>
                             <div className={card}>
                                 <p className={`${muted} mb-4`}>{t.siteIntro}</p>
                                 <ul className={`${muted} text-sm space-y-2 list-disc pl-5 mb-4`}>{t.sitePoints.map((p) => <li key={p}><Rich text={p} lang={lang} /></li>)}</ul>
@@ -235,7 +236,7 @@ export default async function MethodologiePage({ params }: Props) {
                         </section>
 
                         <section id="limitations" className="scroll-mt-32">
-                            <h2 className={h2}><span aria-hidden="true" className="text-4xl">⚠️</span> {t.nav.limits}</h2>
+                            <h2 className={h2}><span className="flex items-center justify-center w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 shrink-0"><Icon name="alert" /></span> {t.nav.limits}</h2>
                             <div className="bg-orange-50 dark:bg-orange-900/10 rounded-3xl p-8 border border-orange-100 dark:border-orange-900/30">
                                 <div className="space-y-8">
                                     {t.limits.map((limit) => (
@@ -253,7 +254,7 @@ export default async function MethodologiePage({ params }: Props) {
                         </section>
 
                         <section id="bibliography" className="scroll-mt-32">
-                            <h2 className={h2}><span aria-hidden="true" className="text-4xl">📚</span> {t.nav.sources}</h2>
+                            <h2 className={h2}><span className="flex items-center justify-center w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 shrink-0"><Icon name="book" /></span> {t.nav.sources}</h2>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 {([[t.sourcesModel, SOURCES.model], [t.sourcesData, SOURCES.data]] as const).map(([title, list]) => (
                                     <div key={title} className={card}>

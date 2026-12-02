@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Icon, isIconName } from '@/app/component/Icon';
 
 export interface NavSection {
     id: string;
@@ -45,7 +46,7 @@ export function SectionNav({ sections }: { sections: NavSection[] }) {
                             : 'hover:bg-stone-100 dark:hover:bg-stone-900 text-stone-500 dark:text-stone-400'
                     }`}
                 >
-                    <span aria-hidden="true" className={`text-lg transition-transform duration-300 ${activeSection === section.id ? 'scale-110' : 'group-hover:scale-110'}`}>{section.icon}</span>
+                    <span aria-hidden="true" className={`text-emerald-600 dark:text-emerald-400 transition-transform duration-300 ${activeSection === section.id ? 'scale-110' : 'group-hover:scale-110'}`}>{isIconName(section.icon) && <Icon name={section.icon} className="w-5 h-5" />}</span>
                     <span className="font-medium text-sm">{section.title}</span>
                 </button>
             ))}

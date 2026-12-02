@@ -6,6 +6,12 @@ import { formatBytes, formatGrams as fg, shortUrl, GRADE_TEXT_COLORS } from '@/u
 import { useLocale } from '@/i18n/LocaleProvider';
 import { fmt } from '@/i18n/config';
 import { Rich } from '@/i18n/Rich';
+import { BarChart, Donut, segmentSplit, type Tone } from './ReportCharts';
+import { Icon } from './Icon';
+
+// Facteurs d'équivalence en kg de CO₂ (sources dans la méthodologie).
+const KG = { car: 0.18, streaming: 0.036, charge: 0.00822, beef: 7.26, tree: 22, phone: 85 };
+const WEIGHT_TONES: Record<string, Tone> = { images: 'emerald', js: 'amber', css: 'sky', fonts: 'violet', html: 'rose', other: 'slate' };
 
 const card = 'bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-3xl p-6';
 
@@ -25,7 +31,24 @@ export function CarbonResults({ data }: { data: CarbonAnalysisResult }) {
             ? fmt(t.vsClose, { median })
             : fmt(t.vsMore, { ratio: num(ratio), median });
     const breakdown = Object.entries(data.breakdown).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
-    const maxPart = Math.max(...breakdown.map(([, v]) => v), 1);
+    const segments = segmentSplit(data.co2PerVisit, data.isGreenHosted);
+    const savedKg = data.potential ? ((data.co2PerVisit - data.potential.co2PerVisit) * monthlyVisitors * 12) / 1000 : 0;
+    const youTone = ratio < 1 ? 'bg-emerald-500' : 'bg-orange-400';
+    const compareBars = [
+        { key: 'you', label: t.compareYou, value: data.co2PerVisit, display: formatGrams(data.co2PerVisit), color: youTone, strong: true },
+        ...(data.potential ? [{ key: 'fixed', label: t.compareFixed, value: data.potential.co2PerVisit, display: formatGrams(data.potential.co2PerVisit), color: 'bg-emerald-300 dark:bg-emerald-700' }] : []),
+        { key: 'swiss', label: t.compareSwiss, value: data.co2PerVisitSwiss, display: formatGrams(data.co2PerVisitSwiss), color: 'bg-sky-400' },
+        { key: 'median', label: t.compareMedian, value: data.medianCo2, display: formatGrams(data.medianCo2), color: 'bg-stone-400 dark:bg-stone-500' },
+    ];
+    const kg = (v: number) => (v >= 1000 ? `${num(v / 1000)} t` : `${num(v)} kg`);
+    const equivalents = [
+        { icon: 'car' as const, value: `${num(annualKg / KG.car, 0)} km`, label: t.car },
+        { icon: 'tv' as const, value: `${num(annualKg / KG.streaming, 0)} h`, label: t.streaming },
+        { icon: 'battery' as const, value: num(annualKg / KG.charge, 0), label: t.charges },
+        { icon: 'meal' as const, value: num(annualKg / KG.beef), label: t.beef },
+        { icon: 'tree' as const, value: num(annualKg / KG.tree), label: t.trees },
+        { icon: 'smartphone' as const, value: num(annualKg / KG.phone), label: t.phones },
+    ];
 
     return (
         <div className="space-y-6">
@@ -45,14 +68,15 @@ export function CarbonResults({ data }: { data: CarbonAnalysisResult }) {
                         <span className="text-stone-500">{t.ofCo2}</span>
                     </div>
                     <p className="mt-3 text-sm text-stone-600 dark:text-stone-400">{vsMedian}.</p>
-                    <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">
+                    <p className="mt-2 flex items-start gap-2 text-sm text-stone-600 dark:text-stone-400">
+                        <Icon name="swiss" className="w-4 h-4 mt-0.5 shrink-0" />
                         <Rich text={fmt(t.swiss, { value: formatGrams(data.co2PerVisitSwiss) })} lang={lang} />
                     </p>
                 </div>
 
                 {/* Hébergement */}
                 <div className={`${card} flex flex-col justify-center items-center text-center`}>
-                    <div className="text-3xl mb-2" aria-hidden="true">{data.isGreenHosted ? '🌱' : '🏢'}</div>
+                    <div className={`mb-3 ${data.isGreenHosted ? 'flex items-center justify-center w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400' : 'flex items-center justify-center w-11 h-11 rounded-2xl bg-stone-100 dark:bg-stone-800 text-stone-500'}`}><Icon name={data.isGreenHosted ? 'leaf' : 'building'} /></div>
                     <div className="font-bold">{data.isGreenHosted ? t.green : t.notGreen}</div>
                     <div className="text-xs text-stone-500 mt-1">
                         {data.isGreenHosted
@@ -63,10 +87,38 @@ export function CarbonResults({ data }: { data: CarbonAnalysisResult }) {
 
                 {/* Poids */}
                 <div className={`${card} flex flex-col justify-center items-center text-center`}>
-                    <div className="text-3xl mb-2" aria-hidden="true">⚖️</div>
+                    <div className="mb-3 flex items-center justify-center w-11 h-11 rounded-2xl bg-stone-100 dark:bg-stone-800 text-stone-500"><Icon name="scale" /></div>
                     <div className="font-bold">{bytes(data.totalBytes)}</div>
                     <div className="text-xs text-stone-500 mt-1">{fmt(t.requests, { count: data.requests })}</div>
                 </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* Comparaison par visite */}
+                <section className={card} aria-labelledby="compare-title">
+                    <h3 id="compare-title" className="font-bold mb-1">{t.compareTitle}</h3>
+                    <p className="text-sm text-stone-500 mb-6">{t.compareNote}</p>
+                    <BarChart bars={compareBars} />
+                </section>
+
+                {/* Où le CO2 est émis */}
+                <section className={card} aria-labelledby="segments-title">
+                    <h3 id="segments-title" className="font-bold mb-1">{t.segmentsTitle}</h3>
+                    <p className="text-sm text-stone-500 mb-6">{fmt(t.segmentsNote, { pct: Math.round(segments.embodiedShare * 100) })}</p>
+                    <Donut
+                        label={t.segmentsTitle}
+                        center={formatGrams(data.co2PerVisit)}
+                        centerNote={t.perVisitShort}
+                        parts={segments.parts.map((p) => ({
+                            key: p.key,
+                            label: t.segments[p.key],
+                            value: p.value,
+                            detail: formatGrams(p.value, 3),
+                            tone: p.key === 'device' ? 'emerald' : p.key === 'network' ? 'sky' : 'violet',
+                        }))}
+                    />
+                    {data.isGreenHosted && <p className="mt-4 text-xs text-stone-500">{t.segmentsGreen}</p>}
+                </section>
             </div>
 
             {/* Ce qu'il faut corriger */}
@@ -117,19 +169,18 @@ export function CarbonResults({ data }: { data: CarbonAnalysisResult }) {
                 {/* Répartition */}
                 <section className={card} aria-labelledby="breakdown-title">
                     <h3 id="breakdown-title" className="font-bold mb-6">{t.breakdownTitle}</h3>
-                    <div className="space-y-4">
-                        {breakdown.map(([key, value]) => (
-                            <div key={key}>
-                                <div className="flex justify-between text-sm mb-1.5">
-                                    <span className="text-stone-600 dark:text-stone-400">{(t.breakdown as Record<string, string>)[key] || key}</span>
-                                    <span className="font-mono">{bytes(value)}</span>
-                                </div>
-                                <div className="h-2 bg-stone-100 dark:bg-stone-800 rounded-full overflow-hidden">
-                                    <div className="h-full bg-stone-800 dark:bg-stone-200" style={{ width: `${Math.max((value / maxPart) * 100, 2)}%` }} />
-                                </div>
-                            </div>
-                        ))}
-                    </div>
+                    <Donut
+                        label={t.breakdownTitle}
+                        center={bytes(data.totalBytes)}
+                        centerNote={t.weightCenter}
+                        parts={breakdown.map(([key, value]) => ({
+                            key,
+                            label: (t.breakdown as Record<string, string>)[key] || key,
+                            value,
+                            detail: bytes(value),
+                            tone: WEIGHT_TONES[key] ?? 'stone',
+                        }))}
+                    />
                 </section>
 
                 {/* Ressources et tiers */}
@@ -160,10 +211,10 @@ export function CarbonResults({ data }: { data: CarbonAnalysisResult }) {
                 </section>
             </div>
 
-            {/* Simulateur */}
+            {/* Simulateur et équivalences */}
             <section className={card} aria-labelledby="sim-title">
-                <div className="flex flex-col md:flex-row gap-8 items-center">
-                    <div className="flex-1 w-full">
+                <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-8">
+                    <div>
                         <h3 id="sim-title" className="font-bold mb-1">{t.yearTitle}</h3>
                         <p className="text-sm text-stone-500 mb-6">{t.yearNote}</p>
                         <label className="flex justify-between text-sm mb-2" htmlFor="visits">
@@ -173,20 +224,28 @@ export function CarbonResults({ data }: { data: CarbonAnalysisResult }) {
                         <input id="visits" type="range" min="100" max="100000" step="100" value={monthlyVisitors}
                             onChange={(e) => setMonthlyVisitors(parseInt(e.target.value))}
                             className="w-full h-2 bg-stone-100 dark:bg-stone-800 rounded-lg appearance-none cursor-pointer accent-emerald-500" />
+                        <div className="mt-6 rounded-2xl bg-stone-900 dark:bg-stone-800 text-white p-5">
+                            <div className="text-xs uppercase tracking-wider text-stone-400">{t.perYear}</div>
+                            <div className="text-4xl font-bold mt-1">{kg(annualKg)}</div>
+                        </div>
+                        {savedKg > 0 && (
+                            <p className="mt-4 text-sm text-stone-600 dark:text-stone-400">
+                                <Rich text={fmt(t.savingsYear, { kg: kg(savedKg), km: num(savedKg / KG.car, 0) })} lang={lang} />
+                            </p>
+                        )}
                     </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full md:w-auto">
-                        {[
-                            { icon: '🏭', value: `${num(annualKg)} kg`, label: t.perYear },
-                            { icon: '🌳', value: num(annualKg / 22), label: t.trees },
-                            { icon: '🚗', value: `${num(annualKg / 0.18, 0)} km`, label: t.car },
-                            { icon: '📱', value: num(annualKg / 85), label: t.phones },
-                        ].map((e) => (
-                            <div key={e.label} className="p-4 bg-stone-50 dark:bg-stone-800/50 rounded-2xl min-w-[120px]">
-                                <div className="text-2xl mb-2" aria-hidden="true">{e.icon}</div>
-                                <div className="font-bold">{e.value}</div>
-                                <div className="text-xs text-stone-500">{e.label}</div>
-                            </div>
-                        ))}
+                    <div>
+                        <h4 className="font-bold mb-4">{t.equivTitle}</h4>
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                            {equivalents.map((e) => (
+                                <div key={e.label} className="p-4 bg-stone-50 dark:bg-stone-800/50 rounded-2xl">
+                                    <Icon name={e.icon} className="w-6 h-6 mb-3 text-emerald-600 dark:text-emerald-400" />
+                                    <div className="text-xl font-bold">{e.value}</div>
+                                    <div className="text-xs text-stone-500">{e.label}</div>
+                                </div>
+                            ))}
+                        </div>
+                        <p className="mt-3 text-xs text-stone-400">{t.equivNote}</p>
                     </div>
                 </div>
             </section>

@@ -8,6 +8,7 @@ import { Rich } from '@/i18n/Rich';
 import { formatBytes, formatGrams, GRADE_TEXT_COLORS } from '@/utils/format';
 import { getShowcase } from '@/utils/showcase';
 import { ShowcaseList } from '@/app/component/ShowcaseList';
+import { Icon, isIconName } from '@/app/component/Icon';
 
 // La liste des sites qui affichent leur note est relue au plus toutes les 10 minutes
 // (après un déploiement, la page est régénérée dès la première visite passé ce délai).
@@ -99,7 +100,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px rounded-3xl overflow-hidden border border-stone-200 dark:border-stone-800 bg-stone-200 dark:bg-stone-800">
                             {t.features.map((f) => (
                                 <div key={f.title} className="bg-[#FDFCF8] dark:bg-[#0C0C0C] p-8">
-                                    <div className="text-3xl mb-4" aria-hidden="true">{f.icon}</div>
+                                    <div className="mb-5 flex items-center justify-center w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400">{isIconName(f.icon) && <Icon name={f.icon} />}</div>
                                     <h3 className="font-bold text-lg mb-2">{f.title}</h3>
                                     <p className="text-sm leading-relaxed text-stone-600 dark:text-stone-400">{f.text}</p>
                                 </div>
@@ -150,12 +151,12 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                     {/* Baromètre et outils */}
                     <div className={`${section} grid grid-cols-1 md:grid-cols-2 gap-4`}>
                         <Link href={localePath(lang, '/barometre')} className="group rounded-3xl p-8 border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 hover:border-emerald-500/50 transition-colors">
-                            <div className="text-3xl mb-3" aria-hidden="true">🇨🇭</div>
+                            <Icon name="swiss" className="w-10 h-10 mb-4" />
                             <h2 className="text-xl font-bold mb-2 group-hover:text-emerald-600">{t.barometerTitle}</h2>
                             <p className="text-sm text-stone-600 dark:text-stone-400">{t.barometerText}</p>
                         </Link>
                         <Link href={localePath(lang, '/developpeurs')} className="group rounded-3xl p-8 border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 hover:border-emerald-500/50 transition-colors">
-                            <div className="text-3xl mb-3" aria-hidden="true">🧩</div>
+                            <div className="mb-4 flex items-center justify-center w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400"><Icon name="puzzle" /></div>
                             <h2 className="text-xl font-bold mb-2 group-hover:text-emerald-600">{t.devTitle}</h2>
                             <p className="text-sm text-stone-600 dark:text-stone-400">{t.devText}</p>
                         </Link>
