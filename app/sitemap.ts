@@ -8,6 +8,7 @@ const PAGES: { path: string; changeFrequency: 'weekly' | 'monthly'; priority: nu
     { path: '/methodologie', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/developpeurs', changeFrequency: 'monthly', priority: 0.6 },
     { path: '/sites', changeFrequency: 'weekly', priority: 0.6 },
+    { path: '/confidentialite', changeFrequency: 'monthly', priority: 0.3 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -28,6 +28,7 @@ export const fr = {
             rights: 'Tous droits réservés.',
             questions: 'Questions',
             builtBy: 'Développé par',
+            privacy: 'Confidentialité',
         },
         units: { kb: 'Ko', mb: 'Mo', b: 'o' },
 
@@ -582,6 +583,24 @@ export const fr = {
             ember: 'Source des intensités carbone par pays utilisées par CO2.js.',
         },
         contact: 'Une erreur ou une question sur le calcul ? Écrivez à [info@carbweb.ch](mailto:info@carbweb.ch).',
+    },
+    privacy: {
+        metaTitle: 'Politique de confidentialité | CarbWeb',
+        metaDescription: 'Quelles données CarbWeb traite quand vous analysez un site ou affichez le widget : pas de cookies ni de mesure d’audience, des rapports publics, vos droits.',
+        title: 'Politique de confidentialité',
+        updated: 'Mise à jour le 2 décembre 2026',
+        intro: 'CarbWeb est un calculateur gratuit, sans compte. Cette page explique quelles données il traite, pourquoi et combien de temps, conformément à la loi fédérale sur la protection des données (nLPD) et, pour les personnes dans l’Union européenne, au RGPD.',
+        sections: [
+            { title: 'Responsable', paragraphs: ['CarbWeb est édité par Kevin Monteiro Da Costa, Helveit, Genève, Suisse. Pour toute question sur vos données : [info@carbweb.ch](mailto:info@carbweb.ch).'] },
+            { title: 'Ce que CarbWeb ne fait pas', paragraphs: ['CarbWeb n’utilise **aucun cookie**, aucun outil de mesure d’audience et aucune publicité. Il n’y a pas de compte à créer.', 'Seul votre choix entre le thème clair et le thème sombre est gardé dans votre navigateur (stockage local). Il n’est jamais envoyé au serveur.'] },
+            { title: 'Quand vous analysez une page ou un site', paragraphs: ['L’adresse que vous saisissez est envoyée à **Google PageSpeed Insights** (Google, États-Unis), qui charge la page pour la mesurer, et le nom de domaine à la **Green Web Foundation** (Pays-Bas), qui indique si l’hébergeur utilise de l’électricité renouvelable.', 'Le résultat est **publié sur une page de rapport publique**, avec l’historique des mesures, pour pouvoir être partagé. N’analysez donc pas une page privée ou une adresse qui contient des informations personnelles. Un rapport peut être retiré sur demande.'] },
+            { title: 'Protection contre les abus', paragraphs: ['Votre adresse IP sert uniquement à limiter le nombre d’analyses lancées en peu de temps. Elle est gardée dans la mémoire du serveur pendant quelques minutes, n’est jamais écrite dans un fichier et disparaît au redémarrage.', 'Comme tout serveur web, celui de CarbWeb enregistre des journaux techniques (adresse IP, date, adresse demandée) pour la sécurité et le diagnostic. Ils sont effacés automatiquement au fil du temps.'] },
+            { title: 'Widget, badge et extension WordPress', paragraphs: ['Quand une page affiche le widget ou le badge CarbWeb, le navigateur du visiteur les charge depuis carbweb.ch. CarbWeb enregistre alors le nom de domaine et l’adresse de la page qui les affiche, pour la liste publique [Ils utilisent CarbWeb](/sites). Il vérifie que le script y est bien présent ; un site qui le retire disparaît de la liste après 60 jours. Aucune donnée sur les visiteurs de ces sites n’est enregistrée.', 'L’extension WordPress transmet seulement l’adresse de la page à mesurer, quand un administrateur ouvre le tableau de bord ou lance une mesure.'] },
+            { title: 'Si vous nous écrivez', paragraphs: ['Les messages envoyés à [info@carbweb.ch](mailto:info@carbweb.ch) servent uniquement à vous répondre et ne sont transmis à personne.'] },
+            { title: 'Hébergement', paragraphs: ['CarbWeb et les rapports enregistrés sont hébergés par OVHcloud, dans un centre de données à Strasbourg (France). La France applique le RGPD, reconnu par la Suisse comme offrant une protection adéquate.'] },
+            { title: 'Vos droits', paragraphs: ['Vous pouvez demander à savoir quelles données vous concernent, les faire corriger ou supprimer, et vous opposer à leur traitement. Cela comprend le retrait d’un rapport ou d’un site de la liste publique. Écrivez à [info@carbweb.ch](mailto:info@carbweb.ch) ; nous répondons dans les 30 jours.', 'Vous pouvez aussi vous adresser au Préposé fédéral à la protection des données et à la transparence (PFPDT) ou, dans l’Union européenne, à l’autorité de protection des données de votre pays.'] },
+            { title: 'Modifications', paragraphs: ['Cette page peut évoluer avec le service. La date de mise à jour figure en haut de la page.'] },
+        ],
     },
 };
 

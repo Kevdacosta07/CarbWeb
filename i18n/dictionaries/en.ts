@@ -27,6 +27,7 @@ export const en: Dict = {
             rights: 'All rights reserved.',
             questions: 'Questions',
             builtBy: 'Built by',
+            privacy: 'Privacy',
         },
         units: { kb: 'KB', mb: 'MB', b: 'B' },
 
@@ -581,5 +582,23 @@ export const en: Dict = {
             ember: 'Source of the per-country carbon intensities used by CO2.js.',
         },
         contact: 'An error or a question about the calculation? Write to [info@carbweb.ch](mailto:info@carbweb.ch).',
+    },
+    privacy: {
+        metaTitle: 'Privacy policy | CarbWeb',
+        metaDescription: 'What data CarbWeb processes when you analyse a website or show the widget: no cookies, no analytics, public reports, your rights.',
+        title: 'Privacy policy',
+        updated: 'Updated on 2 December 2026',
+        intro: 'CarbWeb is a free calculator with no account. This page explains what data it processes, why and for how long, under the Swiss Federal Act on Data Protection (FADP) and, for people in the European Union, the GDPR.',
+        sections: [
+            { title: 'Controller', paragraphs: ['CarbWeb is run by Kevin Monteiro Da Costa, Helveit, Geneva, Switzerland. For any question about your data: [info@carbweb.ch](mailto:info@carbweb.ch).'] },
+            { title: 'What CarbWeb does not do', paragraphs: ['CarbWeb uses **no cookies**, no analytics and no advertising. There is no account to create.', 'Only your choice between the light and the dark theme is kept in your browser (local storage). It is never sent to the server.'] },
+            { title: 'When you analyse a page or a site', paragraphs: ['The address you enter is sent to **Google PageSpeed Insights** (Google, United States), which loads the page to measure it, and the domain name to the **Green Web Foundation** (Netherlands), which tells whether the host uses renewable electricity.', 'The result is **published on a public report page**, with the history of the measures, so that it can be shared. So do not analyse a private page or an address that contains personal information. A report can be removed on request.'] },
+            { title: 'Protection against abuse', paragraphs: ['Your IP address is only used to limit the number of analyses started in a short time. It is kept in the server’s memory for a few minutes, never written to a file, and is lost when the server restarts.', 'Like any web server, the CarbWeb server keeps technical logs (IP address, date, requested address) for security and troubleshooting. They are deleted automatically over time.'] },
+            { title: 'Widget, badge and WordPress plugin', paragraphs: ['When a page shows the CarbWeb widget or badge, the visitor’s browser loads them from carbweb.ch. CarbWeb then records the domain name and the address of the page that shows them, for the public list [They use CarbWeb](/sites). It checks that the script is really there; a site that removes it drops off the list after 60 days. No data about the visitors of these sites is recorded.', 'The WordPress plugin only sends the address of the page to measure, when an administrator opens the dashboard or starts a measure.'] },
+            { title: 'If you write to us', paragraphs: ['Messages sent to [info@carbweb.ch](mailto:info@carbweb.ch) are only used to answer you and are not passed on to anyone.'] },
+            { title: 'Hosting', paragraphs: ['CarbWeb and the stored reports are hosted by OVHcloud, in a data centre in Strasbourg (France). France applies the GDPR, which Switzerland recognises as providing adequate protection.'] },
+            { title: 'Your rights', paragraphs: ['You can ask what data concerns you, have it corrected or deleted, and object to its processing. This includes removing a report or a site from the public list. Write to [info@carbweb.ch](mailto:info@carbweb.ch); we answer within 30 days.', 'You can also contact the Federal Data Protection and Information Commissioner (FDPIC) or, in the European Union, the data protection authority of your country.'] },
+            { title: 'Changes', paragraphs: ['This page may change with the service. The date of the last update is shown at the top of the page.'] },
+        ],
     },
 };
