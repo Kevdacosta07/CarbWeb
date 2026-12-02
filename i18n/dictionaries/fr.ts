@@ -298,6 +298,8 @@ export const fr = {
         faqTitle: 'Questions fréquentes',
         faqMore: 'Le détail du calcul et ses limites sont expliqués dans la [méthodologie](/methodologie).',
         ctaTitle: 'Votre site est trop lourd ?',
+        ctaArrow: 'corrections appliquées',
+        ctaExample: 'Exemple calculé avec le modèle Sustainable Web Design v4.',
         ctaText: 'CarbWeb est développé par Helveit, agence web à Genève. Nous pouvons appliquer les corrections ou créer un site léger, rapide et bien référencé.',
         ctaButton: 'Parler à Helveit',
     },

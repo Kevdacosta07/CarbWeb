@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import barometre from '@/content/barometre.json';
@@ -5,7 +6,8 @@ import { HomeHero } from '@/app/component/HomeHero';
 import { fmt, isLocale, localePath, type Locale } from '@/i18n/config';
 import { getDict } from '@/i18n/get';
 import { Rich } from '@/i18n/Rich';
-import { formatDate } from '@/utils/format';
+import { formatBytes, formatDate, formatGrams } from '@/utils/format';
+import { co2For, gradeFor } from '@/utils/CarbonCalculator';
 import { CantonMap, GradeLegend, type CantonResult } from '@/app/component/CantonMap';
 import { segmentSplit } from '@/app/component/ReportCharts';
 import { getShowcase } from '@/utils/showcase';
@@ -32,6 +34,14 @@ const section = 'mt-28 md:mt-36';
 
 // Part de chaque segment dans le modèle Sustainable Web Design v4, posée sur le schéma (position en % de la largeur).
 const SEGMENT_X = { dataCenter: 18, network: 53, device: 84 } as const;
+// Exemple avant/après de l'appel à l'action, calculé avec le même modèle que les analyses.
+const example = (bytes: number) => ({ bytes, co2: co2For(bytes, false), grade: gradeFor(bytes, false) });
+const before = example(3_800_000);
+const after = example(480_000);
+const GRADE_BG: Record<string, string> = {
+    'A+': 'bg-emerald-600', A: 'bg-emerald-500', B: 'bg-teal-500', C: 'bg-yellow-500', D: 'bg-orange-500', E: 'bg-red-500', F: 'bg-red-600',
+};
+
 const segments = segmentSplit(1, false).parts
     .map((p) => ({ key: p.key, pct: Math.round(p.share * 100), x: SEGMENT_X[p.key] }))
     .sort((a, b) => a.x - b.x);
@@ -213,13 +223,37 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                         <p className="mt-8 text-center text-sm text-stone-500 dark:text-stone-400"><Rich text={t.faqMore} lang={lang} /></p>
                     </section>
 
-                    {/* Appel à l'action */}
-                    <section className={`${section} rounded-3xl p-10 md:p-14 bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900 text-center`}>
-                        <h2 className="text-3xl font-bold mb-3">{t.ctaTitle}</h2>
-                        <p className="text-stone-300 dark:text-stone-600 max-w-2xl mx-auto mb-8">{t.ctaText}</p>
-                        <a href="https://helveit.ch/contact?source=carbweb" className="inline-block px-6 py-3 rounded-xl bg-emerald-500 text-stone-950 font-semibold hover:bg-emerald-400">
-                            {t.ctaButton}
-                        </a>
+                    {/* Appel à l'action : un exemple avant/après, puis Helveit */}
+                    <section className={`${section} rounded-3xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-gradient-to-br dark:from-stone-900 dark:to-[#0C0C0C] p-6 sm:p-10 md:p-12 grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-10 lg:gap-0 items-center`} aria-labelledby="cta-title">
+                        <figure className="lg:pr-12">
+                            <div className="flex items-center justify-center gap-2 sm:gap-5">
+                                {[before, after].map((ex, i) => (
+                                    <Fragment key={i}>
+                                        {i === 1 && (
+                                            <div aria-hidden="true" className="flex flex-col items-center gap-1 text-emerald-600 dark:text-emerald-400 shrink-0">
+                                                <span className="text-[11px] sm:text-xs font-semibold text-center leading-tight max-w-[5rem]">{t.ctaArrow}</span>
+                                                <svg viewBox="0 0 48 16" className="w-10 sm:w-14 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 8h42M36 2l8 6-8 6" /></svg>
+                                            </div>
+                                        )}
+                                        <div className={`min-w-0 flex-1 max-w-[13rem] rounded-2xl border p-2.5 sm:p-5 flex flex-col items-center gap-3 ${i ? 'border-emerald-500/50 bg-emerald-500/5' : 'border-red-500/40 bg-red-500/5'}`}>
+                                            <div className={`w-14 h-14 sm:w-16 sm:h-16 rounded-xl flex items-center justify-center text-3xl font-bold text-white ${GRADE_BG[ex.grade] || 'bg-stone-500'}`}>{ex.grade}</div>
+                                            <div className="w-full rounded-lg border border-stone-200 dark:border-stone-700 px-1.5 sm:px-3 py-1.5 text-center leading-snug">
+                                                <div className="text-[13px] sm:text-sm font-semibold whitespace-nowrap">{formatGrams(ex.co2, 2, lang)} CO₂</div>
+                                                <div className="text-xs text-stone-500 dark:text-stone-400 whitespace-nowrap">{formatBytes(ex.bytes, lang)}</div>
+                                            </div>
+                                        </div>
+                                    </Fragment>
+                                ))}
+                            </div>
+                            <figcaption className="mt-4 text-center text-xs text-stone-500 dark:text-stone-400">{t.ctaExample}</figcaption>
+                        </figure>
+                        <div className="lg:border-l lg:border-stone-200 lg:dark:border-stone-800 lg:pl-12">
+                            <h2 id="cta-title" className="text-3xl md:text-4xl font-bold tracking-tight text-balance">{t.ctaTitle.replace(/ ([?!:])/g, '\u00a0$1')}</h2>
+                            <p className="mt-4 text-stone-600 dark:text-stone-400 leading-relaxed">{t.ctaText}</p>
+                            <a href="https://helveit.ch/contact?source=carbweb" className="mt-7 inline-block px-6 py-3 rounded-full bg-emerald-500 text-stone-950 font-semibold hover:bg-emerald-400">
+                                {t.ctaButton}
+                            </a>
+                        </div>
                     </section>
                 </div>
             </main>

@@ -297,6 +297,8 @@ export const en: Dict = {
         faqTitle: 'Frequently asked questions',
         faqMore: 'The calculation and its limits are explained in detail in the [methodology](/methodologie).',
         ctaTitle: 'Is your website too heavy?',
+        ctaArrow: 'fixes applied',
+        ctaExample: 'Example calculated with the Sustainable Web Design v4 model.',
         ctaText: 'CarbWeb is developed by Helveit, a web agency in Geneva. We can apply the fixes or build you a light, fast website that ranks well.',
         ctaButton: 'Talk to Helveit',
     },
