@@ -234,6 +234,8 @@ export const de: Dict = {
         ],
 
         stepsTitle: 'So funktioniert es',
+        stepsAccent: 'funktioniert es',
+        stepsAlt: 'Schema: Die Daten einer Webseite verlassen das Rechenzentrum, durchqueren das Netzwerk und erreichen das Smartphone des Besuchers.',
         steps: [
             { title: 'Google lädt die Seite', text: 'PageSpeed Insights öffnet die Adresse wie ein Besucher auf dem Smartphone oder Computer und misst das Gewicht jeder Datei.' },
             { title: 'CarbWeb prüft das Hosting', text: 'Die Green Web Foundation zeigt an, ob der Hoster erneuerbaren Strom nutzt.' },

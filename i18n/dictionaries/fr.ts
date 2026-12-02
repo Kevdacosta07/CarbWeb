@@ -235,6 +235,8 @@ export const fr = {
         ],
 
         stepsTitle: 'Comment ça marche',
+        stepsAccent: 'ça marche',
+        stepsAlt: 'Schéma : les données d’une page web partent du centre de données, traversent le réseau et arrivent sur le téléphone du visiteur.',
         steps: [
             { title: 'Google charge la page', text: 'PageSpeed Insights ouvre l’adresse comme un visiteur sur mobile ou sur ordinateur et mesure le poids de chaque fichier.' },
             { title: 'CarbWeb vérifie l’hébergement', text: 'La Green Web Foundation indique si l’hébergeur utilise de l’électricité renouvelable.' },

@@ -234,6 +234,8 @@ export const en: Dict = {
         ],
 
         stepsTitle: 'How it works',
+        stepsAccent: 'works',
+        stepsAlt: 'Diagram: a web page’s data leaves the data centre, crosses the network and reaches the visitor’s phone.',
         steps: [
             { title: 'Google loads the page', text: 'PageSpeed Insights opens the address like a visitor on mobile or desktop and measures the weight of every file.' },
             { title: 'CarbWeb checks the hosting', text: 'The Green Web Foundation tells whether the host uses renewable electricity.' },

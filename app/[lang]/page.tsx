@@ -7,6 +7,7 @@ import { getDict } from '@/i18n/get';
 import { Rich } from '@/i18n/Rich';
 import { formatDate } from '@/utils/format';
 import { CantonMap, GradeLegend, type CantonResult } from '@/app/component/CantonMap';
+import { segmentSplit } from '@/app/component/ReportCharts';
 import { getShowcase } from '@/utils/showcase';
 import { ShowcaseList } from '@/app/component/ShowcaseList';
 import { Icon, isIconName } from '@/app/component/Icon';
@@ -28,6 +29,12 @@ function examples(): Row[] {
 }
 
 const section = 'mt-28 md:mt-36';
+
+// Part de chaque segment dans le modèle Sustainable Web Design v4, posée sur le schéma (position en % de la largeur).
+const SEGMENT_X = { dataCenter: 18, network: 53, device: 84 } as const;
+const segments = segmentSplit(1, false).parts
+    .map((p) => ({ key: p.key, pct: Math.round(p.share * 100), x: SEGMENT_X[p.key] }))
+    .sort((a, b) => a.x - b.x);
 const h2 = 'text-3xl md:text-4xl font-bold tracking-tight';
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
@@ -121,15 +128,29 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                         </div>
                     </section>
 
-                    {/* Comment ça marche */}
+                    {/* Comment ça marche : le parcours des données, du centre de données au téléphone */}
                     <section className={section} aria-labelledby="steps-title">
-                        <h2 id="steps-title" className={`${h2} mb-10 text-center`}>{t.stepsTitle}</h2>
-                        <ol className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <h2 id="steps-title" className={h2}>
+                            {t.stepsTitle.slice(0, t.stepsTitle.length - t.stepsAccent.length)}<span className="text-emerald-600 dark:text-emerald-400">{t.stepsAccent}</span>
+                        </h2>
+                        <div className="relative mt-8 overflow-hidden rounded-3xl bg-[#0C0C0C] text-white pt-[4.5rem] sm:pt-0">
+                            <picture>
+                                <source type="image/avif" srcSet="/hero/how-768.avif 768w, /hero/how-1344.avif 1344w" sizes="(max-width: 1024px) 100vw, 1024px" />
+                                <img src="/hero/how-1344.webp" srcSet="/hero/how-768.webp 768w, /hero/how-1344.webp 1344w" sizes="(max-width: 1024px) 100vw, 1024px"
+                                    alt={t.stepsAlt} width={1344} height={576} loading="lazy" decoding="async" className="block w-full h-auto" />
+                            </picture>
+                            {segments.map((s) => (
+                                <div key={s.key} className="absolute top-3 sm:top-[10%] -translate-x-1/2 flex flex-col items-center gap-1.5" style={{ left: `${s.x}%` }}>
+                                    <span className="rounded-full border border-white/70 bg-black/60 px-2.5 sm:px-3.5 py-0.5 sm:py-1 text-[10px] sm:text-sm font-semibold text-center leading-tight max-w-[5.5rem] sm:max-w-none sm:whitespace-nowrap">{dict.ui.results.segments[s.key]}</span>
+                                    <span className="rounded-full border border-emerald-400/70 bg-emerald-950/70 px-2.5 py-0.5 text-[10px] sm:text-sm font-bold text-emerald-300">{s.pct} %</span>
+                                </div>
+                            ))}
+                        </div>
+                        <ol className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-0">
                             {t.steps.map((step, i) => (
-                                <li key={step.title} className="relative rounded-3xl p-8 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
-                                    <div className="w-10 h-10 rounded-full bg-stone-900 dark:bg-white text-white dark:text-stone-900 flex items-center justify-center font-bold mb-5" aria-hidden="true">{i + 1}</div>
-                                    <h3 className="font-bold text-lg mb-2">{step.title}</h3>
-                                    <p className="text-sm leading-relaxed text-stone-600 dark:text-stone-400">{step.text}</p>
+                                <li key={step.title} className={`flex items-center gap-3 md:px-5 ${i ? 'md:border-l md:border-stone-200 md:dark:border-stone-800' : 'md:pl-0'}`}>
+                                    <span aria-hidden="true" className="shrink-0 w-8 h-8 rounded-full border border-emerald-500 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-sm font-semibold">{i + 1}</span>
+                                    <span className="font-semibold" title={step.text}>{step.title}</span>
                                 </li>
                             ))}
                         </ol>
