@@ -10,7 +10,8 @@ import { HelveitLogo } from '@/app/component/HelveitLogo';
 import { CantonMap, GradeLegend, type CantonResult } from '@/app/component/CantonMap';
 import { segmentSplit } from '@/app/component/ReportCharts';
 import { getShowcase } from '@/utils/showcase';
-import { ShowcaseList } from '@/app/component/ShowcaseList';
+import { ShowcaseMarquee } from '@/app/component/ShowcaseMarquee';
+import { CopySnippet } from '@/app/component/CopySnippet';
 import { Icon, isIconName } from '@/app/component/Icon';
 
 // La liste des sites qui affichent leur note est relue au plus toutes les 10 minutes
@@ -48,7 +49,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     const dict = getDict(lang);
     const t = dict.home;
     const sample = examples();
-    const showcase = (await getShowcase()).slice(0, 6);
+    const showcase = (await getShowcase()).slice(0, 24);
     const cantons = dict.barometer.cantons;
     const ctaTitle = t.ctaTitle.replace(/ ([?!:])/g, '\u00a0$1');
     const ctaAccent = t.ctaAccent.replace(/ ([?!:])/g, '\u00a0$1');
@@ -83,19 +84,24 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                         </section>
                     )}
 
-                    {/* Sites qui affichent leur note (seulement s'il y en a) */}
+                    {/* Sites qui affichent leur note (seulement s'il y en a) : bandeau, puis le code du widget */}
                     {showcase.length > 0 && (
-                        <section className={section} aria-labelledby="showcase-title">
-                            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-8">
-                                <div>
-                                    <h2 id="showcase-title" className={h2}>{dict.showcase.homeTitle}</h2>
-                                    <p className="mt-2 text-stone-600 dark:text-stone-400">{dict.showcase.homeText}</p>
-                                </div>
-                                <Link href={localePath(lang, '/sites')} className="text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:underline underline-offset-4 shrink-0">
-                                    {dict.showcase.homeLink}
-                                </Link>
+                        <section className={`${section} text-center`} aria-labelledby="showcase-title">
+                            <h2 id="showcase-title" className={h2}>
+                                {dict.showcase.homeTitle.slice(0, dict.showcase.homeTitle.length - 'CarbWeb'.length)}<span className="text-emerald-600 dark:text-emerald-400">CarbWeb</span>
+                            </h2>
+                            <p className="mt-3 text-stone-600 dark:text-stone-400">{dict.showcase.homeText}</p>
+                            <div className="mt-10 -mx-6 md:mx-0">
+                                <ShowcaseMarquee entries={showcase} lang={lang} />
                             </div>
-                            <ShowcaseList entries={showcase} lang={lang} t={dict.showcase} />
+                            <div className="mt-10 flex justify-center px-0 sm:px-6">
+                                <CopySnippet code={'<script src="https://carbweb.ch/widget.js" defer></script>'} copyLabel={dict.showcase.copy} copiedLabel={dict.showcase.copied} />
+                            </div>
+                            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold">
+                                <Link href={localePath(lang, '/sites')} className="text-emerald-700 dark:text-emerald-400 hover:underline underline-offset-4">{dict.showcase.homeLink}</Link>
+                                <span aria-hidden="true" className="hidden sm:block h-4 w-px bg-stone-300 dark:bg-stone-700" />
+                                <Link href={localePath(lang, '/developpeurs')} className="hover:text-emerald-600 dark:hover:text-emerald-400">{dict.showcase.homeDevLink}</Link>
+                            </div>
                         </section>
                     )}
 
