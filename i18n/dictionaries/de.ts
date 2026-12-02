@@ -375,7 +375,7 @@ export const de: Dict = {
         methodLink: '[Vollständige Methodik lesen](/methodologie)',
         useTitle: 'Diese Zahlen verwenden',
         useText: 'Die Daten dürfen mit dem Vermerk „CarbWeb-Barometer“ und einem Link auf diese Seite frei übernommen werden. Sie sind auch als JSON verfügbar:',
-        contact: 'Eine Frage, eine Website zum Hinzufügen oder ein Fehler? [contact@helveit.ch](mailto:contact@helveit.ch)',
+        contact: 'Eine Frage, eine Website zum Hinzufügen oder ein Fehler? [info@carbweb.ch](mailto:info@carbweb.ch)',
         cantons: {
             AG: 'Aargau', AI: 'Appenzell Innerrhoden', AR: 'Appenzell Ausserrhoden', BE: 'Bern', BL: 'Basel-Landschaft', BS: 'Basel-Stadt',
             FR: 'Freiburg', GE: 'Genf', GL: 'Glarus', GR: 'Graubünden', JU: 'Jura', LU: 'Luzern', NE: 'Neuenburg', NW: 'Nidwalden', OW: 'Obwalden',
@@ -453,7 +453,7 @@ export const de: Dict = {
         visit: 'Website besuchen',
         howTitle: 'In dieser Liste erscheinen',
         howText: 'Binden Sie das [Widget oder das Badge](/developpeurs) in Ihre Seiten ein. Ihre Website erscheint hier, sobald ein Besucher eine Seite damit lädt und CarbWeb das Skript dort gefunden hat. Für eine Note [analysieren Sie zuerst Ihre Website](/).',
-        privacy: 'CarbWeb erkennt diese Websites an der Adresse der Seite, die das Skript oder Badge lädt, und prüft vor der Veröffentlichung, ob es dort wirklich eingebunden ist. Gespeichert werden nur die Domain und die angezeigte Seite, keine Daten über Besucher. Ein Skript, das nur über einen Tag-Manager eingebunden ist, wird möglicherweise nicht erkannt. Eine Website, die das Skript entfernt, verschwindet nach 60 Tagen aus der Liste. Für eine frühere Entfernung: [contact@helveit.ch](mailto:contact@helveit.ch).',
+        privacy: 'CarbWeb erkennt diese Websites an der Adresse der Seite, die das Skript oder Badge lädt, und prüft vor der Veröffentlichung, ob es dort wirklich eingebunden ist. Gespeichert werden nur die Domain und die angezeigte Seite, keine Daten über Besucher. Ein Skript, das nur über einen Tag-Manager eingebunden ist, wird möglicherweise nicht erkannt. Eine Website, die das Skript entfernt, verschwindet nach 60 Tagen aus der Liste. Für eine frühere Entfernung: [info@carbweb.ch](mailto:info@carbweb.ch).',
         homeTitle: 'Sie nutzen CarbWeb',
         homeText: 'Websites, die ihren Besuchern ihren CO2-Fussabdruck mit dem CarbWeb-Skript zeigen.',
         homeLink: 'Alle Websites ansehen →',
@@ -518,7 +518,7 @@ export const de: Dict = {
         swissText: 'Der Bericht zeigt zusätzlich den Fussabdruck, berechnet mit der CO₂-Intensität des Schweizer Stroms für Rechenzentrum, Netzwerk und Gerät (Ember-Daten, übernommen von CO2.js). Er entspricht einer in der Schweiz gehosteten und aus der Schweiz aufgerufenen Website. Der Anteil der Hardware-Herstellung wird weiterhin mit dem weltweiten Durchschnitt berechnet.',
         yearTitle: 'Jahreshochrechnung und Vergleichswerte',
         yearA: 'Die Jahresschätzung multipliziert das CO₂ pro Besuch mit der von Ihnen angegebenen Anzahl monatlicher Besuche (standardmässig 10 000) und dann mit 12. Sie geht davon aus, dass jeder Besuch der analysierten Seite ähnelt.',
-        yearB: 'Die Vergleichswerte beruhen auf veröffentlichten Grössenordnungen: 180 g CO₂ pro Autokilometer, 36 g pro Stunde Video-Streaming (Internationale Energieagentur, 2020), 8,2 g pro Smartphone-Ladung (US EPA), 7,3 kg für eine Mahlzeit mit Rindfleisch (ADEME, Impact CO₂), 22 kg, die ein Baum pro Jahr aufnimmt, und 85 kg für die Herstellung eines Smartphones. Die Aufteilung auf Rechenzentrum, Netzwerk und Gerät folgt den Energiekoeffizienten des Modells Sustainable Web Design v4. Sie helfen, sich eine Zahl vorzustellen, nicht sie zu messen.',
+        yearB: 'Die Vergleichswerte beruhen auf veröffentlichten Grössenordnungen: 193 g CO₂ pro Kilometer mit einem Benzinauto (ADEME, Base Carbone), 36 g pro Stunde Video-Streaming (Internationale Energieagentur, 2020), 8,2 g pro Smartphone-Ladung (US EPA), 7,3 kg für eine Mahlzeit mit Rindfleisch (ADEME, Impact CO₂), rund 22 kg, die ein Baum pro Jahr aufnimmt (gängige Grössenordnung, die je nach Art und Alter stark schwankt), und 86 kg für die Herstellung eines Smartphones (ADEME und Arcep, 2022). Die Aufteilung auf Rechenzentrum, Netzwerk und Gerät folgt den Energiekoeffizienten des Modells Sustainable Web Design v4. Sie helfen, sich eine Zahl vorzustellen, nicht sie zu messen.',
         siteTitle: 'Analyse einer ganzen Website',
         siteIntro: 'CarbWeb misst nicht alle Seiten einer Website: Die meisten ähneln sich, und jede Messung dauert 15 bis 40 Sekunden. Es wählt eine Stichprobe von höchstens 15 Seiten aus:',
         sitePoints: [
@@ -569,6 +569,6 @@ export const de: Dict = {
             almanac: 'Mediangewicht einer mobilen Seite: 2311 KB (Oktober 2024).',
             ember: 'Quelle der CO₂-Intensitäten pro Land, die CO2.js verwendet.',
         },
-        contact: 'Ein Fehler oder eine Frage zur Berechnung? Schreiben Sie an [contact@helveit.ch](mailto:contact@helveit.ch).',
+        contact: 'Ein Fehler oder eine Frage zur Berechnung? Schreiben Sie an [info@carbweb.ch](mailto:info@carbweb.ch).',
     },
 };

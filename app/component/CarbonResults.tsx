@@ -10,7 +10,8 @@ import { BarChart, Donut, segmentSplit, type Tone } from './ReportCharts';
 import { Icon } from './Icon';
 
 // Facteurs d'équivalence en kg de CO₂ (sources dans la méthodologie).
-const KG = { car: 0.18, streaming: 0.036, charge: 0.00822, beef: 7.26, tree: 22, phone: 85 };
+// Sources dans la méthodologie (yearB) : ADEME Base Carbone, AIE, US EPA, ADEME Impact CO₂, ADEME-Arcep 2022.
+const KG = { car: 0.193, streaming: 0.036, charge: 0.00822, beef: 7.26, tree: 22, phone: 86 };
 const WEIGHT_TONES: Record<string, Tone> = { images: 'emerald', js: 'amber', css: 'sky', fonts: 'violet', html: 'rose', other: 'slate' };
 
 const card = 'bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-3xl p-6';

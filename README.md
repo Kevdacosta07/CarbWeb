@@ -131,7 +131,7 @@ La clé Google PageSpeed Insights est lue côté serveur dans la variable `PAGES
 
 - **Site web** : https://carbweb.ch
 - **Méthodologie** : https://carbweb.ch/methodologie
-- **Contact** : contact@helveit.ch
+- **Contact** : info@carbweb.ch
 
 ## 🏆 Impact et résultats
 

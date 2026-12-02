@@ -375,7 +375,7 @@ export const en: Dict = {
         methodLink: '[Read the full methodology](/methodologie)',
         useTitle: 'Using these figures',
         useText: 'The data is free to reuse with the credit “CarbWeb Barometer” and a link to this page. It is also available as JSON:',
-        contact: 'A question, a site to add or an error? [contact@helveit.ch](mailto:contact@helveit.ch)',
+        contact: 'A question, a site to add or an error? [info@carbweb.ch](mailto:info@carbweb.ch)',
         cantons: {
             AG: 'Aargau', AI: 'Appenzell Innerrhoden', AR: 'Appenzell Ausserrhoden', BE: 'Bern', BL: 'Basel-Landschaft', BS: 'Basel-Stadt',
             FR: 'Fribourg', GE: 'Geneva', GL: 'Glarus', GR: 'Graubünden', JU: 'Jura', LU: 'Lucerne', NE: 'Neuchâtel', NW: 'Nidwalden', OW: 'Obwalden',
@@ -453,7 +453,7 @@ export const en: Dict = {
         visit: 'Visit the site',
         howTitle: 'Getting listed here',
         howText: 'Add the [widget or the badge](/developpeurs) to your pages. Your site appears here once a visitor loads a page showing it and CarbWeb has checked it is there. To display a rating, [analyse your site first](/).',
-        privacy: 'CarbWeb spots these sites from the address of the page that loads the script or badge, then checks it is really there before listing them. Only the domain and the page shown are kept, no data about visitors. A script added only through a tag manager may not be detected. A site that removes the script drops off the list after 60 days. To be removed sooner: [contact@helveit.ch](mailto:contact@helveit.ch).',
+        privacy: 'CarbWeb spots these sites from the address of the page that loads the script or badge, then checks it is really there before listing them. Only the domain and the page shown are kept, no data about visitors. A script added only through a tag manager may not be detected. A site that removes the script drops off the list after 60 days. To be removed sooner: [info@carbweb.ch](mailto:info@carbweb.ch).',
         homeTitle: 'Who uses CarbWeb',
         homeText: 'Websites that show their carbon footprint to their visitors with the CarbWeb script.',
         homeLink: 'See all sites →',
@@ -518,7 +518,7 @@ export const en: Dict = {
         swissText: 'The report also shows the footprint calculated with the carbon intensity of Swiss electricity for the data centre, network and device (Ember data used by CO2.js). It corresponds to a site hosted in Switzerland and viewed from Switzerland. The hardware manufacturing share is still calculated with the global average.',
         yearTitle: 'Annual projection and equivalents',
         yearA: 'The annual estimate multiplies the CO₂ per visit by the number of monthly visits you enter (10,000 by default), then by 12. It assumes every visit resembles the page analysed.',
-        yearB: 'The equivalents rely on published orders of magnitude: 180 g of CO₂ per kilometre by car, 36 g per hour of video streaming (International Energy Agency, 2020), 8.2 g per smartphone charge (US EPA), 7.3 kg for a meal with beef (ADEME, Impact CO₂), 22 kg absorbed by a tree in a year and 85 kg to manufacture a smartphone. The split between data centre, network and device follows the energy coefficients of the Sustainable Web Design v4 model. They help picture a figure, not measure it.',
+        yearB: 'The equivalents rely on published orders of magnitude: 193 g of CO₂ per kilometre in a petrol car (ADEME, Base Carbone), 36 g per hour of video streaming (International Energy Agency, 2020), 8.2 g per smartphone charge (US EPA), 7.3 kg for a meal with beef (ADEME, Impact CO₂), about 22 kg absorbed by a tree in a year (a common order of magnitude that varies widely with species and age) and 86 kg to manufacture a smartphone (ADEME and Arcep, 2022). The split between data centre, network and device follows the energy coefficients of the Sustainable Web Design v4 model. They help picture a figure, not measure it.',
         siteTitle: 'Whole-site analysis',
         siteIntro: 'CarbWeb does not measure every page of a site: most look alike, and each measurement takes 15 to 40 seconds. It picks a sample of up to 15 pages:',
         sitePoints: [
@@ -569,6 +569,6 @@ export const en: Dict = {
             almanac: 'Median mobile page weight: 2,311 KB (October 2024).',
             ember: 'Source of the per-country carbon intensities used by CO2.js.',
         },
-        contact: 'An error or a question about the calculation? Write to [contact@helveit.ch](mailto:contact@helveit.ch).',
+        contact: 'An error or a question about the calculation? Write to [info@carbweb.ch](mailto:info@carbweb.ch).',
     },
 };

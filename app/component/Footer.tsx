@@ -40,6 +40,9 @@ export function Footer() {
                         <Link href={`${localePath(lang, '/')}#faq`} className="hover:text-emerald-600 dark:hover:text-emerald-500 transition-colors">
                             {t.footer.questions}
                         </Link>
+                        <a href="mailto:info@carbweb.ch" className="hover:text-emerald-600 dark:hover:text-emerald-500 transition-colors">
+                            info@carbweb.ch
+                        </a>
                     </div>
 
                     {/* Credits */}

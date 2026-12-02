@@ -376,7 +376,7 @@ export const fr = {
         methodLink: '[Lire la méthodologie complète](/methodologie)',
         useTitle: 'Utiliser ces chiffres',
         useText: 'Les données sont libres de reprise avec la mention « Baromètre CarbWeb » et un lien vers cette page. Elles sont aussi disponibles en JSON :',
-        contact: 'Une question, un site à ajouter ou une erreur ? [contact@helveit.ch](mailto:contact@helveit.ch)',
+        contact: 'Une question, un site à ajouter ou une erreur ? [info@carbweb.ch](mailto:info@carbweb.ch)',
         cantons: {
             AG: 'Argovie', AI: 'Appenzell Rhodes-Intérieures', AR: 'Appenzell Rhodes-Extérieures', BE: 'Berne', BL: 'Bâle-Campagne', BS: 'Bâle-Ville',
             FR: 'Fribourg', GE: 'Genève', GL: 'Glaris', GR: 'Grisons', JU: 'Jura', LU: 'Lucerne', NE: 'Neuchâtel', NW: 'Nidwald', OW: 'Obwald',
@@ -454,7 +454,7 @@ export const fr = {
         visit: 'Visiter le site',
         howTitle: 'Apparaître dans cette liste',
         howText: 'Ajoutez le [widget ou le badge](/developpeurs) à vos pages. Votre site apparaît ici dès qu’un visiteur charge une page qui l’affiche et que CarbWeb a vérifié sa présence. Pour afficher une note, [analysez d’abord votre site](/).',
-        privacy: 'CarbWeb repère ces sites grâce à l’adresse de la page qui charge le script ou le badge, puis vérifie qu’il y est bien présent avant de les publier. Seuls le domaine et la page affichée sont conservés, aucune donnée sur les visiteurs. Un script ajouté uniquement par un gestionnaire de balises peut ne pas être détecté. Un site qui retire le script disparaît de la liste après 60 jours. Pour être retiré plus tôt : [contact@helveit.ch](mailto:contact@helveit.ch).',
+        privacy: 'CarbWeb repère ces sites grâce à l’adresse de la page qui charge le script ou le badge, puis vérifie qu’il y est bien présent avant de les publier. Seuls le domaine et la page affichée sont conservés, aucune donnée sur les visiteurs. Un script ajouté uniquement par un gestionnaire de balises peut ne pas être détecté. Un site qui retire le script disparaît de la liste après 60 jours. Pour être retiré plus tôt : [info@carbweb.ch](mailto:info@carbweb.ch).',
         homeTitle: 'Ils utilisent CarbWeb',
         homeText: 'Des sites qui montrent leur empreinte carbone à leurs visiteurs avec le script CarbWeb.',
         homeLink: 'Voir tous les sites →',
@@ -519,7 +519,7 @@ export const fr = {
         swissText: 'Le rapport affiche aussi l’empreinte calculée avec l’intensité carbone de l’électricité suisse pour le centre de données, le réseau et l’appareil (données Ember reprises par CO2.js). Il correspond à un site hébergé en Suisse et consulté depuis la Suisse. La part liée à la fabrication du matériel reste calculée avec la moyenne mondiale.',
         yearTitle: 'Projection annuelle et équivalences',
         yearA: 'L’estimation annuelle multiplie le CO₂ par visite par le nombre de visites mensuelles que vous indiquez (10 000 par défaut), puis par 12. Elle suppose que chaque visite ressemble à la page analysée.',
-        yearB: 'Les équivalences reposent sur des ordres de grandeur publiés : 180 g de CO₂ par kilomètre en voiture, 36 g par heure de vidéo en streaming (Agence internationale de l’énergie, 2020), 8,2 g par recharge de smartphone (US EPA), 7,3 kg pour un repas avec du bœuf (ADEME, Impact CO₂), 22 kg absorbés par un arbre en un an et 85 kg pour fabriquer un smartphone. La répartition entre centre de données, réseau et appareil suit les coefficients d’énergie du modèle Sustainable Web Design v4. Ces équivalences servent à se représenter un chiffre, pas à le mesurer.',
+        yearB: 'Les équivalences reposent sur des ordres de grandeur publiés : 193 g de CO₂ par kilomètre en voiture essence (ADEME, Base Carbone), 36 g par heure de vidéo en streaming (Agence internationale de l’énergie, 2020), 8,2 g par recharge de smartphone (US EPA), 7,3 kg pour un repas avec du bœuf (ADEME, Impact CO₂), environ 22 kg absorbés par un arbre en un an (ordre de grandeur courant, qui varie beaucoup selon l’espèce et l’âge) et 86 kg pour fabriquer un smartphone (ADEME et Arcep, 2022). La répartition entre centre de données, réseau et appareil suit les coefficients d’énergie du modèle Sustainable Web Design v4. Ces équivalences servent à se représenter un chiffre, pas à le mesurer.',
         siteTitle: 'Analyse d’un site entier',
         siteIntro: 'CarbWeb ne mesure pas toutes les pages d’un site : la plupart se ressemblent, et chaque mesure prend 15 à 40 secondes. Il choisit un échantillon d’au plus 15 pages :',
         sitePoints: [
@@ -570,7 +570,7 @@ export const fr = {
             almanac: 'Poids médian d’une page mobile : 2 311 Ko (octobre 2024).',
             ember: 'Source des intensités carbone par pays utilisées par CO2.js.',
         },
-        contact: 'Une erreur ou une question sur le calcul ? Écrivez à [contact@helveit.ch](mailto:contact@helveit.ch).',
+        contact: 'Une erreur ou une question sur le calcul ? Écrivez à [info@carbweb.ch](mailto:info@carbweb.ch).',
     },
 };
 
