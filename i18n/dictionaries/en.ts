@@ -218,15 +218,19 @@ export const en: Dict = {
         examplesTitle: 'A few real results',
         examplesText: 'Home pages of Swiss cantonal websites, measured on mobile in the latest barometer.',
         examplesLink: 'See the ranking of all 26 cantons →',
+        examplesLegend: 'Home page grade, barometer of {date}',
+        examplesNoData: 'no measurement',
 
         featuresTitle: 'What you get',
+
+        featureGroups: ['Measure', 'Fix', 'Share'],
         features: [
             { icon: 'tag', title: 'A rating from A+ to F', text: 'The official Sustainable Web Design rating, the same as the leading calculators use, so you can compare your website with others.' },
             { icon: 'globe', title: 'Grams of CO₂ per visit', text: 'With the global average electricity mix, and also with Swiss electricity, which is far less carbon-intensive.' },
             { icon: 'wrench', title: 'Quantified fixes', text: 'Images, JavaScript and CSS to optimise, file by file, with the saving in KB and the rating you would get after the fixes.' },
-            { icon: 'folders', title: 'Whole-website analysis', text: 'Up to 15 pages picked from your sitemap, an average, the heaviest page and the fixes shared by several pages.' },
-            { icon: 'link', title: 'A shareable report', text: 'Every analysis has its own page, with the history of measurements: handy for tracking your progress or convincing a client.' },
-            { icon: 'puzzle', title: 'A widget and a badge', text: 'Show your website’s rating in a corner of the screen or in the footer, updated with every analysis.' },
+            { icon: 'layers', title: 'Whole-website analysis', text: 'Up to 15 pages picked from your sitemap, an average, the heaviest page and the fixes shared by several pages.' },
+            { icon: 'share', title: 'A shareable report', text: 'Every analysis has its own page, with the history of measurements: handy for tracking your progress or convincing a client.' },
+            { icon: 'award', title: 'A widget and a badge', text: 'Show your website’s rating in a corner of the screen or in the footer, updated with every analysis.' },
         ],
 
         stepsTitle: 'How it works',

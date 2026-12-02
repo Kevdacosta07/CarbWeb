@@ -219,15 +219,19 @@ export const fr = {
         examplesTitle: 'Quelques résultats réels',
         examplesText: 'Pages d’accueil des sites cantonaux, mesurées sur mobile lors du dernier baromètre.',
         examplesLink: 'Voir le classement des 26 cantons →',
+        examplesLegend: 'Note de la page d’accueil, baromètre du {date}',
+        examplesNoData: 'pas de mesure',
 
         featuresTitle: 'Ce que vous obtenez',
+
+        featureGroups: ['Mesurer', 'Corriger', 'Partager'],
         features: [
             { icon: 'tag', title: 'Une note de A+ à F', text: 'La note officielle du Sustainable Web Design, la même que celle des calculateurs de référence, pour comparer votre site aux autres.' },
             { icon: 'globe', title: 'Les grammes de CO₂ par visite', text: 'Avec la moyenne mondiale de l’électricité, et aussi avec l’électricité suisse, bien moins carbonée.' },
             { icon: 'wrench', title: 'Les corrections chiffrées', text: 'Images, JavaScript et CSS à optimiser, fichier par fichier, avec l’économie en Ko et la note que vous obtiendriez après corrections.' },
-            { icon: 'folders', title: 'L’analyse du site entier', text: 'Jusqu’à 15 pages choisies dans votre plan du site, une moyenne, la page la plus lourde et les corrections communes à plusieurs pages.' },
-            { icon: 'link', title: 'Un rapport à partager', text: 'Chaque analyse a sa page, avec l’historique des mesures : pratique pour suivre vos progrès ou convaincre un client.' },
-            { icon: 'puzzle', title: 'Un widget et un badge', text: 'Affichez la note de votre site dans un coin de l’écran ou dans le pied de page, mise à jour à chaque analyse.' },
+            { icon: 'layers', title: 'L’analyse du site entier', text: 'Jusqu’à 15 pages choisies dans votre plan du site, une moyenne, la page la plus lourde et les corrections communes à plusieurs pages.' },
+            { icon: 'share', title: 'Un rapport à partager', text: 'Chaque analyse a sa page, avec l’historique des mesures : pratique pour suivre vos progrès ou convaincre un client.' },
+            { icon: 'award', title: 'Un widget et un badge', text: 'Affichez la note de votre site dans un coin de l’écran ou dans le pied de page, mise à jour à chaque analyse.' },
         ],
 
         stepsTitle: 'Comment ça marche',

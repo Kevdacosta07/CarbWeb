@@ -2,10 +2,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import barometre from '@/content/barometre.json';
 import { HomeHero } from '@/app/component/HomeHero';
-import { isLocale, localePath, type Locale } from '@/i18n/config';
+import { fmt, isLocale, localePath, type Locale } from '@/i18n/config';
 import { getDict } from '@/i18n/get';
 import { Rich } from '@/i18n/Rich';
-import { formatBytes, formatGrams, GRADE_TEXT_COLORS } from '@/utils/format';
+import { formatDate } from '@/utils/format';
+import { CantonMap, GradeLegend, type CantonResult } from '@/app/component/CantonMap';
 import { getShowcase } from '@/utils/showcase';
 import { ShowcaseList } from '@/app/component/ShowcaseList';
 import { Icon, isIconName } from '@/app/component/Icon';
@@ -14,15 +15,12 @@ import { Icon, isIconName } from '@/app/component/Icon';
 // (après un déploiement, la page est régénérée dès la première visite passé ce délai).
 export const revalidate = 600;
 
-type Row = { code: string; name: string; error?: boolean; co2PerVisit?: number; totalBytes?: number; grade?: string };
-
-const GRADE_BG: Record<string, string> = {
-    'A+': 'bg-emerald-600', A: 'bg-emerald-500', B: 'bg-teal-500', C: 'bg-yellow-500', D: 'bg-orange-500', E: 'bg-red-500', F: 'bg-red-600',
-};
+type Row = CantonResult;
+const edition = (barometre as { editions: { date: string; results: Row[] }[] }).editions[0] || { date: new Date(0).toISOString(), results: [] };
 
 /** Trois exemples réels tirés du dernier baromètre : le plus léger, un cas médian, le plus lourd. */
 function examples(): Row[] {
-    const rows = ((barometre as { editions: { results: Row[] }[] }).editions[0]?.results || [])
+    const rows = edition.results
         .filter((r) => !r.error && typeof r.co2PerVisit === 'number')
         .sort((a, b) => a.co2PerVisit! - b.co2PerVisit!);
     if (rows.length < 3) return [];
@@ -43,37 +41,31 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     const cantons = dict.barometer.cantons;
 
     return (
-        <div className="min-h-screen bg-[#FDFCF8] dark:bg-[#0C0C0C] text-stone-900 dark:text-stone-100 font-sans selection:bg-emerald-500/20">
+        <div className="min-h-screen overflow-x-clip bg-[#FDFCF8] dark:bg-[#0C0C0C] text-stone-900 dark:text-stone-100 font-sans selection:bg-emerald-500/20">
             <HomeHero dict={dict} />
 
             <main className="relative pb-24 px-6">
                 <div className="relative max-w-5xl mx-auto">
-                    {/* Exemples réels */}
+                    {/* Exemples réels : la carte des cantons, colorée par le dernier baromètre */}
                     {sample.length === 3 && (
                         <section className={section} aria-labelledby="examples-title">
-                            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-8">
+                            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)] gap-10 lg:gap-12 items-center">
                                 <div>
                                     <h2 id="examples-title" className={h2}>{t.examplesTitle}</h2>
-                                    <p className="mt-2 text-stone-600 dark:text-stone-400">{t.examplesText}</p>
-                                </div>
-                                <Link href={localePath(lang, '/barometre')} className="text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:underline underline-offset-4 shrink-0">
-                                    {t.examplesLink}
-                                </Link>
-                            </div>
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                {sample.map((r) => (
-                                    <div key={r.code} className="rounded-3xl p-6 border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 flex items-center gap-5">
-                                        <div className={`shrink-0 w-16 h-16 rounded-2xl flex items-center justify-center text-2xl font-bold text-white ${GRADE_BG[r.grade!] || 'bg-stone-500'}`}>
-                                            {r.grade}
-                                        </div>
-                                        <div className="min-w-0">
-                                            <div className="font-bold truncate">{cantons[r.code] || r.name}</div>
-                                            <div className="text-sm text-stone-500 dark:text-stone-400">
-                                                <span className={`font-semibold ${GRADE_TEXT_COLORS[r.grade!] || ''}`}>{formatGrams(r.co2PerVisit!, 2, lang)} CO₂</span> · {formatBytes(r.totalBytes!, lang)}
-                                            </div>
-                                        </div>
+                                    <p className="mt-3 text-stone-600 dark:text-stone-400">{t.examplesText}</p>
+                                    <Link href={localePath(lang, '/barometre')} className="mt-5 inline-block text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:underline underline-offset-4">
+                                        {t.examplesLink}
+                                    </Link>
+                                    <div className="mt-8 hidden lg:block">
+                                        <GradeLegend label={fmt(t.examplesLegend, { date: formatDate(edition.date, lang, false) })} />
                                     </div>
-                                ))}
+                                </div>
+                                <div>
+                                    <CantonMap results={edition.results} highlights={sample} names={cantons} lang={lang} labels={{ noData: t.examplesNoData }} />
+                                    <div className="mt-6 lg:hidden">
+                                        <GradeLegend label={fmt(t.examplesLegend, { date: formatDate(edition.date, lang, false) })} />
+                                    </div>
+                                </div>
                             </div>
                         </section>
                     )}
@@ -94,15 +86,36 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                         </section>
                     )}
 
-                    {/* Ce que vous obtenez */}
-                    <section className={section} aria-labelledby="features-title">
-                        <h2 id="features-title" className={`${h2} mb-10 text-center`}>{t.featuresTitle}</h2>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px rounded-3xl overflow-hidden border border-stone-200 dark:border-stone-800 bg-stone-200 dark:bg-stone-800">
-                            {t.features.map((f) => (
-                                <div key={f.title} className="bg-[#FDFCF8] dark:bg-[#0C0C0C] p-8">
-                                    <div className="mb-5 flex items-center justify-center w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400">{isIconName(f.icon) && <Icon name={f.icon} />}</div>
-                                    <h3 className="font-bold text-lg mb-2">{f.title}</h3>
-                                    <p className="text-sm leading-relaxed text-stone-600 dark:text-stone-400">{f.text}</p>
+                    {/* Ce que vous obtenez : un bandeau de forêt pleine largeur, puis trois groupes (mesurer, corriger, partager) */}
+                    <section className={`${section} relative ml-[calc(50%-50vw)] w-screen`} aria-labelledby="features-title">
+                        <div className="relative h-56 sm:h-64 md:h-[min(22vw,330px)] overflow-hidden">
+                            <picture>
+                                <source type="image/avif" srcSet="/hero/forest-768.avif 768w, /hero/forest-1344.avif 1344w" sizes="100vw" />
+                                <img src="/hero/forest-1344.webp" srcSet="/hero/forest-768.webp 768w, /hero/forest-1344.webp 1344w" sizes="100vw" alt="" width={1344} height={576}
+                                    loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-center" />
+                            </picture>
+                            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#FDFCF8] via-transparent to-[#FDFCF8] dark:from-[#0C0C0C] dark:to-[#0C0C0C]" />
+                            <h2 id="features-title" className="absolute inset-x-0 top-[28%] px-6 text-center text-4xl md:text-6xl font-bold tracking-tight text-white [text-shadow:0_2px_24px_rgba(0,0,0,.45)]">{t.featuresTitle}</h2>
+                        </div>
+                        <div className="relative -mt-4 md:-mt-8 mx-auto max-w-7xl px-6 grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-5">
+                            {t.featureGroups.map((group, g) => (
+                                <div key={group} className="relative rounded-[1.75rem] border border-stone-200 dark:border-stone-800 p-3 sm:p-4 pt-8 sm:pt-9">
+                                    <div className="absolute inset-x-0 top-0 -translate-y-1/2 flex items-center justify-center gap-3">
+                                        <span aria-hidden="true" className="h-px w-20 bg-emerald-500/40" />
+                                        <span className="rounded-full bg-emerald-600 px-5 py-1.5 text-sm font-semibold text-white">{group}</span>
+                                        <span aria-hidden="true" className="h-px w-20 bg-emerald-500/40" />
+                                    </div>
+                                    <div className="grid grid-rows-[1fr_1fr] gap-3 sm:gap-4 h-full">
+                                        {t.features.slice(g * 2, g * 2 + 2).map((f) => (
+                                            <div key={f.title} className="flex gap-5 rounded-2xl border border-stone-200 dark:border-stone-800/80 bg-white dark:bg-white/[0.02] p-6">
+                                                <span className="shrink-0 text-emerald-600 dark:text-emerald-400">{isIconName(f.icon) && <Icon name={f.icon} className="w-9 h-9" />}</span>
+                                                <div>
+                                                    <h3 className="text-lg md:text-xl font-semibold leading-snug">{f.title}</h3>
+                                                    <p className="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-400">{f.text}</p>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
                                 </div>
                             ))}
                         </div>

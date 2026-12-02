@@ -1,8 +1,11 @@
 name: Baromètre
 
 # Mesure les sites de content/barometre-sites.json, enregistre l'édition dans content/barometre.json,
-# pousse le commit puis lance le déploiement.
+# pousse le commit puis lance le déploiement. Chaque lundi, pour que la carte des cantons de la page d'accueil
+# et le classement suivent les mises à jour des sites ; aussi lançable à la main.
 on:
+  schedule:
+    - cron: "0 5 * * 1"
   workflow_dispatch:
 
 permissions:

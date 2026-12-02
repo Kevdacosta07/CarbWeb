@@ -218,15 +218,19 @@ export const de: Dict = {
         examplesTitle: 'Einige echte Ergebnisse',
         examplesText: 'Startseiten der Kantonswebsites, beim letzten Barometer auf dem Smartphone gemessen.',
         examplesLink: 'Zur Rangliste der 26 Kantone →',
+        examplesLegend: 'Note der Startseite, Barometer vom {date}',
+        examplesNoData: 'keine Messung',
 
         featuresTitle: 'Das erhalten Sie',
+
+        featureGroups: ['Messen', 'Korrigieren', 'Teilen'],
         features: [
             { icon: 'tag', title: 'Eine Note von A+ bis F', text: 'Die offizielle Note von Sustainable Web Design, dieselbe wie bei den führenden Rechnern, damit Sie Ihre Website mit anderen vergleichen können.' },
             { icon: 'globe', title: 'Gramm CO₂ pro Besuch', text: 'Berechnet mit dem weltweiten Strommix und zusätzlich mit dem deutlich CO₂-ärmeren Schweizer Strom.' },
             { icon: 'wrench', title: 'Bezifferte Optimierungen', text: 'Bilder, JavaScript und CSS zum Optimieren, Datei für Datei, mit der Einsparung in KB und der Note, die Sie nach den Korrekturen erreichen würden.' },
-            { icon: 'folders', title: 'Analyse der ganzen Website', text: 'Bis zu 15 Seiten aus Ihrer Sitemap, ein Durchschnittswert, die schwerste Seite und die Korrekturen, die mehrere Seiten betreffen.' },
-            { icon: 'link', title: 'Ein Bericht zum Teilen', text: 'Jede Analyse hat ihre eigene Seite mit dem Verlauf der Messungen: praktisch, um Ihre Fortschritte zu verfolgen oder einen Kunden zu überzeugen.' },
-            { icon: 'puzzle', title: 'Ein Widget und ein Badge', text: 'Zeigen Sie die Note Ihrer Website in einer Bildschirmecke oder in der Fusszeile an, bei jeder Analyse aktualisiert.' },
+            { icon: 'layers', title: 'Analyse der ganzen Website', text: 'Bis zu 15 Seiten aus Ihrer Sitemap, ein Durchschnittswert, die schwerste Seite und die Korrekturen, die mehrere Seiten betreffen.' },
+            { icon: 'share', title: 'Ein Bericht zum Teilen', text: 'Jede Analyse hat ihre eigene Seite mit dem Verlauf der Messungen: praktisch, um Ihre Fortschritte zu verfolgen oder einen Kunden zu überzeugen.' },
+            { icon: 'award', title: 'Ein Widget und ein Badge', text: 'Zeigen Sie die Note Ihrer Website in einer Bildschirmecke oder in der Fusszeile an, bei jeder Analyse aktualisiert.' },
         ],
 
         stepsTitle: 'So funktioniert es',

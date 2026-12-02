@@ -52,6 +52,8 @@ async function main() {
     }
     const date = new Date().toISOString();
     data.editions.unshift({ id: date.slice(0, 10), date, title: sitesFile.title, strategy: 'mobile', results });
+    // Le site n'affiche que la dernière édition : on garde un an d'historique (52 éditions hebdomadaires).
+    data.editions = data.editions.slice(0, 52);
     writeFileSync(dataPath, JSON.stringify(data, null, 2) + '\n');
     console.log(`Édition ${date.slice(0, 10)} : ${ok.length}/${results.length} sites mesurés.`);
 }
