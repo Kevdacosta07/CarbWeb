@@ -52,7 +52,13 @@ jobs:
           cache: npm
 
       - name: Installer les dépendances actuelles
-        run: npm ci --no-audit --no-fund
+        run: |
+          if ! npm ci --no-audit --no-fund; then
+            # package-lock.json désynchronisé : le Docker du serveur ne passe que grâce à son cache.
+            # npm install le resynchronise ; l'étape « npm ci » plus bas vérifie le résultat avant tout push.
+            echo "::warning::package-lock.json n'est pas synchronisé avec package.json : il est régénéré."
+            npm install --no-audit --no-fund
+          fi
 
       - name: Mettre à jour Next.js
         id: maj
@@ -99,9 +105,24 @@ jobs:
             echo "change=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Vérifier l'installation propre (npm ci, comme dans les Dockerfile)
+        if: steps.maj.outputs.change == 'true'
+        # Attrape les conflits de dépendances que npm install laisse passer mais que le npm ci du serveur refuse
+        # (ex. : une librairie qui n'accepte pas encore la nouvelle version de React).
+        run: |
+          rm -rf node_modules
+          npm ci --no-audit --no-fund
+
       - name: Vérifier que le site build
         if: steps.maj.outputs.change == 'true'
         run: |
+          # Prisma : le client est généré avant le build (comme dans les Dockerfile), sinon ses types manquent.
+          # L’URL de base de données factice sert à prisma.config.ts et aux sites qui la lisent au chargement : rien ne s’y connecte au build.
+          if node -e "const p=require('./package.json');process.exit(({...p.dependencies,...p.devDependencies}).prisma||({...p.dependencies,...p.devDependencies})['@prisma/client']?0:1)"; then
+            echo "Prisma détecté : génération du client."
+            export DATABASE_URL="${DATABASE_URL:-postgresql://build:build@localhost:5432/build}"
+            npx prisma generate
+          fi
           if node -e "process.exit(require('./package.json').scripts?.build ? 0 : 1)"; then
             npm run build
           else
