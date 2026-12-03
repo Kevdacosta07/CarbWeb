@@ -1,6 +1,7 @@
 // Moteur d'analyse de CarbWeb. Utilisé côté serveur uniquement (route /api/analyze et script du baromètre) :
 // il lit la clé PageSpeed dans PAGESPEED_API_KEY. Ne jamais l'importer depuis un composant client.
 import { co2 } from '@tgwf/co2';
+import { measureBelowFold } from './fullPage';
 import type { CarbonAnalysisResult, Opportunity, OpportunityId, OpportunityItem, Strategy } from './types';
 
 const swd = new co2({ model: 'swd', version: 4 });
@@ -221,13 +222,24 @@ function assertRealPage(audits: Audits): void {
 // ---------------------------------------------------------------------------
 
 export async function analyzeWebsite(url: string, strategy: Strategy = 'mobile'): Promise<CarbonAnalysisResult> {
-    const [lhr, hosting] = await Promise.all([runPageSpeed(url, strategy), checkGreenHosting(url)]);
+    // Pendant que Google mesure le premier écran, le Chrome de CarbWeb fait défiler la page (voir utils/fullPage.ts).
+    const [lhr, hosting, below] = await Promise.all([
+        runPageSpeed(url, strategy),
+        checkGreenHosting(url),
+        measureBelowFold(url, strategy).catch(() => null),
+    ]);
     const audits: Audits = lhr.audits;
 
     assertRealPage(audits);
     const transfer = transferSizes(audits);
     const { breakdown, total } = breakdownFrom(audits);
-    const totalBytes = total || [...transfer.values()].reduce((s, v) => s + v, 0);
+    const firstScreenBytes = total || [...transfer.values()].reduce((s, v) => s + v, 0);
+    if (below) {
+        breakdown.images += below.images;
+        breakdown.js += below.scripts;
+        breakdown.other += below.media + below.other;
+    }
+    const totalBytes = firstScreenBytes + (below?.bytes || 0);
     const green = hosting.green;
 
     const co2PerVisit = co2For(totalBytes, green);
@@ -239,9 +251,12 @@ export async function analyzeWebsite(url: string, strategy: Strategy = 'mobile')
         ? { savingsBytes: savings, totalBytes: potentialBytes, co2PerVisit: co2For(potentialBytes, green), grade: gradeFor(potentialBytes, green) }
         : null;
 
-    const largestResources = tableItems(audits, 'total-byte-weight')
-        .map((i) => ({ url: String(i.url), transferSize: Number(i.totalBytes) || 0 }))
+    const largestResources = [
+        ...tableItems(audits, 'total-byte-weight').map((i) => ({ url: String(i.url), transferSize: Number(i.totalBytes) || 0 })),
+        ...(below?.resources || []).map((r) => ({ url: r.url, transferSize: r.bytes })),
+    ]
         .filter((i) => i.transferSize > 0)
+        .sort((a, b) => b.transferSize - a.transferSize)
         .slice(0, 6);
 
     return {
@@ -250,7 +265,8 @@ export async function analyzeWebsite(url: string, strategy: Strategy = 'mobile')
         analyzedAt: new Date().toISOString(),
         lighthouseVersion: lhr.lighthouseVersion,
         totalBytes,
-        requests: tableItems(audits, 'network-requests').length,
+        requests: tableItems(audits, 'network-requests').length + (below?.requests || 0),
+        belowFold: below ? { bytes: below.bytes, requests: below.requests } : undefined,
         breakdown,
         co2PerVisit,
         co2PerVisitSwiss: co2SwissFor(totalBytes, green),

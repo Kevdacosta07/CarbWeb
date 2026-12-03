@@ -91,6 +91,9 @@ export function CarbonResults({ data }: { data: CarbonAnalysisResult }) {
                     <div className="mb-3 flex items-center justify-center w-11 h-11 rounded-2xl bg-stone-100 dark:bg-stone-800 text-stone-500"><Icon name="scale" /></div>
                     <div className="font-bold">{bytes(data.totalBytes)}</div>
                     <div className="text-xs text-stone-500 mt-1">{fmt(t.requests, { count: data.requests })}</div>
+                    {data.belowFold && data.belowFold.bytes >= 1024 && (
+                        <div className="text-xs text-stone-500 mt-1">{fmt(t.belowFold, { size: bytes(data.belowFold.bytes) })}</div>
+                    )}
                 </div>
             </div>
 

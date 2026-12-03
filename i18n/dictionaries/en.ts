@@ -119,6 +119,7 @@ export const en: Dict = {
             greenBy: '{host}according to the Green Web Foundation',
             notGreenNote: 'Not listed in the Green Web Foundation directory',
             requests: '{count} requests',
+            belowFold: 'including {size} loaded while scrolling down the page',
             fixTitle: 'What to fix',
             noFix: 'Lighthouse finds no significant savings on this page’s images, JavaScript or CSS. To go further, you need to reduce the content itself: fewer images, videos that play on demand, fewer third-party scripts.',
             potential: 'With these fixes, the page would go from {from} to {to}, and from {co2From} to {co2To} of CO₂ per visit.',
@@ -530,6 +531,11 @@ export const en: Dict = {
                 used: 'Transfer size of each resource (HTML, CSS, JavaScript, images, fonts, other), number of requests, performance score and speed metrics (FCP, LCP, CLS, TBT).',
             },
             {
+                step: 'CarbWeb scrolls the page',
+                description: 'At the same time, CarbWeb opens the page in its own Chrome with the same screen, waits for it to load, then scrolls to the bottom like a visitor. Google does not scroll the page: without this step, images, videos and scripts loaded on scroll would not be counted.',
+                used: 'Size of each file downloaded only while scrolling, added to the weight measured by Google. If this step fails, only the first screen measured by Google is counted.',
+            },
+            {
                 step: 'Hosting check',
                 description: 'The domain name is submitted to the Green Web Foundation’s Greencheck API, which keeps a directory of hosts that have documented their use of renewable electricity.',
                 used: 'Whether the hosting is green, and the host’s name when known.',
@@ -590,8 +596,8 @@ export const en: Dict = {
                 impact: 'For returning visitors, the real footprint is lower than the figure shown.',
             },
             {
-                category: 'One page, one load',
-                description: 'Only the address entered is analysed, with no scrolling or interaction. Content loaded later (videos played, images further down the page, apps that keep loading data) is not counted.',
+                category: 'One page, no interaction',
+                description: 'Only the address entered is analysed. The page is scrolled to the bottom (40 screens at most), but nothing is clicked: videos started by hand, tabs, menus and carousels opened by the visitor, or apps that keep loading data are not counted.',
                 impact: 'The result may be underestimated for highly interactive pages. Other pages on the site may be lighter or heavier: the whole-site analysis gives an overview.',
             },
             {
@@ -628,7 +634,7 @@ export const en: Dict = {
         sections: [
             { title: 'Controller', paragraphs: ['CarbWeb is run by Kevin Monteiro Da Costa, Helveit, Geneva, Switzerland. For any question about your data: [info@carbweb.ch](mailto:info@carbweb.ch).'] },
             { title: 'What CarbWeb does not do', paragraphs: ['CarbWeb uses **no cookies**, no analytics and no advertising. There is no account to create.', 'Only your choice between the light and the dark theme is kept in your browser (local storage). It is never sent to the server.'] },
-            { title: 'When you analyse a page or a site', paragraphs: ['The address you enter is sent to **Google PageSpeed Insights** (Google, United States), which loads the page to measure it, and the domain name to the **Green Web Foundation** (Netherlands), which tells whether the host uses renewable electricity.', 'The result is **published on a public report page**, with the history of the measures, so that it can be shared. So do not analyse a private page or an address that contains personal information. A report can be removed on request.'] },
+            { title: 'When you analyse a page or a site', paragraphs: ['The address you enter is sent to **Google PageSpeed Insights** (Google, United States), which loads the page to measure it, and the domain name to the **Green Web Foundation** (Netherlands), which tells whether the host uses renewable electricity. CarbWeb’s own server also opens the page, without keeping any cookie, to scroll through it and weigh the rest of its content.', 'The result is **published on a public report page**, with the history of the measures, so that it can be shared. So do not analyse a private page or an address that contains personal information. A report can be removed on request.'] },
             { title: 'Protection against abuse', paragraphs: ['Your IP address is only used to limit the number of analyses started in a short time. It is kept in the server’s memory for a few minutes, never written to a file, and is lost when the server restarts.', 'Like any web server, the CarbWeb server keeps technical logs (IP address, date, requested address) for security and troubleshooting. They are deleted automatically over time.'] },
             { title: 'Widget, badge and WordPress plugin', paragraphs: ['When a page shows the CarbWeb widget or badge, the visitor’s browser loads them from carbweb.ch. CarbWeb then records the domain name and the address of the page that shows them, for the public list [They use CarbWeb](/sites). It checks that the script is really there; a site that removes it drops off the list after 60 days. No data about the visitors of these sites is recorded.', 'The WordPress plugin only sends the address of the page to measure, when an administrator opens the dashboard or starts a measure.'] },
             { title: 'If you write to us', paragraphs: ['Messages sent to [info@carbweb.ch](mailto:info@carbweb.ch) are only used to answer you and are not passed on to anyone.'] },

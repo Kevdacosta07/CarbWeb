@@ -33,6 +33,9 @@ jobs:
       - name: Mesurer les sites
         env:
           PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
+          # Chrome du runner, pour mesurer le reste de chaque page en la faisant défiler (utils/fullPage.ts)
+          CHROMIUM_PATH: /usr/bin/google-chrome
+          CHROMIUM_NO_SANDBOX: "1"
         run: npx --yes tsx@4 scripts/barometre.ts
 
       - name: Enregistrer l'édition

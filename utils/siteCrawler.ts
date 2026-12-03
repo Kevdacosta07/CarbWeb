@@ -12,7 +12,7 @@ const SKIP_EXT = /\.(pdf|jpe?g|png|gif|webp|avif|svg|ico|mp4|webm|mp3|zip|docx?|
 const SKIP_WORD = /(^|[-_/])(cgu|cgv|rgpd|gdpr|privacy|impressum|datenschutz|taxonomy|portal|portail|teaser)([-_/.]|$)/i;
 const SKIP_PATH = /\/(wp-admin|wp-login|wp-json|cart|panier|checkout|login|connexion|account|compte|feed|tag|author|search|recherche|cgu|cgv|mentions-legales|confidentialite|politique-de-confidentialite|privacy|privacy-policy|impressum|datenschutz|agb|legal|cookies)(\/|$)/i;
 
-function isPrivateIp(ip: string): boolean {
+export function isPrivateIp(ip: string): boolean {
     if (net.isIPv4(ip)) {
         const [a, b] = ip.split('.').map(Number);
         return a === 10 || a === 127 || a === 0 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31)

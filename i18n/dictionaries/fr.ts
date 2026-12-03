@@ -120,6 +120,7 @@ export const fr = {
             greenBy: '{host}selon la Green Web Foundation',
             notGreenNote: 'Absent du registre de la Green Web Foundation',
             requests: '{count} requêtes',
+            belowFold: 'dont {size} chargés en faisant défiler la page',
             fixTitle: 'Ce qu’il faut corriger',
             noFix: 'Lighthouse ne trouve pas d’économie notable sur les images, le JavaScript ou le CSS de cette page. Pour aller plus loin, il faut réduire le contenu lui-même : moins d’images, vidéos lancées à la demande, scripts tiers limités.',
             potential: 'En appliquant ces corrections, la page passerait de {from} à {to} et de {co2From} à {co2To} de CO₂ par visite.',
@@ -531,6 +532,11 @@ export const fr = {
                 used: 'Taille transférée de chaque ressource (HTML, CSS, JavaScript, images, polices, autres), nombre de requêtes, score de performance et indicateurs de vitesse (FCP, LCP, CLS, TBT).',
             },
             {
+                step: 'Défilement de la page par CarbWeb',
+                description: 'En même temps, CarbWeb ouvre la page dans son propre Chrome, avec le même écran, attend la fin du chargement, puis la fait défiler jusqu’en bas comme un visiteur. Google ne fait pas défiler la page : sans cette étape, les images, vidéos et scripts chargés au défilement ne seraient pas comptés.',
+                used: 'Taille de chaque fichier téléchargé uniquement pendant le défilement, ajoutée au poids mesuré par Google. Si cette étape échoue, seul le premier écran mesuré par Google est compté.',
+            },
+            {
                 step: 'Vérification de l’hébergement',
                 description: 'Le nom de domaine est soumis à l’API Greencheck de la Green Web Foundation, qui tient un registre des hébergeurs ayant documenté leur usage d’électricité renouvelable.',
                 used: 'Hébergement vert ou non, et nom de l’hébergeur quand il est connu.',
@@ -591,8 +597,8 @@ export const fr = {
                 impact: 'Pour les visiteurs réguliers, l’empreinte réelle est plus faible que le chiffre affiché.',
             },
             {
-                category: 'Une seule page, un seul chargement',
-                description: 'Seule l’adresse saisie est analysée, sans défilement ni interaction. Les contenus chargés plus tard (vidéos lancées, images en bas de page, applications qui chargent des données en continu) ne sont pas comptés.',
+                category: 'Une seule page, sans interaction',
+                description: 'Seule l’adresse saisie est analysée. La page est déroulée jusqu’en bas (40 écrans au plus), mais sans clic : les vidéos lancées à la main, les onglets, menus et carrousels ouverts par le visiteur, ou les applications qui chargent des données en continu ne sont pas comptés.',
                 impact: 'Le résultat peut être sous-estimé pour les pages très interactives. Les autres pages du site peuvent être plus légères ou plus lourdes : l’analyse du site entier donne une vue d’ensemble.',
             },
             {
@@ -629,7 +635,7 @@ export const fr = {
         sections: [
             { title: 'Responsable', paragraphs: ['CarbWeb est édité par Kevin Monteiro Da Costa, Helveit, Genève, Suisse. Pour toute question sur vos données : [info@carbweb.ch](mailto:info@carbweb.ch).'] },
             { title: 'Ce que CarbWeb ne fait pas', paragraphs: ['CarbWeb n’utilise **aucun cookie**, aucun outil de mesure d’audience et aucune publicité. Il n’y a pas de compte à créer.', 'Seul votre choix entre le thème clair et le thème sombre est gardé dans votre navigateur (stockage local). Il n’est jamais envoyé au serveur.'] },
-            { title: 'Quand vous analysez une page ou un site', paragraphs: ['L’adresse que vous saisissez est envoyée à **Google PageSpeed Insights** (Google, États-Unis), qui charge la page pour la mesurer, et le nom de domaine à la **Green Web Foundation** (Pays-Bas), qui indique si l’hébergeur utilise de l’électricité renouvelable.', 'Le résultat est **publié sur une page de rapport publique**, avec l’historique des mesures, pour pouvoir être partagé. N’analysez donc pas une page privée ou une adresse qui contient des informations personnelles. Un rapport peut être retiré sur demande.'] },
+            { title: 'Quand vous analysez une page ou un site', paragraphs: ['L’adresse que vous saisissez est envoyée à **Google PageSpeed Insights** (Google, États-Unis), qui charge la page pour la mesurer, et le nom de domaine à la **Green Web Foundation** (Pays-Bas), qui indique si l’hébergeur utilise de l’électricité renouvelable. Le serveur de CarbWeb ouvre aussi la page lui-même, sans cookie enregistré, pour la faire défiler et peser le reste de son contenu.', 'Le résultat est **publié sur une page de rapport publique**, avec l’historique des mesures, pour pouvoir être partagé. N’analysez donc pas une page privée ou une adresse qui contient des informations personnelles. Un rapport peut être retiré sur demande.'] },
             { title: 'Protection contre les abus', paragraphs: ['Votre adresse IP sert uniquement à limiter le nombre d’analyses lancées en peu de temps. Elle est gardée dans la mémoire du serveur pendant quelques minutes, n’est jamais écrite dans un fichier et disparaît au redémarrage.', 'Comme tout serveur web, celui de CarbWeb enregistre des journaux techniques (adresse IP, date, adresse demandée) pour la sécurité et le diagnostic. Ils sont effacés automatiquement au fil du temps.'] },
             { title: 'Widget, badge et extension WordPress', paragraphs: ['Quand une page affiche le widget ou le badge CarbWeb, le navigateur du visiteur les charge depuis carbweb.ch. CarbWeb enregistre alors le nom de domaine et l’adresse de la page qui les affiche, pour la liste publique [Ils utilisent CarbWeb](/sites). Il vérifie que le script y est bien présent ; un site qui le retire disparaît de la liste après 60 jours. Aucune donnée sur les visiteurs de ces sites n’est enregistrée.', 'L’extension WordPress transmet seulement l’adresse de la page à mesurer, quand un administrateur ouvre le tableau de bord ou lance une mesure.'] },
             { title: 'Si vous nous écrivez', paragraphs: ['Les messages envoyés à [info@carbweb.ch](mailto:info@carbweb.ch) servent uniquement à vous répondre et ne sont transmis à personne.'] },
