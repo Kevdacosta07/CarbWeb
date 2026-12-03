@@ -35,6 +35,7 @@ export const de: Dict = {
             scopeLabel: 'Was messen?',
             scopePage: 'Eine Seite',
             scopeSite: 'Ganze Website (bis zu 15 Seiten)',
+            scopeAi: 'Ihre KI',
             mobile: 'Mobile Analyse',
             desktop: 'Desktop-Analyse',
             placeholder: 'Adresse der Website eingeben…',
@@ -57,6 +58,33 @@ export const de: Dict = {
             modalDuration: 'Etwa 20 bis 40 Sekunden',
             modalTipLabel: 'Schon gewusst?',
             modalTips: ['Eine Seite von 1 MB verursacht etwa 0,15 g CO₂ pro Besuch.', 'Die mittlere mobile Webseite wiegt 2,3 MB, also etwa 0,34 g CO₂ pro Besuch.', 'Schweizer Strom verursacht etwa 37 g CO₂ pro kWh, gegenüber 494 g im weltweiten Durchschnitt.', 'Mehr als die Hälfte des Fussabdrucks eines Besuchs entsteht auf dem Gerät des Besuchers.', 'Hosting mit erneuerbarem Strom senkt den Fussabdruck einer Seite um etwa 18 %.', 'Bilder sind oft die schwersten Dateien: Mit WebP oder AVIF wird eine Seite deutlich leichter.'],
+        },
+
+        ai: {
+            model: 'KI-Modell',
+            length: 'Länge der Antworten',
+            lengths: { short: 'Kurz', medium: 'Mittel', long: 'Lang' },
+            words: 'Etwa {words} Wörter pro Antwort',
+            perDay: 'Fragen pro Tag',
+            perQuestion: 'Pro Antwort',
+            perYear: 'In einem Jahr',
+            perYearNote: 'bei {n} Fragen pro Tag',
+            equals: 'In einem Jahr entspricht das',
+            car: '{km} km mit dem Auto',
+            charges: '{n} Smartphone-Ladungen',
+            pages: 'Eine Antwort = {n} Besuche einer durchschnittlichen Webseite',
+            vendor: {
+                openai: 'OpenAI nennt etwa 0,34 Wh pro durchschnittlicher Frage an ChatGPT (Juni 2025), ohne seine Methode offenzulegen.',
+                anthropic: 'Anthropic veröffentlicht den Verbrauch seiner Modelle nicht: Es gibt nur die Schätzung von EcoLogits.',
+                google: 'Google nennt 0,24 Wh und 0,03 g CO₂ für eine mittlere Textfrage an Gemini (August 2025), gemessen in den eigenen Rechenzentren.',
+                mistral: 'Mistral AI nennt 1,14 g CO₂ für eine Antwort von 400 Tokens mit Mistral Large 2, Herstellung der Hardware inklusive (Juli 2025).',
+            },
+            methodTitle: 'Wie wird diese Schätzung berechnet?',
+            method: [
+                'CarbWeb wendet die freie Methode [EcoLogits](https://ecologits.ai/latest/methodology/llm_inference/) an: Der Energiebedarf einer Antwort hängt von der Grösse des Modells (Zahl der aktiven Parameter) und der Zahl der erzeugten Wörter ab. Gezählt werden die Grafikprozessoren, der restliche Server, die Kühlung des Rechenzentrums und ein Anteil der Hardware-Herstellung.',
+                'Die Anbieter veröffentlichen weder die Grösse ihrer Modelle noch ihren Verbrauch pro Anfrage: EcoLogits schätzt sie, daher die Spanne. Die Werte liegen oft höher als die Angaben der Anbieter, die ihre eigenen, optimierten Anlagen messen.',
+                'Der Strom ist der des Landes der Rechenzentren: USA (384 g CO₂/kWh) für OpenAI, Anthropic und Google, Schweden (35 g CO₂/kWh) für Mistral AI. Modelle, die vor der Antwort «nachdenken», erzeugen versteckte Wörter: Ihr Fussabdruck kann um ein Mehrfaches höher sein. Das Training der Modelle ist nicht berücksichtigt.',
+            ],
         },
 
         errors: {

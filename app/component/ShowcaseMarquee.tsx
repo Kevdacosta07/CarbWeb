@@ -4,6 +4,7 @@ import Link from 'next/link';
 import type { ShowcaseEntry } from '@/utils/showcase';
 import { localePath, type Locale } from '@/i18n/config';
 import { formatGrams, GRADE_TEXT_COLORS } from '@/utils/format';
+import { SiteFavicon } from './SiteFavicon';
 
 const MARQUEE_MIN = 6;
 
@@ -16,7 +17,7 @@ function Pill({ e, lang, hidden = false }: { e: ShowcaseEntry; lang: Locale; hid
                 tabIndex={hidden ? -1 : undefined}
                 className="flex items-center gap-3 rounded-full border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 pl-2 pr-5 py-2 hover:border-emerald-500/60 transition-colors whitespace-nowrap"
             >
-                <span aria-hidden="true" className="w-8 h-8 rounded-lg bg-stone-100 dark:bg-stone-800 flex items-center justify-center text-sm font-bold uppercase">{e.host.charAt(0)}</span>
+                <SiteFavicon host={e.host} />
                 <span className="font-semibold">{e.host}</span>
                 {e.grade && (
                     <>

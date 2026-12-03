@@ -50,10 +50,9 @@ jobs:
         run: |
           ssh -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }} 'cd /home/docker/carbweb && sudo docker-compose down && sudo docker-compose up --build -d'
 
-      # La page d'accueil est construite sans les données du serveur (liste « Ils utilisent CarbWeb ») et mise en cache.
-      # Le premier visiteur de chaque langue recevrait cette version vide : on fait ce premier passage ici, puis on
-      # vérifie que la version régénérée contient bien la section.
-      - name: Warm up the cached pages
+      # Vérifie, une fois le conteneur démarré, que la page d'accueil de chaque langue affiche bien la liste
+      # « Ils utilisent CarbWeb » (lue sur le serveur à chaque visite).
+      - name: Check the home page
         run: |
           for i in $(seq 1 30); do curl -sf -o /dev/null https://carbweb.ch/ && break; sleep 5; done
           for url in https://carbweb.ch/ https://carbweb.ch/de https://carbweb.ch/en; do

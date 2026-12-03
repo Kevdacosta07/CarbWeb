@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { URLValidator } from '@/utils/urlValidator';
 import { AnalysisModal } from './AnalysisModal';
+import { AiCalculator } from './AiCalculator';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { fmt, localePath } from '@/i18n/config';
 import { errorText } from '@/i18n/errors';
@@ -17,7 +18,7 @@ export function CarbonAnalyzer() {
     const [analysisStage, setAnalysisStage] = useState('');
     const [currentAnalysisUrl, setCurrentAnalysisUrl] = useState('');
     const [strategy, setStrategy] = useState<'mobile' | 'desktop'>('mobile');
-    const [scope, setScope] = useState<'page' | 'site'>('page');
+    const [scope, setScope] = useState<'page' | 'site' | 'ai'>('page');
 
     const analyzeWebsite = async () => {
         if (!url.trim()) {
@@ -110,7 +111,7 @@ export function CarbonAnalyzer() {
             />
 
             <div role="radiogroup" aria-label={t.analyzer.scopeLabel} className="flex flex-wrap justify-center gap-2 mb-4">
-                {([['page', t.analyzer.scopePage], ['site', t.analyzer.scopeSite]] as const).map(([value, label]) => (
+                {([['page', t.analyzer.scopePage], ['site', t.analyzer.scopeSite], ['ai', t.analyzer.scopeAi]] as const).map(([value, label]) => (
                     <button
                         key={value}
                         type="button"
@@ -125,6 +126,7 @@ export function CarbonAnalyzer() {
                 ))}
             </div>
 
+            {scope === 'ai' ? <AiCalculator /> : (<>
             <div className="relative group">
                 {/* Glow effect */}
                 <div className="absolute -inset-1 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition duration-500"></div>
@@ -179,6 +181,7 @@ export function CarbonAnalyzer() {
             <p className="mt-4 text-center text-xs text-stone-500 dark:text-stone-400">
                 {scope === 'site' ? t.analyzer.noteSite : t.analyzer.notePage}
             </p>
+            </>)}
 
             {error && (
                 <div className="mt-4 text-center animate-in fade-in slide-in-from-top-2">

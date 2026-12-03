@@ -14,9 +14,9 @@ import { ShowcaseMarquee } from '@/app/component/ShowcaseMarquee';
 import { CopySnippet } from '@/app/component/CopySnippet';
 import { Icon, isIconName } from '@/app/component/Icon';
 
-// La liste des sites qui affichent leur note est relue au plus toutes les 10 minutes
-// (après un déploiement, la page est régénérée dès la première visite passé ce délai).
-export const revalidate = 600;
+// Rendue à chaque visite : la liste « Ils utilisent CarbWeb » vient des fichiers du serveur, absents au moment
+// du build Docker. Une version mise en cache au build n'aurait pas la section pendant ses 10 premières minutes.
+export const dynamic = 'force-dynamic';
 
 type Row = CantonResult;
 const edition = (barometre as { editions: { date: string; results: Row[] }[] }).editions[0] || { date: new Date(0).toISOString(), results: [] };
