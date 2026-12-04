@@ -25,29 +25,27 @@ export function HomeHero({ dict, lang }: { dict: Dict; lang: Locale }) {
 
     return (
         <section className="px-3 sm:px-6 pt-24">
-            <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[32px] sm:rounded-[40px] bg-[radial-gradient(ellipse_at_70%_40%,#052e2b_0,#0c0a09_65%)]">
-                {/* Trame de points discrète, façon instrument de mesure */}
-                <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-35 bg-[radial-gradient(rgba(255,255,255,.07)_1px,transparent_1px)] bg-[length:18px_18px]" />
-
-                <div className="grid items-center gap-12 lg:gap-8 px-5 sm:px-10 lg:px-12 pt-16 pb-12 sm:pt-20 sm:pb-16 lg:grid-cols-[minmax(0,.95fr)_minmax(0,1.15fr)]">
+            {/* Posé directement sur le fond de la page, sans cadre */}
+            <div className="mx-auto max-w-7xl">
+                <div className="grid items-center gap-12 lg:gap-8 px-2 sm:px-4 lg:px-6 pt-12 pb-8 sm:pt-16 sm:pb-12 lg:grid-cols-[minmax(0,.95fr)_minmax(0,1.15fr)]">
                     <div className="text-center lg:text-left">
-                        <div className="mb-7 inline-block px-4 py-1.5 rounded-full border border-emerald-300/30 bg-white/10 backdrop-blur text-[11px] sm:text-xs font-semibold uppercase tracking-wider sm:tracking-widest text-emerald-200">
+                        <div className="mb-7 inline-block px-4 py-1.5 rounded-full border border-emerald-600/20 dark:border-emerald-300/30 bg-emerald-50 dark:bg-white/10 text-[11px] sm:text-xs font-semibold uppercase tracking-wider sm:tracking-widest text-emerald-700 dark:text-emerald-200">
                             {t.kicker}
                         </div>
-                        <h1 className="text-4xl sm:text-5xl lg:text-[3.6rem] xl:text-6xl font-bold tracking-tight text-balance leading-[1.04] text-white">
+                        <h1 className="text-4xl sm:text-5xl lg:text-[3.6rem] xl:text-6xl font-bold tracking-tight text-balance leading-[1.04] text-stone-900 dark:text-white">
                             {t.titleA}{' '}
-                            <span className="text-emerald-300">{t.titleB}</span>
+                            <span className="text-emerald-600 dark:text-emerald-300">{t.titleB}</span>
                         </h1>
-                        <p className="mt-6 mb-9 max-w-2xl mx-auto lg:mx-0 text-lg leading-relaxed text-stone-200">{t.intro}</p>
+                        <p className="mt-6 mb-9 max-w-2xl mx-auto lg:mx-0 text-lg leading-relaxed text-stone-600 dark:text-stone-300">{t.intro}</p>
 
                         {/* L'analyseur sur un panneau plein */}
-                        <div className="w-full max-w-3xl mx-auto lg:mx-0 rounded-[28px] bg-white/95 dark:bg-stone-900/95 p-4 sm:p-6 shadow-2xl shadow-black/30 backdrop-blur text-stone-900 dark:text-stone-100">
+                        <div className="w-full max-w-3xl mx-auto lg:mx-0 rounded-[28px] bg-white/95 dark:bg-stone-900/95 p-4 sm:p-6 border border-stone-200 dark:border-stone-800 shadow-xl shadow-stone-900/5 dark:shadow-black/30 text-stone-900 dark:text-stone-100">
                             <CarbonAnalyzer />
                         </div>
 
-                        <ul className="mt-7 flex flex-wrap justify-center lg:justify-start gap-x-6 gap-y-2 text-sm text-white/85">
+                        <ul className="mt-7 flex flex-wrap justify-center lg:justify-start gap-x-6 gap-y-2 text-sm text-stone-600 dark:text-white/85">
                             {t.trust.map((item) => (
-                                <li key={item} className="flex items-center gap-2"><span aria-hidden="true" className="text-emerald-300">✓</span>{item}</li>
+                                <li key={item} className="flex items-center gap-2"><span aria-hidden="true" className="text-emerald-600 dark:text-emerald-300">✓</span>{item}</li>
                             ))}
                         </ul>
                     </div>
@@ -68,9 +66,9 @@ export function HomeHero({ dict, lang }: { dict: Dict; lang: Locale }) {
                             <svg viewBox={SWISS_VIEWBOX} role="img" aria-label={t.heroMapLabel} className="absolute inset-0 h-full w-full">
                                 {SWISS_CANTONS.map((c) => (
                                     <path key={c.code} d={c.d} data-code={c.code}
-                                        className="fill-white/[.025] stroke-emerald-200/15 [stroke-width:.8] transition-colors duration-300 [&.on]:fill-white/[.09] [&.on]:stroke-emerald-200/60" />
+                                        className="fill-stone-900/[.03] stroke-stone-400/60 dark:fill-white/[.025] dark:stroke-emerald-200/15 [stroke-width:.8] transition-colors duration-300 [&.on]:fill-emerald-500/10 [&.on]:stroke-emerald-600/70 dark:[&.on]:fill-white/[.09] dark:[&.on]:stroke-emerald-200/60" />
                                 ))}
-                                {SWISS_LAKES.map((d, i) => <path key={i} d={d} className="pointer-events-none fill-sky-400/10" />)}
+                                {SWISS_LAKES.map((d, i) => <path key={i} d={d} className="pointer-events-none fill-sky-400/20 dark:fill-sky-400/10" />)}
                             </svg>
                         </HeroMap>
                     )}

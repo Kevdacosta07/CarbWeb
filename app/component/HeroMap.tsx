@@ -111,7 +111,7 @@ export function HeroMap({ nodes, names, lang, labels, children }: {
                 const pulse = reduced ? 1 : 1 + Math.sin(t / 700 + n.x) * 0.12;
                 const R = n.r * 4 * S * pulse;
                 const g = ctx!.createRadialGradient(n.x * S, n.y * S, 0, n.x * S, n.y * S, R);
-                g.addColorStop(0, n.color); g.addColorStop(1, 'rgba(0,0,0,0)');
+                g.addColorStop(0, n.color); g.addColorStop(1, n.color + '00'); // s'efface vers la même teinte, sans griser sur fond clair
                 ctx!.globalAlpha = n.code === currentRef.current ? 0.9 : 0.45;
                 ctx!.fillStyle = g;
                 ctx!.beginPath(); ctx!.arc(n.x * S, n.y * S, R, 0, Math.PI * 2); ctx!.fill();
@@ -143,8 +143,8 @@ export function HeroMap({ nodes, names, lang, labels, children }: {
             </div>
             {/* Sous la carte sur mobile, posée dans son coin supérieur droit dès que la place le permet */}
             {node && (
-                <div aria-live="polite" className="mt-3 sm:mt-0 sm:absolute sm:right-0 sm:top-0 sm:min-w-52 rounded-2xl border border-white/10 bg-stone-900/85 px-4 py-3 text-left text-[13px] text-stone-300 backdrop-blur">
-                    <div className="flex items-center gap-2.5 text-base font-semibold text-white">
+                <div aria-live="polite" className="mt-3 sm:mt-0 sm:absolute sm:right-0 sm:top-0 sm:min-w-52 rounded-2xl border border-stone-200 dark:border-white/10 bg-white/90 dark:bg-stone-900/85 px-4 py-3 text-left text-[13px] text-stone-600 dark:text-stone-300 shadow-lg shadow-stone-900/5 dark:shadow-none backdrop-blur">
+                    <div className="flex items-center gap-2.5 text-base font-semibold text-stone-900 dark:text-white">
                         {hasData && <span className="grid h-7 w-7 place-items-center rounded-lg text-sm font-bold text-stone-950" style={{ background: COLOR[node.grade!] }}>{node.grade}</span>}
                         {names[node.code] || node.code}
                     </div>
@@ -154,14 +154,14 @@ export function HeroMap({ nodes, names, lang, labels, children }: {
                 </div>
             )}
             <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs">
-                <ul className="flex flex-wrap gap-3 text-stone-400">
+                <ul className="flex flex-wrap gap-3 text-stone-500 dark:text-stone-400">
                     {GRADES.map((g) => (
                         <li key={g} className="flex items-center gap-1"><span aria-hidden="true" className="h-2.5 w-2.5 rounded-full" style={{ background: COLOR[g] }} />{g}</li>
                     ))}
                 </ul>
                 <p className="text-stone-500">
                     {labels.caption}{' · '}
-                    <Link href={labels.href} className="font-semibold text-emerald-300 hover:underline underline-offset-4">{labels.link}</Link>
+                    <Link href={labels.href} className="font-semibold text-emerald-700 dark:text-emerald-300 hover:underline underline-offset-4">{labels.link}</Link>
                 </p>
             </div>
         </div>
