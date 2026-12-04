@@ -52,6 +52,11 @@ html {
 }
 
 /* Aiguille de la jauge pendant l'analyse : elle balaie les notes de part et d'autre. */
+@keyframes carbweb-fade {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+}
+
 @keyframes carbweb-needle {
     from { transform: rotate(-62deg); }
     to { transform: rotate(62deg); }

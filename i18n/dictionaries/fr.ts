@@ -304,7 +304,11 @@ export const fr = {
 
         heroMapLink: 'Voir le classement des 26 cantons →',
         heroMapLabel: 'Carte des 26 cantons suisses : chaque site cantonal émet des particules au rythme de son CO₂ par visite, colorées selon sa note.',
-        heroMapPerVisit: '{g} de CO₂ par visite · {size}',
+        heroMapCo2: 'de CO₂ par visite',
+        heroMapWeight: 'poids de la page',
+        heroMapRank: '{rank}e sur {total}',
+        heroMapRankFirst: '1er sur {total}',
+        heroMapPotential: 'Note possible en allégeant la page\u00a0: {grade}',
         heroMapNoData: 'Pas de mesure dans cette édition.',
         heroMapCaption: 'Baromètre CarbWeb du {date}',
 

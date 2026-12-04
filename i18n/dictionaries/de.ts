@@ -303,7 +303,11 @@ export const de: Dict = {
 
         heroMapLink: 'Zur Rangliste der 26 Kantone →',
         heroMapLabel: 'Karte der 26 Schweizer Kantone: Jede Kantonswebsite sendet Partikel im Takt ihres CO₂ pro Besuch aus, gefärbt nach ihrer Note.',
-        heroMapPerVisit: '{g} CO₂ pro Besuch · {size}',
+        heroMapCo2: 'CO₂ pro Besuch',
+        heroMapWeight: 'Seitengewicht',
+        heroMapRank: '{rank}. von {total}',
+        heroMapRankFirst: '1. von {total}',
+        heroMapPotential: 'Mögliche Note mit einer leichteren Seite: {grade}',
         heroMapNoData: 'Keine Messung in dieser Ausgabe.',
         heroMapCaption: 'CarbWeb-Barometer vom {date}',
 

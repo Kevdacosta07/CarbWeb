@@ -6,7 +6,7 @@ import { formatDate, GRADE_HEX } from '@/utils/format';
 import { SWISS_CANTONS, SWISS_LAKES, SWISS_VIEWBOX } from '@/utils/swissMap';
 import type { Dict } from '@/i18n/dictionaries/fr';
 
-type Row = { code: string; error?: boolean; co2PerVisit?: number; totalBytes?: number; grade?: string };
+type Row = { code: string; url?: string; error?: boolean; co2PerVisit?: number; totalBytes?: number; grade?: string; potentialGrade?: string };
 const edition = (barometre as { editions: { date: string; results: Row[] }[] }).editions[0];
 
 /**
@@ -18,10 +18,18 @@ export function HomeHero({ dict, lang }: { dict: Dict; lang: Locale }) {
     const t = dict.home;
     const byCode = new Map((edition?.results || []).map((r) => [r.code, r]));
     const grades = new Map((edition?.results || []).filter((r) => !r.error && r.grade).map((r) => [r.code, r.grade!]));
+    // Rang de chaque canton mesuré, du plus léger (1er) au plus lourd.
+    const rank = new Map((edition?.results || [])
+        .filter((r) => !r.error && typeof r.co2PerVisit === 'number')
+        .sort((a, b) => a.co2PerVisit! - b.co2PerVisit!)
+        .map((r, i) => [r.code, i + 1]));
     const nodes: HeroNode[] = SWISS_CANTONS.map((c) => {
         const r = byCode.get(c.code);
         const ok = r && !r.error && typeof r.co2PerVisit === 'number';
-        return { code: c.code, x: c.cx, y: c.cy, ...(ok ? { grade: r.grade, co2: r.co2PerVisit, bytes: r.totalBytes } : {}) };
+        return {
+            code: c.code, x: c.cx, y: c.cy, host: r?.url && new URL(r.url).hostname.replace(/^www\./, ''),
+            ...(ok ? { grade: r.grade, co2: r.co2PerVisit, bytes: r.totalBytes, rank: rank.get(c.code), potential: r.potentialGrade } : {}),
+        };
     });
 
     return (
@@ -57,7 +65,11 @@ export function HomeHero({ dict, lang }: { dict: Dict; lang: Locale }) {
                             names={dict.barometer.cantons}
                             lang={lang}
                             labels={{
-                                perVisit: t.heroMapPerVisit,
+                                co2: t.heroMapCo2,
+                                weight: t.heroMapWeight,
+                                rank: t.heroMapRank,
+                                rankFirst: t.heroMapRankFirst,
+                                potential: t.heroMapPotential,
                                 noData: t.heroMapNoData,
                                 caption: fmt(t.heroMapCaption, { date: formatDate(edition.date, lang, false) }),
                                 link: t.heroMapLink,

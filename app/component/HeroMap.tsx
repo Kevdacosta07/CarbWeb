@@ -5,7 +5,15 @@ import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from '
 import { formatBytes, formatGrams, GRADE_HEX } from '@/utils/format';
 import { fmt, type Locale } from '@/i18n/config';
 
-export type HeroNode = { code: string; x: number; y: number; grade?: string; co2?: number; bytes?: number };
+export type HeroNode = {
+    code: string; x: number; y: number;
+    grade?: string; co2?: number; bytes?: number;
+    host?: string; rank?: number; potential?: string;
+};
+export type HeroMapLabels = {
+    co2: string; weight: string; rank: string; rankFirst: string; potential: string;
+    noData: string; caption: string; link: string; href: string;
+};
 
 // Couleurs des notes, les mêmes que la légende du baromètre (palette Tailwind en hexadécimal pour le canvas).
 const COLOR = GRADE_HEX;
@@ -25,7 +33,7 @@ export function HeroMap({ nodes, names, lang, labels, children }: {
     nodes: HeroNode[];
     names: Record<string, string>;
     lang: Locale;
-    labels: { perVisit: string; noData: string; caption: string; link: string; href: string };
+    labels: HeroMapLabels;
     children: ReactNode;
 }) {
     const wrap = useRef<HTMLDivElement>(null);
@@ -131,37 +139,75 @@ export function HeroMap({ nodes, names, lang, labels, children }: {
     };
 
     const node = nodes.find((n) => n.code === current);
-    const hasData = node?.grade && typeof node.co2 === 'number';
 
     return (
-        <div className="relative">
-            <div ref={wrap} className="relative aspect-[800/520]" onPointerOver={onOver} onPointerLeave={() => { hover.current = false; }}>
+        <div>
+            {/* Fiche du canton présenté, posée au-dessus de la carte pour ne cacher aucun canton */}
+            {node && <CantonCard key={node.code} node={node} name={names[node.code] || node.code} total={measured.length} lang={lang} labels={labels} />}
+            <div ref={wrap} className="relative mt-4 aspect-[800/520]" onPointerOver={onOver} onPointerLeave={() => { hover.current = false; }}>
                 {children}
                 <canvas ref={canvas} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
             </div>
-            {/* Sous la carte sur mobile, posée dans son coin supérieur droit dès que la place le permet */}
-            {node && (
-                <div aria-live="polite" className="mt-3 sm:mt-0 sm:absolute sm:right-0 sm:top-0 sm:min-w-52 rounded-2xl border border-stone-200 dark:border-white/10 bg-white/90 dark:bg-stone-900/85 px-4 py-3 text-left text-[13px] text-stone-600 dark:text-stone-300 shadow-lg shadow-stone-900/5 dark:shadow-none backdrop-blur">
-                    <div className="flex items-center gap-2.5 text-base font-semibold text-stone-900 dark:text-white">
-                        {hasData && <span className="grid h-7 w-7 place-items-center rounded-lg text-sm font-bold text-stone-950" style={{ background: COLOR[node.grade!] }}>{node.grade}</span>}
-                        {names[node.code] || node.code}
-                    </div>
-                    <div className="mt-1 tabular-nums">
-                        {hasData ? fmt(labels.perVisit, { g: formatGrams(node.co2!, 2, lang), size: formatBytes(node.bytes || 0, lang) }) : labels.noData}
+            <p className="mt-3 text-xs text-stone-500">
+                {labels.caption}{' · '}
+                <Link href={labels.href} className="font-semibold text-emerald-700 dark:text-emerald-300 hover:underline underline-offset-4">{labels.link}</Link>
+            </p>
+        </div>
+    );
+}
+
+function CantonCard({ node, name, total, lang, labels }: { node: HeroNode; name: string; total: number; lang: Locale; labels: HeroMapLabels }) {
+    const measured = Boolean(node.grade && typeof node.co2 === 'number');
+    const rank = node.rank && fmt(node.rank === 1 ? labels.rankFirst : labels.rank, { rank: node.rank, total });
+    const better = node.potential && node.grade && GRADES.indexOf(node.potential) < GRADES.indexOf(node.grade);
+    const figure = 'text-2xl font-semibold leading-none tabular-nums text-stone-900 dark:text-white';
+    return (
+        <div aria-live="polite" className="rounded-2xl border border-stone-200 dark:border-white/10 bg-white/80 dark:bg-white/[.04] p-4 sm:p-5 text-left text-stone-600 dark:text-stone-300 shadow-sm shadow-stone-900/5 dark:shadow-none backdrop-blur">
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 motion-safe:animate-[carbweb-fade_.35s_ease-out]">
+                <div className="flex min-w-0 flex-1 basis-48 items-center gap-3">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-lg font-bold text-stone-950" style={{ background: measured ? COLOR[node.grade!] : '#d6d3d1' }}>
+                        {measured ? node.grade : '?'}
+                    </span>
+                    <div className="min-w-0">
+                        <div className="truncate text-base font-semibold leading-tight text-stone-900 dark:text-white">{name}</div>
+                        <div className="mt-1 flex items-center gap-2 text-xs text-stone-500 dark:text-stone-400">
+                            {node.host && <span className="truncate">{node.host}</span>}
+                            {measured && rank && <span className="shrink-0 whitespace-nowrap rounded-full bg-stone-100 dark:bg-white/10 px-2 py-0.5 font-medium tabular-nums text-stone-600 dark:text-stone-300">{rank}</span>}
+                        </div>
                     </div>
                 </div>
-            )}
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs">
-                <ul className="flex flex-wrap gap-3 text-stone-500 dark:text-stone-400">
-                    {GRADES.map((g) => (
-                        <li key={g} className="flex items-center gap-1"><span aria-hidden="true" className="h-2.5 w-2.5 rounded-full" style={{ background: COLOR[g] }} />{g}</li>
-                    ))}
-                </ul>
-                <p className="text-stone-500">
-                    {labels.caption}{' · '}
-                    <Link href={labels.href} className="font-semibold text-emerald-700 dark:text-emerald-300 hover:underline underline-offset-4">{labels.link}</Link>
-                </p>
+                {measured ? (
+                    <dl className="flex gap-8">
+                        <div className="flex flex-col-reverse gap-1.5">
+                            <dt className="text-xs text-stone-500 dark:text-stone-400">{labels.co2}</dt>
+                            <dd className={figure}>{formatGrams(node.co2!, 2, lang)}</dd>
+                        </div>
+                        <div className="flex flex-col-reverse gap-1.5">
+                            <dt className="text-xs text-stone-500 dark:text-stone-400">{labels.weight}</dt>
+                            <dd className={figure}>{formatBytes(node.bytes || 0, lang)}</dd>
+                        </div>
+                    </dl>
+                ) : (
+                    <p className="text-sm">{labels.noData}</p>
+                )}
             </div>
+
+            {/* Échelle des notes : la note du canton en plein ; la note possible après allègement, en demi-teinte */}
+            <div aria-hidden="true" className="mt-4 flex items-end gap-1">
+                {GRADES.map((g) => {
+                    const on = measured && g === node.grade;
+                    const target = better && g === node.potential;
+                    return (
+                        <div key={g} className="flex-1">
+                            <div className={`rounded-full transition-all duration-300 ${on ? 'h-2' : target ? 'h-1.5 opacity-60' : 'h-1 opacity-25'}`} style={{ background: COLOR[g] }} />
+                            <div className={`mt-1.5 text-center text-[11px] tabular-nums ${on ? 'font-bold text-stone-900 dark:text-white' : target ? 'font-semibold text-stone-700 dark:text-stone-200' : 'text-stone-400 dark:text-stone-500'}`}>{g}</div>
+                        </div>
+                    );
+                })}
+            </div>
+            <p className="mt-2 min-h-4 text-xs text-stone-500 dark:text-stone-400">
+                {better && fmt(labels.potential, { grade: node.potential! })}
+            </p>
         </div>
     );
 }

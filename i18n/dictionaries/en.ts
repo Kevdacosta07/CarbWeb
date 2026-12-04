@@ -303,7 +303,11 @@ export const en: Dict = {
 
         heroMapLink: 'See the ranking of all 26 cantons →',
         heroMapLabel: 'Map of the 26 Swiss cantons: each cantonal website emits particles at the rate of its CO₂ per visit, coloured by its grade.',
-        heroMapPerVisit: '{g} of CO₂ per visit · {size}',
+        heroMapCo2: 'of CO₂ per visit',
+        heroMapWeight: 'page weight',
+        heroMapRank: '#{rank} of {total}',
+        heroMapRankFirst: '#1 of {total}',
+        heroMapPotential: 'Possible grade with a lighter page: {grade}',
         heroMapNoData: 'No measurement in this edition.',
         heroMapCaption: 'CarbWeb barometer of {date}',
 
