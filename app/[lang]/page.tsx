@@ -1,13 +1,10 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import barometre from '@/content/barometre.json';
 import { HomeHero } from '@/app/component/HomeHero';
 import { fmt, isLocale, localePath, type Locale } from '@/i18n/config';
 import { getDict } from '@/i18n/get';
 import { Rich } from '@/i18n/Rich';
-import { formatDate } from '@/utils/format';
 import { HelveitLogo } from '@/app/component/HelveitLogo';
-import { CantonMap, GradeLegend, type CantonResult } from '@/app/component/CantonMap';
 import { segmentSplit } from '@/app/component/ReportCharts';
 import { getShowcase } from '@/utils/showcase';
 import { ShowcaseMarquee } from '@/app/component/ShowcaseMarquee';
@@ -17,18 +14,6 @@ import { Icon, isIconName } from '@/app/component/Icon';
 // Rendue à chaque visite : la liste « Ils utilisent CarbWeb » vient des fichiers du serveur, absents au moment
 // du build Docker. Une version mise en cache au build n'aurait pas la section pendant ses 10 premières minutes.
 export const dynamic = 'force-dynamic';
-
-type Row = CantonResult;
-const edition = (barometre as { editions: { date: string; results: Row[] }[] }).editions[0] || { date: new Date(0).toISOString(), results: [] };
-
-/** Trois exemples réels tirés du dernier baromètre : le plus léger, un cas médian, le plus lourd. */
-function examples(): Row[] {
-    const rows = edition.results
-        .filter((r) => !r.error && typeof r.co2PerVisit === 'number')
-        .sort((a, b) => a.co2PerVisit! - b.co2PerVisit!);
-    if (rows.length < 3) return [];
-    return [rows[0], rows[Math.floor(rows.length / 2)], rows[rows.length - 1]];
-}
 
 const section = 'mt-28 md:mt-36';
 
@@ -48,42 +33,16 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     const lang = raw as Locale;
     const dict = getDict(lang);
     const t = dict.home;
-    const sample = examples();
     const showcase = (await getShowcase()).slice(0, 24);
-    const cantons = dict.barometer.cantons;
     const ctaTitle = t.ctaTitle.replace(/ ([?!:])/g, '\u00a0$1');
     const ctaAccent = t.ctaAccent.replace(/ ([?!:])/g, '\u00a0$1');
 
     return (
         <div className="min-h-screen overflow-x-clip bg-[#FDFCF8] dark:bg-[#0C0C0C] text-stone-900 dark:text-stone-100 font-sans selection:bg-emerald-500/20">
-            <HomeHero dict={dict} />
+            <HomeHero dict={dict} lang={lang} />
 
             <main className="relative pb-24 px-6">
                 <div className="relative max-w-5xl mx-auto">
-                    {/* Exemples réels : la carte des cantons, colorée par le dernier baromètre */}
-                    {sample.length === 3 && (
-                        <section className={section} aria-labelledby="examples-title">
-                            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)] gap-10 lg:gap-12 items-center">
-                                <div>
-                                    <h2 id="examples-title" className={h2}>{t.examplesTitle}</h2>
-                                    <p className="mt-3 text-stone-600 dark:text-stone-400">{t.examplesText}</p>
-                                    <Link href={localePath(lang, '/barometre')} className="mt-5 inline-block text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:underline underline-offset-4">
-                                        {t.examplesLink}
-                                    </Link>
-                                    <div className="mt-8 hidden lg:block">
-                                        <GradeLegend label={fmt(t.examplesLegend, { date: formatDate(edition.date, lang, false) })} />
-                                    </div>
-                                </div>
-                                <div>
-                                    <CantonMap results={edition.results} highlights={sample} names={cantons} lang={lang} labels={{ noData: t.examplesNoData }} />
-                                    <div className="mt-6 lg:hidden">
-                                        <GradeLegend label={fmt(t.examplesLegend, { date: formatDate(edition.date, lang, false) })} />
-                                    </div>
-                                </div>
-                            </div>
-                        </section>
-                    )}
-
                     {/* Sites qui affichent leur note (seulement s'il y en a) : bandeau, puis le code du widget */}
                     {showcase.length > 0 && (
                         <section className={`${section} text-center`} aria-labelledby="showcase-title">
