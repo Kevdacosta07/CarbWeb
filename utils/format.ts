@@ -44,3 +44,8 @@ export function formatDate(iso: string, lang: Locale = 'fr', withTime = true): s
 export const GRADE_TEXT_COLORS: Record<string, string> = {
     'A+': 'text-emerald-500', A: 'text-emerald-500', B: 'text-teal-500', C: 'text-yellow-500', D: 'text-orange-500', E: 'text-red-500', F: 'text-red-600',
 };
+
+/** Couleurs des notes en hexadécimal, pour le SVG et le canvas de la carte du hero (même palette que la légende). */
+export const GRADE_HEX: Record<string, string> = {
+    'A+': '#10b981', A: '#34d399', B: '#2dd4bf', C: '#facc15', D: '#fb923c', E: '#f87171', F: '#ef4444',
+};

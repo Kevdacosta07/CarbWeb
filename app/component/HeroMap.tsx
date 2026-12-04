@@ -2,15 +2,13 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
-import { formatBytes, formatGrams } from '@/utils/format';
+import { formatBytes, formatGrams, GRADE_HEX } from '@/utils/format';
 import { fmt, type Locale } from '@/i18n/config';
 
 export type HeroNode = { code: string; x: number; y: number; grade?: string; co2?: number; bytes?: number };
 
 // Couleurs des notes, les mêmes que la légende du baromètre (palette Tailwind en hexadécimal pour le canvas).
-const COLOR: Record<string, string> = {
-    'A+': '#10b981', A: '#34d399', B: '#2dd4bf', C: '#facc15', D: '#fb923c', E: '#f87171', F: '#ef4444',
-};
+const COLOR = GRADE_HEX;
 const GRADES = ['A+', 'A', 'B', 'C', 'D', 'E', 'F'];
 const VIEW_W = 800;
 const CYCLE_MS = 2600;

@@ -2,7 +2,7 @@ import barometre from '@/content/barometre.json';
 import { CarbonAnalyzer } from '@/app/component/CarbonAnalyzer';
 import { HeroMap, type HeroNode } from '@/app/component/HeroMap';
 import { fmt, localePath, type Locale } from '@/i18n/config';
-import { formatDate } from '@/utils/format';
+import { formatDate, GRADE_HEX } from '@/utils/format';
 import { SWISS_CANTONS, SWISS_LAKES, SWISS_VIEWBOX } from '@/utils/swissMap';
 import type { Dict } from '@/i18n/dictionaries/fr';
 
@@ -17,6 +17,7 @@ const edition = (barometre as { editions: { date: string; results: Row[] }[] }).
 export function HomeHero({ dict, lang }: { dict: Dict; lang: Locale }) {
     const t = dict.home;
     const byCode = new Map((edition?.results || []).map((r) => [r.code, r]));
+    const grades = new Map((edition?.results || []).filter((r) => !r.error && r.grade).map((r) => [r.code, r.grade!]));
     const nodes: HeroNode[] = SWISS_CANTONS.map((c) => {
         const r = byCode.get(c.code);
         const ok = r && !r.error && typeof r.co2PerVisit === 'number';
@@ -65,8 +66,9 @@ export function HomeHero({ dict, lang }: { dict: Dict; lang: Locale }) {
                         >
                             <svg viewBox={SWISS_VIEWBOX} role="img" aria-label={t.heroMapLabel} className="absolute inset-0 h-full w-full">
                                 {SWISS_CANTONS.map((c) => (
-                                    <path key={c.code} d={c.d} data-code={c.code}
-                                        className="fill-stone-900/[.03] stroke-stone-400/60 dark:fill-white/[.025] dark:stroke-emerald-200/15 [stroke-width:.8] transition-colors duration-300 [&.on]:fill-emerald-500/10 [&.on]:stroke-emerald-600/70 dark:[&.on]:fill-white/[.09] dark:[&.on]:stroke-emerald-200/60" />
+                                    // Chaque canton est teinté de la couleur de sa note ; le canton présenté s'intensifie.
+                                    <path key={c.code} d={c.d} data-code={c.code} style={{ fill: GRADE_HEX[grades.get(c.code) || ''] || '#a8a29e' }}
+                                        className="[fill-opacity:.28] dark:[fill-opacity:.2] stroke-white dark:stroke-stone-950 [stroke-width:1.2] transition-[fill-opacity] duration-300 [&.on]:[fill-opacity:.6] dark:[&.on]:[fill-opacity:.5]" />
                                 ))}
                                 {SWISS_LAKES.map((d, i) => <path key={i} d={d} className="pointer-events-none fill-sky-400/20 dark:fill-sky-400/10" />)}
                             </svg>
