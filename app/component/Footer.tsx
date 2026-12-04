@@ -40,24 +40,16 @@ export function Footer() {
                         <Link href={`${localePath(lang, '/')}#faq`} className="hover:text-emerald-600 dark:hover:text-emerald-500 transition-colors">
                             {t.footer.questions}
                         </Link>
+                        {lang === 'fr' && (
+                            <Link href="/blog" className="hover:text-emerald-600 dark:hover:text-emerald-500 transition-colors">
+                                Blog
+                            </Link>
+                        )}
                         <Link href={localePath(lang, '/confidentialite')} className="hover:text-emerald-600 dark:hover:text-emerald-500 transition-colors">
                             {t.footer.privacy}
                         </Link>
                         <a href="mailto:info@carbweb.ch" className="hover:text-emerald-600 dark:hover:text-emerald-500 transition-colors">
                             info@carbweb.ch
-                        </a>
-                    </div>
-
-                    {/* Credits */}
-                    <div className="flex items-center gap-2 text-sm text-stone-500 dark:text-stone-400">
-                        <span>{t.footer.builtBy}</span>
-                        <a 
-                            href="https://helveit.ch" 
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            className="font-semibold text-stone-900 dark:text-stone-100 hover:text-emerald-600 dark:hover:text-emerald-500 transition-colors"
-                        >
-                            Helveit
                         </a>
                     </div>
                 </div>

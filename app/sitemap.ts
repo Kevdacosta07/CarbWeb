@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { locales, localePath } from '@/i18n/config';
+import { ARTICLES } from '@/content/blog';
 
 const SITE = 'https://carbweb.ch';
 const PAGES: { path: string; changeFrequency: 'weekly' | 'monthly'; priority: number }[] = [
@@ -12,6 +13,15 @@ const PAGES: { path: string; changeFrequency: 'weekly' | 'monthly'; priority: nu
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
+    // Blog : articles en français seulement, sans version allemande ni anglaise.
+    const blog: MetadataRoute.Sitemap = [
+        { url: `${SITE}/blog`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.5 },
+        ...ARTICLES.map((a) => ({ url: `${SITE}/blog/${a.slug}`, lastModified: new Date(a.date), changeFrequency: 'monthly' as const, priority: 0.6 })),
+    ];
+    return [...pages(), ...blog];
+}
+
+function pages(): MetadataRoute.Sitemap {
     return PAGES.flatMap((page) =>
         locales.map((lang) => ({
             url: `${SITE}${localePath(lang, page.path)}`,

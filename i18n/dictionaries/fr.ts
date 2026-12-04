@@ -27,7 +27,6 @@ export const fr = {
             showcase: 'Ils utilisent CarbWeb',
             rights: 'Tous droits réservés.',
             questions: 'Questions',
-            builtBy: 'Développé par',
             privacy: 'Confidentialité',
         },
         units: { kb: 'Ko', mb: 'Mo', b: 'o' },

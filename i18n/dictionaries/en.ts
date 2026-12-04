@@ -26,7 +26,6 @@ export const en: Dict = {
             showcase: 'Who uses CarbWeb',
             rights: 'All rights reserved.',
             questions: 'Questions',
-            builtBy: 'Built by',
             privacy: 'Privacy',
         },
         units: { kb: 'KB', mb: 'MB', b: 'B' },
