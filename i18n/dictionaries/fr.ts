@@ -379,21 +379,13 @@ export const fr = {
     },
 
     home: {
-        kicker: 'Calculateur gratuit · fait en Suisse',
         titleA: 'Calculez l’empreinte carbone',
         titleB: 'de votre site web',
         intro: 'Entrez une adresse : en 20 secondes, CarbWeb mesure le poids de la page, estime les grammes de CO₂ émis à chaque visite, donne une note de A+ à F et liste les fichiers à corriger pour l’alléger.',
-        trust: ['Gratuit et sans inscription', 'Modèle Sustainable Web Design v4', 'Données Google PageSpeed Insights', 'Toute la page mesurée, pas seulement le haut', 'Hébergement vérifié par la Green Web Foundation'],
-
-        heroMapLink: 'Voir le classement des 26 cantons →',
-        heroMapLabel: 'Carte des 26 cantons suisses : chaque site cantonal émet des particules au rythme de son CO₂ par visite, colorées selon sa note.',
-        heroMapCo2: 'de CO₂ par visite',
-        heroMapWeight: 'poids de la page',
-        heroMapRank: '{rank}e sur {total}',
-        heroMapRankFirst: '1er sur {total}',
-        heroMapPotential: 'Note possible en allégeant la page\u00a0: {grade}',
-        heroMapNoData: 'Pas de mesure dans cette édition.',
-        heroMapCaption: 'Baromètre CarbWeb du {date}',
+        heroOver: 'Un site web plus',
+        heroWord: 'LÉGER',
+        heroCaption: 'Baromètre CarbWeb du {date}',
+        heroLink: 'Voir le classement des 26 cantons',
 
         featuresTitle: 'Ce que vous obtenez',
 

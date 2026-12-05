@@ -378,21 +378,13 @@ export const de: Dict = {
     },
 
     home: {
-        kicker: 'Kostenloser Rechner · in der Schweiz entwickelt',
         titleA: 'Berechnen Sie den CO2-Fussabdruck',
         titleB: 'Ihrer Website',
         intro: 'Geben Sie eine Adresse ein: In 20 Sekunden misst der Website-CO2-Rechner CarbWeb das Seitengewicht, schätzt den CO2-Ausstoss Ihrer Website pro Besuch in Gramm, vergibt eine Note von A+ bis F und listet die Dateien auf, die Sie optimieren sollten.',
-        trust: ['Kostenlos und ohne Registrierung', 'Modell Sustainable Web Design v4', 'Daten von Google PageSpeed Insights', 'Die ganze Seite gemessen, nicht nur der obere Teil', 'Hosting geprüft durch die Green Web Foundation'],
-
-        heroMapLink: 'Zur Rangliste der 26 Kantone →',
-        heroMapLabel: 'Karte der 26 Schweizer Kantone: Jede Kantonswebsite sendet Partikel im Takt ihres CO₂ pro Besuch aus, gefärbt nach ihrer Note.',
-        heroMapCo2: 'CO₂ pro Besuch',
-        heroMapWeight: 'Seitengewicht',
-        heroMapRank: '{rank}. von {total}',
-        heroMapRankFirst: '1. von {total}',
-        heroMapPotential: 'Mögliche Note mit einer leichteren Seite: {grade}',
-        heroMapNoData: 'Keine Messung in dieser Ausgabe.',
-        heroMapCaption: 'CarbWeb-Barometer vom {date}',
+        heroOver: 'Machen Sie Ihre Website',
+        heroWord: 'LEICHTER',
+        heroCaption: 'CarbWeb-Barometer vom {date}',
+        heroLink: 'Zur Rangliste der 26 Kantone',
 
         featuresTitle: 'Das erhalten Sie',
 

@@ -378,21 +378,13 @@ export const en: Dict = {
     },
 
     home: {
-        kicker: 'Free calculator · made in Switzerland',
         titleA: 'Calculate the carbon footprint',
         titleB: 'of your website',
         intro: 'Enter an address: in 20 seconds, CarbWeb measures the page weight, estimates the grams of CO₂ emitted on each visit, gives a rating from A+ to F and lists the files to fix to make it lighter.',
-        trust: ['Free, no sign-up', 'Sustainable Web Design v4 model', 'Google PageSpeed Insights data', 'The whole page measured, not just the top', 'Hosting checked by the Green Web Foundation'],
-
-        heroMapLink: 'See the ranking of all 26 cantons →',
-        heroMapLabel: 'Map of the 26 Swiss cantons: each cantonal website emits particles at the rate of its CO₂ per visit, coloured by its grade.',
-        heroMapCo2: 'of CO₂ per visit',
-        heroMapWeight: 'page weight',
-        heroMapRank: '#{rank} of {total}',
-        heroMapRankFirst: '#1 of {total}',
-        heroMapPotential: 'Possible grade with a lighter page: {grade}',
-        heroMapNoData: 'No measurement in this edition.',
-        heroMapCaption: 'CarbWeb barometer of {date}',
+        heroOver: 'Make your website',
+        heroWord: 'LIGHTER',
+        heroCaption: 'CarbWeb barometer of {date}',
+        heroLink: 'See the ranking of all 26 cantons',
 
         featuresTitle: 'What you get',
 
