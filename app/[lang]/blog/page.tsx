@@ -10,7 +10,7 @@ import { social } from '@/utils/seo';
 type Props = { params: Promise<{ lang: string }> };
 
 const BLOG_URL = 'https://carbweb.ch/blog';
-const TITLE = 'Blog CarbWeb';
+const TITLE = 'Blog CarbWeb : des sites web plus légers, moins de CO₂';
 const DESCRIPTION = 'Articles pour choisir un prestataire web et créer des sites plus légers, avec des chiffres mesurés par CarbWeb.';
 
 export function generateStaticParams() {
@@ -31,7 +31,7 @@ export default async function BlogPage({ params }: Props) {
     return (
         <div className="min-h-screen bg-[#FDFCF8] dark:bg-[#0C0C0C] text-stone-900 dark:text-stone-100">
             <main className="pt-32 pb-24 px-6 max-w-3xl mx-auto">
-                <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Blog</h1>
+                <h1 className="text-4xl md:text-5xl font-bold tracking-tight">{nbsp('Le blog CarbWeb : des sites web plus légers')}</h1>
                 <p className="mt-4 text-lg text-stone-600 dark:text-stone-400">{nbsp(DESCRIPTION)}</p>
 
                 <ul className="mt-12 space-y-6">
