@@ -38,6 +38,16 @@ const IMPACT_STYLE: Record<Impact, string> = {
     low: 'bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-300',
 };
 
+// Estimation de l'effet des couleurs sur un téléphone (hors note et hors CO₂), sources dans le texte affiché.
+// Purdue 2021 (Dash et Hu, MobiSys) : thème sombre = 3 à 9 % de batterie en moins à 30-50 % de luminosité, 39 à 47 % à 100 %.
+const SAVING_NORMAL = 6;
+const SAVING_SUN = 43;
+// Luminance moyenne d'une application en thème clair et d'une version sombre (fond noir ou presque).
+const LIGHT_APP_LUM = 0.9;
+const DARK_LUM = 0.05;
+// Part des smartphones vendus avec un écran OLED (Omdia : 63 % au 1er trimestre 2025, plus de 60 % prévus sur l'année).
+const OLED_SHARE = 0.6;
+
 const card = 'bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-3xl p-6';
 
 export function CarbonResults({ data }: { data: CarbonAnalysisResult }) {
@@ -191,6 +201,29 @@ export function CarbonResults({ data }: { data: CarbonAnalysisResult }) {
                 const sc = data.screen;
                 const kind: 'light' | 'mixed' | 'dark' = sc.luminance >= 0.5 ? 'light' : sc.luminance <= 0.2 ? 'dark' : 'mixed';
                 const pct = (v: number) => Math.round(v * 100);
+                // Estimation : économies mesurées par Purdue (2021) en passant des applications claires en thème sombre,
+                // 3 à 9 % de batterie à 30-50 % de luminosité (milieu : 6 %), 39 à 47 % à pleine luminosité (milieu : 43 %).
+                // Rapportées à la luminosité de la page (application claire ≈ 0,9, version sombre ≈ 0,05)
+                // et, pour la moyenne, à la part d'écrans OLED dans les smartphones (plus de 60 %, Omdia 2025).
+                const share = Math.min(1, Math.max(0, (sc.luminance - DARK_LUM) / (LIGHT_APP_LUM - DARK_LUM)));
+                const normal = SAVING_NORMAL * share;
+                const sun = SAVING_SUN * share;
+                const avg = normal * OLED_SHARE;
+                const showEstimate = share >= 0.1;
+                const pctText = (v: number) => (v < 1 ? s.screenLess1 : String(Math.round(v)));
+                const phones = [
+                    { label: s.screenThis, lum: sc.luminance, power: 100 },
+                    { label: s.screenDarkVersion, lum: DARK_LUM, power: 100 - normal },
+                ];
+                const shade = (lum: number) => {
+                    // Luminance linéaire vers sRGB, pour peindre l'aperçu avec la luminosité mesurée.
+                    const v = Math.round(255 * (lum <= 0.0031308 ? 12.92 * lum : 1.055 * lum ** (1 / 2.4) - 0.055));
+                    return `rgb(${v},${v},${v})`;
+                };
+                const bars = [
+                    { label: s.screenNormal, saving: normal },
+                    { label: s.screenSun, saving: sun },
+                ];
                 return (
                     <section className={card} aria-labelledby="screen-title">
                         <div className="flex items-center justify-between gap-3">
@@ -210,11 +243,98 @@ export function CarbonResults({ data }: { data: CarbonAnalysisResult }) {
                             <div className="relative h-3 rounded-full bg-gradient-to-r from-stone-950 via-stone-500 to-white border border-stone-200 dark:border-stone-700">
                                 <span className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 rounded-full border-2 border-emerald-500 bg-white dark:bg-stone-900 shadow" style={{ left: `${Math.min(98, Math.max(2, pct(sc.luminance)))}%` }} />
                             </div>
-                            <p className="mt-2 text-xs text-stone-500">{fmt(s.screenScale, { pct: pct(sc.luminance) })}</p>
+                            <div className="mt-2 flex justify-between text-xs text-stone-500">
+                                <span>{s.screenBlack}</span>
+                                <span>{fmt(s.screenScale, { pct: pct(sc.luminance) })}</span>
+                                <span>{s.screenWhite}</span>
+                            </div>
                         </div>
-                        <p className="mt-4 text-sm text-stone-600 dark:text-stone-400"><Rich text={kind === 'dark' ? `${s.screenDarkNote} ${s.screenOled}` : s.screenOled} lang={lang} /></p>
-                        {kind !== 'dark' && <p className="mt-3 text-sm font-medium"><Rich text={s.screenTip} lang={lang} /></p>}
-                        <p className="mt-3 text-xs text-stone-400">{s.screenNote}</p>
+
+                        {/* Pourquoi la couleur compte : trois vignettes illustrées */}
+                        <h3 className="mt-6 text-base font-bold">{s.screenWhyTitle}</h3>
+                        <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                            <div className="rounded-2xl bg-stone-50 dark:bg-stone-800/50 p-4">
+                                <div className="grid grid-cols-6 gap-1 w-fit rounded-lg bg-black p-1.5" aria-hidden="true">
+                                    {Array.from({ length: 18 }, (_, i) => (
+                                        <span key={i} className={`w-3 h-3 rounded-sm ${[0, 1, 2, 6, 7, 8, 13, 14].includes(i) ? 'bg-white shadow-[0_0_6px_rgba(255,255,255,0.9)]' : 'bg-stone-900'}`} />
+                                    ))}
+                                </div>
+                                <p className="mt-3 text-sm font-semibold">{s.screenOledTitle}</p>
+                                <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">{s.screenOledText}</p>
+                            </div>
+                            <div className="rounded-2xl bg-stone-50 dark:bg-stone-800/50 p-4">
+                                <div className="relative w-[7.25rem] h-[3.25rem] rounded-lg bg-amber-100 p-1.5" aria-hidden="true">
+                                    <div className="absolute inset-0 rounded-lg bg-gradient-to-b from-amber-200/80 to-amber-50" />
+                                    <div className="relative grid grid-cols-6 gap-1">
+                                        {Array.from({ length: 18 }, (_, i) => (
+                                            <span key={i} className={`w-3 h-3 rounded-sm ${[0, 1, 2, 6, 7, 8, 13, 14].includes(i) ? 'bg-white/90' : 'bg-stone-800/85'}`} />
+                                        ))}
+                                    </div>
+                                </div>
+                                <p className="mt-3 text-sm font-semibold">{s.screenLcdTitle}</p>
+                                <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">{s.screenLcdText}</p>
+                            </div>
+                            <div className="rounded-2xl bg-stone-50 dark:bg-stone-800/50 p-4">
+                                <div className="flex items-end gap-1.5 h-[3.25rem]" aria-hidden="true">
+                                    {[30, 50, 70, 100].map((h) => (
+                                        <span key={h} className="w-5 rounded-t bg-amber-400" style={{ height: `${h}%`, opacity: 0.35 + h / 160 }} />
+                                    ))}
+                                    <Icon name="zap" className="ml-1 w-5 h-5 text-amber-500" />
+                                </div>
+                                <p className="mt-3 text-sm font-semibold">{s.screenBrightTitle}</p>
+                                <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">{s.screenBrightText}</p>
+                            </div>
+                        </div>
+
+                        {/* Estimation : cette page et sa version sombre sur un téléphone OLED */}
+                        {showEstimate ? (
+                            <>
+                                <h3 className="mt-6 text-base font-bold">{s.screenEstTitle}</h3>
+                                <div className="mt-3 grid gap-4 sm:grid-cols-[auto_1fr] items-center">
+                                    <div className="flex gap-4 justify-center" aria-hidden="true">
+                                        {phones.map((p) => (
+                                            <div key={p.label} className="text-center">
+                                                <div className="w-16 h-28 rounded-2xl border-4 border-stone-800 dark:border-stone-600 p-1.5" style={{ backgroundColor: shade(p.lum) }}>
+                                                    <div className="space-y-1.5 pt-2">
+                                                        {[80, 60, 90, 50].map((w) => (
+                                                            <span key={w} className="block h-1.5 rounded-full" style={{ width: `${w}%`, backgroundColor: p.lum > 0.3 ? 'rgba(0,0,0,0.25)' : 'rgba(255,255,255,0.35)' }} />
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                                <p className="mt-2 text-xs font-medium text-stone-600 dark:text-stone-400">{p.label}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                    <div className="space-y-4">
+                                        {bars.map((b) => (
+                                            <div key={b.label}>
+                                                <p className="text-xs font-medium text-stone-500">{b.label}</p>
+                                                <div className="mt-1.5 space-y-1.5">
+                                                    <div className="flex items-center gap-2">
+                                                        <span className="w-24 shrink-0 text-xs text-stone-600 dark:text-stone-400">{s.screenThis}</span>
+                                                        <span className="flex-1"><span className="block h-3 rounded-full bg-amber-400" /></span>
+                                                        <span className="w-12 shrink-0 text-right text-xs tabular-nums text-stone-500">100</span>
+                                                    </div>
+                                                    <div className="flex items-center gap-2">
+                                                        <span className="w-24 shrink-0 text-xs text-stone-600 dark:text-stone-400">{s.screenDarkVersion}</span>
+                                                        <span className="flex-1"><span className="block h-3 rounded-full bg-emerald-500" style={{ width: `${100 - b.saving}%` }} /></span>
+                                                        <span className="w-12 shrink-0 text-right text-xs font-semibold tabular-nums text-emerald-700 dark:text-emerald-400 whitespace-nowrap">{fmt(s.screenSaving, { pct: pctText(b.saving) })}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        ))}
+                                        <p className="text-xs text-stone-500">{s.screenBarsNote}</p>
+                                    </div>
+                                </div>
+                                <p className="mt-4 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 px-4 py-3 text-sm text-emerald-900 dark:text-emerald-200">
+                                    <Rich text={fmt(s.screenAverage, { avg: pctText(avg), normal: pctText(normal), sun: pctText(sun) })} lang={lang} />
+                                </p>
+                                <p className="mt-3 text-sm font-medium"><Rich text={s.screenTip} lang={lang} /></p>
+                            </>
+                        ) : (
+                            <p className="mt-6 text-sm text-stone-600 dark:text-stone-400">{s.screenDarkNote}</p>
+                        )}
+                        <p className="mt-4 text-xs text-stone-400"><Rich text={`${s.screenMethod} ${s.screenNote}`} lang={lang} /></p>
                     </section>
                 );
             })()}
