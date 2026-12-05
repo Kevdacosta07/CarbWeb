@@ -7,7 +7,7 @@ import type { CarbonAnalysisResult, SharedFix, SiteReport, SiteSummary } from '.
 import { logAnalysis } from './analysisLog';
 
 export const MAX_PAGES = 15;
-const PAGE_REUSE_MS = 24 * 60 * 60 * 1000; // une page mesurée depuis moins de 24 h n'est pas remesurée
+const PAGE_REUSE_MS = 10 * 60 * 1000; // une page mesurée il y a moins de 10 min n'est pas remesurée
 const PER_SITE_CONCURRENCY = 2;
 const GLOBAL_CONCURRENCY = 4; // appels PageSpeed simultanés pour tout le serveur
 

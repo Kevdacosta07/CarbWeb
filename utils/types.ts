@@ -28,6 +28,9 @@ export interface CarbonAnalysisResult {
     // Reste de la page, téléchargé pendant le défilement : PageSpeed ne le charge pas, le Chrome de CarbWeb le pèse.
     // Déjà inclus dans totalBytes. Absent des mesures d'avant décembre 2026 ou si la mesure n'a pas pu se faire.
     belowFold?: { bytes: number; requests: number };
+    // Couleurs de la page entière, mesurées par le Chrome de CarbWeb (utils/fullPage.ts). N'entre pas dans le CO₂.
+    // Absent des mesures d'avant décembre 2026 ou si la capture n'a pas pu se faire.
+    screen?: { luminance: number; lightShare: number; darkShare: number };
     breakdown: { html: number; css: number; js: number; images: number; fonts: number; other: number }; // octets
 
     co2PerVisit: number; // g, moyenne mondiale (SWD v4)

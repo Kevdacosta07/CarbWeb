@@ -9,8 +9,10 @@ import { logAnalysis, sourceOf } from '@/utils/analysisLog';
 // La clé PageSpeed reste sur le serveur (PAGESPEED_API_KEY) : elle n'est jamais envoyée au navigateur.
 // Chaque analyse réussie est enregistrée et publiée sur /rapport/<page>.
 
-const FRESH_MS = 6 * 60 * 60 * 1000; // une même page n'est réanalysée qu'après 6 h, sauf demande explicite
-const FORCE_MIN_MS = 10 * 60 * 1000; // « Relancer » est possible au bout de 10 min
+// Chaque nouvelle recherche relance la mesure : le rapport montre la page telle qu'elle est au moment de la recherche,
+// pas une version enregistrée plus tôt. Seule une mesure de moins de 2 min est reprise (double clic, rechargement),
+// et deux demandes simultanées pour la même page partagent la même mesure.
+const REUSE_MS = 2 * 60 * 1000;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 10; // analyses par adresse IP et par tranche de 10 min
 
@@ -61,7 +63,7 @@ export async function POST(request: NextRequest) {
     }
     const strategy: Strategy = body.strategy === 'desktop' ? 'desktop' : 'mobile';
 
-    const cached = await freshResult(slug, strategy, body.force === true ? FORCE_MIN_MS : FRESH_MS);
+    const cached = await freshResult(slug, strategy, REUSE_MS);
     if (cached) {
         await logAnalysis({ kind: 'page', target: url.toString(), report: slug, strategy, outcome: 'cached', grade: cached.grade, co2: cached.co2PerVisit, bytes: cached.totalBytes, source });
         return NextResponse.json({ slug, result: cached, cached: true });

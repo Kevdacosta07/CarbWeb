@@ -111,7 +111,8 @@ export function CarbonAnalyzer() {
             />
 
             <div role="radiogroup" aria-label={t.analyzer.scopeLabel} className="flex flex-wrap justify-center gap-2 mb-4">
-                {([['page', t.analyzer.scopePage], ['site', t.analyzer.scopeSite], ['ai', t.analyzer.scopeAi]] as const).map(([value, label]) => (
+                {/* Onglet « Votre IA » (['ai', t.analyzer.scopeAi]) masqué pour l'instant : le calculateur reste dans AiCalculator. */}
+                {([['page', t.analyzer.scopePage], ['site', t.analyzer.scopeSite]] as const).map(([value, label]) => (
                     <button
                         key={value}
                         type="button"

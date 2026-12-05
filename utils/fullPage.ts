@@ -25,7 +25,16 @@ const DEVICES = {
     },
 } as const;
 
+/** Couleurs de la page entière : luminance moyenne et parts claire et sombre de la surface, de 0 à 1. */
+export interface ScreenColors {
+    luminance: number;
+    lightShare: number;
+    darkShare: number;
+    heightPx: number;
+}
+
 export interface BelowFold {
+    screen?: ScreenColors;
     bytes: number;
     images: number;
     media: number;
@@ -86,6 +95,62 @@ async function withSlot<T>(fn: () => Promise<T>): Promise<T> {
 }
 
 const key = (u: string) => u.replace(/#.*$/, '');
+const COLOR_MAX_HEIGHT = 12_000; // px CSS capturés au plus pour les couleurs
+
+/**
+ * Couleurs affichées : capture de la page (jusqu'à 12 000 px de haut), décodée dans un onglet vide du même Chrome,
+ * réduite à 120 px de large, puis luminance relative de chaque pixel (sRGB linéarisé, coefficients Rec. 709).
+ * Sur un écran OLED, la puissance de l'écran suit la lumière émise par les pixels : une page claire consomme plus.
+ */
+async function measureColors(page: import('playwright-core').Page): Promise<ScreenColors | null> {
+    try {
+        const size = await page.evaluate(() => {
+            window.scrollTo(0, 0);
+            const el = document.scrollingElement || document.documentElement;
+            return { width: window.innerWidth, height: el.scrollHeight };
+        });
+        const height = Math.max(1, Math.min(size.height, COLOR_MAX_HEIGHT));
+        await sleep(300);
+        const shot = await page.screenshot({
+            fullPage: true, clip: { x: 0, y: 0, width: size.width, height }, type: 'jpeg', quality: 70, scale: 'css', timeout: 10_000, animations: 'disabled',
+        });
+        const decoder = await page.context().newPage();
+        try {
+            const stats = await decoder.evaluate(async (b64: string) => {
+                const img = new Image();
+                img.src = `data:image/jpeg;base64,${b64}`;
+                await img.decode();
+                const w = 120;
+                const h = Math.max(1, Math.round((img.height * w) / img.width));
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return null;
+                ctx.drawImage(img, 0, 0, w, h);
+                const px = ctx.getImageData(0, 0, w, h).data;
+                // Table de linéarisation sRGB (pas de fonction nommée : ce code est sérialisé et envoyé au navigateur).
+                const lin = new Float64Array(256);
+                for (let c = 0; c < 256; c++) { const v = c / 255; lin[c] = v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }
+                let sum = 0; let light = 0; let dark = 0; const n = px.length / 4;
+                for (let i = 0; i < px.length; i += 4) {
+                    const y = 0.2126 * lin[px[i]] + 0.7152 * lin[px[i + 1]] + 0.0722 * lin[px[i + 2]];
+                    sum += y;
+                    if (y >= 0.5) light++;
+                    else if (y <= 0.05) dark++;
+                }
+                return { luminance: sum / n, lightShare: light / n, darkShare: dark / n };
+            }, shot.toString('base64'));
+            if (!stats) return null;
+            const r = (v: number) => Math.round(v * 1000) / 1000;
+            return { luminance: r(stats.luminance), lightShare: r(stats.lightShare), darkShare: r(stats.darkShare), heightPx: height };
+        } finally {
+            await decoder.close().catch(() => undefined);
+        }
+    } catch {
+        return null;
+    }
+}
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** Mesure le poids téléchargé pendant le défilement complet de la page. null si la mesure n'a pas pu se faire. */
@@ -146,6 +211,7 @@ export function measureBelowFold(url: string, strategy: Strategy): Promise<Below
             }
             await settle(2000, 8000);
             await Promise.all(finished);
+            const screen = Date.now() < deadline + 15_000 ? await measureColors(page) : null;
 
             const sum = (types: string[]) => below.filter((r) => types.includes(r.type)).reduce((s, r) => s + r.bytes, 0);
             const bytes = below.reduce((s, r) => s + r.bytes, 0);
@@ -153,6 +219,7 @@ export function measureBelowFold(url: string, strategy: Strategy): Promise<Below
             const media = sum(['media']);
             const scripts = sum(['script']);
             return {
+                ...(screen ? { screen } : {}),
                 bytes,
                 images,
                 media,

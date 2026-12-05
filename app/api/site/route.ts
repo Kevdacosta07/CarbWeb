@@ -5,7 +5,8 @@ import { isRunning, startSiteAnalysis } from '@/utils/siteJobs';
 import { logAnalysis, sourceOf } from '@/utils/analysisLog';
 
 // POST { url } : lance l'analyse d'un site entier (en arrière-plan). GET ?url= : état ou résultat.
-const SITE_REFRESH_MS = 24 * 60 * 60 * 1000; // un même site au plus une fois par jour
+// Un site est remesuré à chaque nouvelle recherche, sauf si une analyse est en cours ou vient de finir (moins de 10 min).
+const SITE_REFRESH_MS = 10 * 60 * 1000;
 const RATE_WINDOW_MS = 60 * 60 * 1000;
 const RATE_MAX = 3; // analyses de site par adresse IP et par heure
 const cors = { 'Access-Control-Allow-Origin': '*' };

@@ -267,6 +267,7 @@ export async function analyzeWebsite(url: string, strategy: Strategy = 'mobile')
         totalBytes,
         requests: tableItems(audits, 'network-requests').length + (below?.requests || 0),
         belowFold: below ? { bytes: below.bytes, requests: below.requests } : undefined,
+        screen: below?.screen ? { luminance: below.screen.luminance, lightShare: below.screen.lightShare, darkShare: below.screen.darkShare } : undefined,
         breakdown,
         co2PerVisit,
         co2PerVisitSwiss: co2SwissFor(totalBytes, green),
