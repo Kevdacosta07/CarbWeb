@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server';
 import { readReport, slugFromSegments } from '@/utils/reportStore';
-import { readSite } from '@/utils/siteStore';
+import { readSite, siteIsNewer } from '@/utils/siteStore';
 import { recordEmbed } from '@/utils/embedStore';
 
 // Badge SVG à intégrer : https://carbweb.ch/badge/exemple.ch.svg
@@ -38,9 +38,10 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     segments[segments.length - 1] = segments[segments.length - 1].replace(/\.svg$/i, '');
     const slug = slugFromSegments(segments);
     const report = await readReport(slug);
-    const site = slug.includes('/') ? null : (await readSite(slug))?.summary;
     const pageResult = report?.latest.mobile ?? report?.latest.desktop;
-    // Domaine seul : la moyenne du site entier est prioritaire sur la mesure de l'accueil
+    // Domaine seul : la moyenne du site entier, si son analyse est plus récente que la mesure de l'accueil
+    const siteReport = slug.includes('/') ? null : await readSite(slug);
+    const site = siteIsNewer(siteReport, pageResult?.analyzedAt) ? siteReport?.summary : undefined;
     const result = site ? { co2PerVisit: site.avgCo2, grade: site.grade } : pageResult;
     recordEmbed(request, slug, 'badge');
 
@@ -53,7 +54,9 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     return new Response(svg, {
         headers: {
             'Content-Type': 'image/svg+xml; charset=utf-8',
-            'Cache-Control': 'public, max-age=3600, s-maxage=3600',
+            // Le badge est recalculé à chaque requête depuis la dernière mesure. Les navigateurs le gardent 5 min au plus,
+            // comme les données du widget (/api/rapport) : une nouvelle analyse apparaît partout en 5 min au maximum.
+            'Cache-Control': 'public, max-age=300, s-maxage=300',
             'Access-Control-Allow-Origin': '*',
         },
     });

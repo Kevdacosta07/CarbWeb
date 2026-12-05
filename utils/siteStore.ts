@@ -38,3 +38,13 @@ export async function writeSite(site: SiteReport): Promise<void> {
     await fs.writeFile(tmp, JSON.stringify(site));
     await fs.rename(tmp, target);
 }
+
+/**
+ * Moyenne du site à afficher pour un domaine (badge, widget) : seulement si l'analyse du site est plus récente
+ * que la dernière mesure de la page d'accueil. Sinon une ancienne moyenne masquerait une mesure plus récente.
+ */
+export function siteIsNewer(site: { finishedAt?: string; startedAt: string } | null | undefined, pageAnalyzedAt?: string): boolean {
+    if (!site) return false;
+    if (!pageAnalyzedAt) return true;
+    return new Date(site.finishedAt || site.startedAt).getTime() >= new Date(pageAnalyzedAt).getTime();
+}

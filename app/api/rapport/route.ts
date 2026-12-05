@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { readReport, slugFor } from '@/utils/reportStore';
-import { readSite } from '@/utils/siteStore';
+import { readSite, siteIsNewer } from '@/utils/siteStore';
 import { recordEmbed } from '@/utils/embedStore';
 
 // Lecture publique d'un rapport déjà calculé : GET /api/rapport?url=exemple.ch
-// Pour un domaine seul (sans chemin), la moyenne du site est ajoutée dans « site » quand elle existe.
+// Pour un domaine seul (sans chemin), la moyenne du site est ajoutée dans « site » quand elle existe et qu'elle est plus récente.
 const cors = { 'Access-Control-Allow-Origin': '*' };
 
 export async function GET(request: NextRequest) {
@@ -13,7 +13,9 @@ export async function GET(request: NextRequest) {
 
     const report = await readReport(slug);
     const siteReport = slug.includes('/') ? null : await readSite(slug);
-    const site = siteReport?.summary
+    // Moyenne du site seulement si elle est plus récente que la mesure de la page (le widget l'affiche en priorité)
+    const pageAt = (report?.latest.mobile ?? report?.latest.desktop)?.analyzedAt;
+    const site = siteReport?.summary && siteIsNewer(siteReport, pageAt)
         ? { host: siteReport.host, finishedAt: siteReport.finishedAt, isGreenHosted: siteReport.isGreenHosted ?? false, ...siteReport.summary }
         : undefined;
 
