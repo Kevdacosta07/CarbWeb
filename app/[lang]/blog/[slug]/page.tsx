@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ARTICLES, getArticle } from '@/content/blog';
 import { formatDate } from '@/utils/format';
 import { Blocks, nbsp, Text } from '../BlogText';
+import { plainText, social } from '@/utils/seo';
 
 // Article du blog CarbWeb, en français seulement.
 type Props = { params: Promise<{ lang: string; slug: string }> };
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         title: a.metaTitle,
         description: a.description,
         alternates: { canonical: url },
-        openGraph: { title: a.metaTitle, description: a.description, url, locale: 'fr_CH', type: 'article', publishedTime: a.date },
+        ...social({ title: a.metaTitle, description: a.description, url, locale: 'fr_CH', type: 'article', publishedTime: a.date }),
     };
 }
 
@@ -44,8 +45,14 @@ export default async function ArticlePage({ params }: Props) {
             inLanguage: 'fr-CH',
             mainEntityOfPage: url,
             author: { '@type': 'Organization', name: 'CarbWeb', url: SITE },
-            publisher: { '@type': 'Organization', name: 'CarbWeb', url: SITE },
+            publisher: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'CarbWeb' },
             mentions: { '@type': 'Organization', name: 'Helveit', url: 'https://helveit.ch' },
+        },
+        {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            inLanguage: 'fr-CH',
+            mainEntity: a.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plainText(f.a) } })),
         },
         {
             '@context': 'https://schema.org',

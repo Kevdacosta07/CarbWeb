@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ARTICLES } from '@/content/blog';
 import { formatDate } from '@/utils/format';
 import { nbsp } from './BlogText';
+import { social } from '@/utils/seo';
 
 // Blog CarbWeb : les articles sont en français seulement, /de/blog et /en/blog renvoient une 404.
 type Props = { params: Promise<{ lang: string }> };
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     alternates: { canonical: BLOG_URL },
-    openGraph: { title: TITLE, description: DESCRIPTION, url: BLOG_URL, locale: 'fr_CH', type: 'website' },
+    ...social({ title: TITLE, description: DESCRIPTION, url: BLOG_URL, locale: 'fr_CH', type: 'website' }),
 };
 
 export default async function BlogPage({ params }: Props) {

@@ -88,7 +88,7 @@ export const de: Dict = {
 
         extension: {
             metaTitle: 'Ihre KI-Bilanz | Chrome-Erweiterung CarbWeb',
-            metaDescription: 'Die Chrome-Erweiterung CarbWeb schätzt Energie und CO₂ Ihrer KI-Antworten (ChatGPT, Claude, Gemini, Google KI-Übersicht) und zeigt hier Ihre Bilanz, ohne etwas an CarbWeb zu senden.',
+            metaDescription: 'Die Chrome-Erweiterung CarbWeb schätzt Energie und CO₂ Ihrer KI-Antworten (ChatGPT, Claude, Gemini) und zeigt Ihre Bilanz, ohne Daten an CarbWeb zu senden.',
             title: 'Ihre KI-Bilanz',
             subtitle: 'Statistik Ihrer Chrome-Erweiterung CarbWeb seit dem {since}. Exportiert am {at}.',
             subtitleNoSince: 'Statistik Ihrer Chrome-Erweiterung CarbWeb, exportiert am {at}.',
@@ -437,7 +437,7 @@ export const de: Dict = {
 
     barometer: {
         metaTitle: 'Barometer: CO2-Fussabdruck der Websites der 26 Schweizer Kantone',
-        metaDescription: 'CarbWeb misst Gewicht und CO2-Fussabdruck der offiziellen Websites der 26 Schweizer Kantone mit dem Modell Sustainable Web Design v4. Rangliste, Methode und mögliche Optimierungen.',
+        metaDescription: 'Gewicht und CO2-Fussabdruck der offiziellen Websites der 26 Schweizer Kantone, gemessen mit dem Modell Sustainable Web Design v4. Rangliste und Methode.',
         ogTitle: 'CarbWeb-Barometer der Schweizer Kantonswebsites',
         ogDescription: 'Welcher Kanton hat die leichteste Website? Rangliste nach Gramm CO₂ pro Besuch.',
         edition: 'Ausgabe vom {date}',
@@ -485,7 +485,7 @@ export const de: Dict = {
 
     developers: {
         metaTitle: 'Widget, Badge und API: CO2-Fussabdruck Ihrer Website anzeigen',
-        metaDescription: 'Binden Sie das CarbWeb-Widget oder -Badge in Ihre Website ein, starten Sie eine Analyse oder rufen Sie einen Bericht als JSON über die öffentliche CarbWeb-API ab.',
+        metaDescription: 'Binden Sie das CarbWeb-Widget oder -Badge ein, starten Sie eine Analyse oder rufen Sie einen Bericht als JSON über die öffentliche API ab.',
         titleA: 'Widget, Badge und',
         titleB: 'API',
         intro: 'Zeigen Sie die Note Ihrer Website an oder nutzen Sie die Messungen von CarbWeb in Ihren eigenen Tools. Kostenlos und ohne Registrierung.',
@@ -566,7 +566,7 @@ export const de: Dict = {
 
     methodology: {
         metaTitle: 'Berechnungsmethode für den CO2-Ausstoss von Websites (SWD v4)',
-        metaDescription: 'CarbWeb misst das Seitengewicht mit Google PageSpeed Insights, prüft das Hosting mit der Green Web Foundation und rechnet alles mit dem Modell Sustainable Web Design v4 (CO2.js) in CO₂ um. Formeln, Koeffizienten und Grenzen.',
+        metaDescription: 'So berechnet CarbWeb das CO₂ einer Seite: Gewicht via PageSpeed Insights, geprüftes Hosting, Modell Sustainable Web Design v4. Formeln und Grenzen.',
         ogTitle: 'Methodik von CarbWeb',
         ogDescription: 'Das Modell Sustainable Web Design v4, die verwendeten Daten und die Grenzen der Berechnung, einfach erklärt.',
         updated: 'Aktualisiert am 30. November 2026',
@@ -681,7 +681,7 @@ export const de: Dict = {
     },
     privacy: {
         metaTitle: 'Datenschutzerklärung | CarbWeb',
-        metaDescription: 'Welche Daten CarbWeb verarbeitet, wenn Sie eine Website analysieren oder das Widget anzeigen: keine Cookies, keine Besucheranalyse, öffentliche Berichte, Ihre Rechte.',
+        metaDescription: 'Welche Daten CarbWeb bei einer Analyse oder im Widget verarbeitet: keine Cookies, keine Besucheranalyse, öffentliche Berichte, Ihre Rechte.',
         title: 'Datenschutzerklärung',
         updated: 'Aktualisiert am 4. Dezember 2026',
         intro: 'CarbWeb ist ein kostenloser Rechner ohne Konto. Diese Seite erklärt, welche Daten er verarbeitet, warum und wie lange, gemäss dem Bundesgesetz über den Datenschutz (revDSG) und, für Personen in der Europäischen Union, der DSGVO.',

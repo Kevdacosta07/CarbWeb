@@ -5,6 +5,7 @@ import { getDict } from '@/i18n/get';
 import { Rich } from '@/i18n/Rich';
 import { SectionNav, type NavSection } from './SectionNav';
 import { Icon } from '@/app/component/Icon';
+import { social } from '@/utils/seo';
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         title: t.metaTitle,
         description: t.metaDescription,
         alternates,
-        openGraph: { title: t.ogTitle, description: t.ogDescription, url: alternates.canonical, type: 'article', locale: ogLocale[lang] },
+        ...social({ title: t.ogTitle, description: t.ogDescription, url: alternates.canonical, type: 'article', locale: ogLocale[lang] }),
     };
 }
 

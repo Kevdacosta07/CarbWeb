@@ -6,6 +6,7 @@ import { getDict } from '@/i18n/get';
 import { Rich } from '@/i18n/Rich';
 import { getShowcase } from '@/utils/showcase';
 import { ShowcaseList } from '@/app/component/ShowcaseList';
+import { social } from '@/utils/seo';
 
 // Rendu à chaque requête : la liste vient des fichiers du serveur (absents au moment du build Docker).
 export const dynamic = 'force-dynamic';
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (!isLocale(lang)) return {};
     const t = getDict(lang).showcase;
     const alternates = alternatesFor(lang, '/sites');
-    return { title: t.metaTitle, description: t.metaDescription, alternates, openGraph: { title: t.metaTitle, description: t.metaDescription, url: alternates.canonical, locale: ogLocale[lang] } };
+    return { title: t.metaTitle, description: t.metaDescription, alternates, ...social({ title: t.metaTitle, description: t.metaDescription, url: alternates.canonical, locale: ogLocale[lang] }) };
 }
 
 export default async function SitesPage({ params }: Props) {

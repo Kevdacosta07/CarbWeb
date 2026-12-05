@@ -5,6 +5,7 @@ import { formatGrams } from '@/utils/format';
 import { alternatesFor, fmt, isLocale, ogLocale, type Locale } from '@/i18n/config';
 import { getDict } from '@/i18n/get';
 import { ReportView } from './ReportView';
+import { social } from '@/utils/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         // Pages générées par les visiteurs : non indexées, mais les liens sont suivis.
         robots: { index: false, follow: true },
         alternates,
-        openGraph: { title, description, url: alternates.canonical, type: 'article', locale: ogLocale[lang] },
+        ...social({ title, description, url: alternates.canonical, type: 'article', locale: ogLocale[lang] }),
     };
 }
 

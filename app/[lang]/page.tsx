@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { HomeHero } from '@/app/component/HomeHero';
-import { fmt, isLocale, localePath, type Locale } from '@/i18n/config';
+import { alternatesFor, fmt, isLocale, localePath, type Locale } from '@/i18n/config';
+import { plainText } from '@/utils/seo';
 import { getDict } from '@/i18n/get';
 import { Rich } from '@/i18n/Rich';
 import { HelveitLogo } from '@/app/component/HelveitLogo';
@@ -39,6 +40,38 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
     return (
         <div className="min-h-screen overflow-x-clip bg-[#FDFCF8] dark:bg-[#0C0C0C] text-stone-900 dark:text-stone-100 font-sans selection:bg-emerald-500/20">
+            {/* L'application et le FAQ affiché plus bas sur cette page. */}
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify([
+                        {
+                            '@context': 'https://schema.org',
+                            '@type': 'WebApplication',
+                            name: 'CarbWeb',
+                            description: dict.meta.appDescription,
+                            url: alternatesFor(lang, '/').canonical,
+                            inLanguage: lang,
+                            applicationCategory: 'DeveloperApplication',
+                            operatingSystem: 'All',
+                            offers: { '@type': 'Offer', price: '0', priceCurrency: 'CHF' },
+                            featureList: dict.meta.features,
+                            creator: { '@type': 'Organization', name: 'Helveit', url: 'https://helveit.ch' },
+                            publisher: { '@type': 'Organization', '@id': 'https://carbweb.ch/#organization', name: 'CarbWeb' },
+                        },
+                        {
+                            '@context': 'https://schema.org',
+                            '@type': 'FAQPage',
+                            inLanguage: lang,
+                            mainEntity: dict.faq.map((item) => ({
+                                '@type': 'Question',
+                                name: plainText(item.question),
+                                acceptedAnswer: { '@type': 'Answer', text: plainText(item.answer) },
+                            })),
+                        },
+                    ]),
+                }}
+            />
             <HomeHero dict={dict} lang={lang} />
 
             <main className="relative pb-24 px-6">

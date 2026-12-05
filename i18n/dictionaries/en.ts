@@ -88,7 +88,7 @@ export const en: Dict = {
 
         extension: {
             metaTitle: 'Your AI report | CarbWeb Chrome extension',
-            metaDescription: 'The CarbWeb Chrome extension estimates the energy and CO₂ of the AI answers you receive (ChatGPT, Claude, Gemini, Google AI Overview) and shows your report here, without sending anything to CarbWeb.',
+            metaDescription: 'The CarbWeb Chrome extension estimates the energy and CO₂ of your AI answers (ChatGPT, Claude, Gemini) and shows your report, without sending data to CarbWeb.',
             title: 'Your AI report',
             subtitle: 'Statistics from your CarbWeb Chrome extension, since {since}. Exported on {at}.',
             subtitleNoSince: 'Statistics from your CarbWeb Chrome extension, exported on {at}.',
@@ -437,7 +437,7 @@ export const en: Dict = {
 
     barometer: {
         metaTitle: 'Barometer: carbon footprint of the 26 Swiss canton websites',
-        metaDescription: 'CarbWeb measures the weight and carbon footprint of the official websites of the 26 Swiss cantons with the Sustainable Web Design v4 model. Ranking, method and possible fixes.',
+        metaDescription: 'The weight and carbon footprint of the official websites of the 26 Swiss cantons, measured with the Sustainable Web Design v4 model. Ranking and method.',
         ogTitle: 'CarbWeb barometer of Swiss cantonal websites',
         ogDescription: 'Which canton has the lightest website? Ranked by grams of CO₂ per visit.',
         edition: 'Edition of {date}',
@@ -566,7 +566,7 @@ export const en: Dict = {
 
     methodology: {
         metaTitle: 'How website carbon emissions are calculated (SWD v4 model)',
-        metaDescription: 'CarbWeb measures page weight with Google PageSpeed Insights, checks hosting with the Green Web Foundation and converts it all into CO₂ with the Sustainable Web Design v4 model (CO2.js). Formulas, coefficients and limits.',
+        metaDescription: "How CarbWeb calculates a page's CO₂: weight from PageSpeed Insights, verified hosting, Sustainable Web Design v4 model. Formulas, coefficients and limits.",
         ogTitle: 'CarbWeb methodology',
         ogDescription: 'The Sustainable Web Design v4 model, the data used and the limits of the calculation, explained simply.',
         updated: 'Updated on 30 November 2026',

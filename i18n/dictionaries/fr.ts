@@ -89,7 +89,7 @@ export const fr = {
 
         extension: {
             metaTitle: 'Votre bilan IA | Extension Chrome CarbWeb',
-            metaDescription: "L'extension Chrome CarbWeb estime l'énergie et le CO₂ des réponses d'IA que vous recevez (ChatGPT, Claude, Gemini, Aperçu IA de Google) et affiche ici votre bilan, sans rien envoyer à CarbWeb.",
+            metaDescription: "L'extension Chrome CarbWeb estime l'énergie et le CO₂ de vos réponses d'IA (ChatGPT, Claude, Gemini) et affiche votre bilan, sans rien envoyer à CarbWeb.",
             title: 'Votre bilan IA',
             subtitle: 'Statistiques de votre extension Chrome CarbWeb, depuis le {since}. Exportées le {at}.',
             subtitleNoSince: 'Statistiques de votre extension Chrome CarbWeb, exportées le {at}.',
@@ -438,7 +438,7 @@ export const fr = {
 
     barometer: {
         metaTitle: 'Baromètre : l’empreinte carbone des sites des 26 cantons suisses',
-        metaDescription: 'CarbWeb mesure le poids et l’empreinte carbone des sites officiels des 26 cantons suisses avec le modèle Sustainable Web Design v4. Classement, méthode et corrections possibles.',
+        metaDescription: 'Le poids et l’empreinte carbone des sites officiels des 26 cantons suisses, mesurés avec le modèle Sustainable Web Design v4. Classement et méthode.',
         ogTitle: 'Baromètre CarbWeb des sites cantonaux suisses',
         ogDescription: 'Quel canton a le site le plus léger ? Classement par grammes de CO₂ par visite.',
         edition: 'Édition du {date}',
@@ -567,7 +567,7 @@ export const fr = {
 
     methodology: {
         metaTitle: 'Méthode de calcul du CO₂ d’un site web (modèle SWD v4)',
-        metaDescription: 'CarbWeb mesure le poids d’une page avec Google PageSpeed Insights, vérifie l’hébergement avec la Green Web Foundation et convertit le tout en CO₂ avec le modèle Sustainable Web Design v4 (CO2.js). Formules, coefficients et limites.',
+        metaDescription: 'Comment CarbWeb calcule le CO₂ d’une page : poids mesuré par PageSpeed Insights, hébergement vérifié, modèle Sustainable Web Design v4. Formules et limites.',
         ogTitle: 'Méthodologie de CarbWeb',
         ogDescription: 'Le modèle Sustainable Web Design v4, les données utilisées et les limites du calcul, expliqués simplement.',
         updated: 'Mise à jour le 30 novembre 2026',

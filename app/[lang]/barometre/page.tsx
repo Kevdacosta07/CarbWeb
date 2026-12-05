@@ -8,6 +8,7 @@ import { alternatesFor, fmt, isLocale, ogLocale, type Locale } from '@/i18n/conf
 import { getDict } from '@/i18n/get';
 import { Rich } from '@/i18n/Rich';
 import { Icon } from '@/app/component/Icon';
+import { social } from '@/utils/seo';
 
 type Row = {
     code: string; name: string; url: string; finalUrl?: string; error?: boolean;
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         title: t.metaTitle,
         description: t.metaDescription,
         alternates,
-        openGraph: { title: t.ogTitle, description: t.ogDescription, url: alternates.canonical, type: 'article', locale: ogLocale[lang] },
+        ...social({ title: t.ogTitle, description: t.ogDescription, url: alternates.canonical, type: 'article', locale: ogLocale[lang] }),
     };
 }
 

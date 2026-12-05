@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { alternatesFor, isLocale, locales, ogLocale, type Locale } from '@/i18n/config';
 import { getDict } from '@/i18n/get';
 import { Rich } from '@/i18n/Rich';
+import { social } from '@/utils/seo';
 
 // Politique de confidentialité, aussi citée par l'extension WordPress (readme.txt, section « External services »).
 type Props = { params: Promise<{ lang: string }> };
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (!isLocale(lang)) return {};
     const t = getDict(lang).privacy;
     const alternates = alternatesFor(lang, '/confidentialite');
-    return { title: t.metaTitle, description: t.metaDescription, alternates, openGraph: { title: t.metaTitle, description: t.metaDescription, url: alternates.canonical, locale: ogLocale[lang] } };
+    return { title: t.metaTitle, description: t.metaDescription, alternates, ...social({ title: t.metaTitle, description: t.metaDescription, url: alternates.canonical, locale: ogLocale[lang] }) };
 }
 
 export default async function PrivacyPage({ params }: Props) {

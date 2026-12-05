@@ -8,6 +8,7 @@ import { SiteWidget } from '@/app/component/SiteWidget';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
 import { alternatesFor, isLocale, locales, ogLocale, type Locale } from '@/i18n/config';
 import { getDict } from '@/i18n/get';
+import { OG_IMAGES } from '@/utils/seo';
 
 const outfit = Outfit({ subsets: ['latin'], display: 'swap', variable: '--font-outfit' });
 
@@ -31,9 +32,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
             locale: ogLocale[lang],
             url: alternatesFor(lang, '/').canonical,
             siteName: 'CarbWeb',
-            images: [{ url: '/og-image.png?v=3', width: 1200, height: 630, alt: 'CarbWeb' }],
+            images: OG_IMAGES,
         },
-        twitter: { card: 'summary_large_image', title: t.ogTitle, description: t.ogDescription, images: ['/og-image.png?v=3'] },
+        twitter: { card: 'summary_large_image', title: t.ogTitle, description: t.ogDescription, images: OG_IMAGES.map((i) => i.url) },
         robots: {
             index: true,
             follow: true,
@@ -55,36 +56,18 @@ export default async function LangLayout({ children, params }: { children: React
         <html lang={lang} suppressHydrationWarning className={outfit.variable}>
             <head>
                 <meta name="theme-color" content="#000000" />
+                {/* Valable sur tout le site. Le FAQ et l'application sont décrits sur l'accueil seulement. */}
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
                         __html: JSON.stringify({
                             '@context': 'https://schema.org',
-                            '@type': 'WebApplication',
+                            '@type': 'Organization',
+                            '@id': 'https://carbweb.ch/#organization',
                             name: 'CarbWeb',
-                            description: dict.meta.appDescription,
-                            url: alternatesFor(lang as Locale, '/').canonical,
-                            inLanguage: lang,
-                            applicationCategory: 'DeveloperApplication',
-                            operatingSystem: 'All',
-                            offers: { '@type': 'Offer', price: '0', priceCurrency: 'CHF' },
-                            featureList: dict.meta.features,
-                            creator: { '@type': 'Organization', name: 'Helveit', url: 'https://helveit.ch' },
-                        }),
-                    }}
-                />
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify({
-                            '@context': 'https://schema.org',
-                            '@type': 'FAQPage',
-                            inLanguage: lang,
-                            mainEntity: dict.faq.map((item) => ({
-                                '@type': 'Question',
-                                name: item.question,
-                                acceptedAnswer: { '@type': 'Answer', text: item.answer },
-                            })),
+                            url: 'https://carbweb.ch',
+                            email: 'info@carbweb.ch',
+                            parentOrganization: { '@type': 'Organization', name: 'Helveit', url: 'https://helveit.ch' },
                         }),
                     }}
                 />
