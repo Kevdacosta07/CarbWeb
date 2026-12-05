@@ -4,6 +4,7 @@ import { analyzeWebsite } from '@/utils/CarbonCalculator';
 import { freshResult, saveResult, slugFor } from '@/utils/reportStore';
 import type { Strategy } from '@/utils/types';
 import { codeFromMessage } from '@/i18n/errors';
+import { logAnalysis, sourceOf } from '@/utils/analysisLog';
 
 // La clé PageSpeed reste sur le serveur (PAGESPEED_API_KEY) : elle n'est jamais envoyée au navigateur.
 // Chaque analyse réussie est enregistrée et publiée sur /rapport/<page>.
@@ -50,22 +51,29 @@ export async function POST(request: NextRequest) {
     } catch {
         return NextResponse.json({ error: 'Requête invalide', code: 'invalid_url' }, { status: 400 });
     }
+    const source = sourceOf(request.headers);
 
     const url = normalize(body.url);
     const slug = url ? slugFor(url.toString()) : null;
     if (!url || !slug) {
+        await logAnalysis({ kind: 'page', target: String(body.url ?? '').slice(0, 300), outcome: 'invalid', source });
         return NextResponse.json({ error: 'URL invalide', code: 'invalid_url' }, { status: 400 });
     }
     const strategy: Strategy = body.strategy === 'desktop' ? 'desktop' : 'mobile';
 
     const cached = await freshResult(slug, strategy, body.force === true ? FORCE_MIN_MS : FRESH_MS);
-    if (cached) return NextResponse.json({ slug, result: cached, cached: true });
+    if (cached) {
+        await logAnalysis({ kind: 'page', target: url.toString(), report: slug, strategy, outcome: 'cached', grade: cached.grade, co2: cached.co2PerVisit, bytes: cached.totalBytes, source });
+        return NextResponse.json({ slug, result: cached, cached: true });
+    }
 
     if (rateLimited(clientIp(request))) {
+        await logAnalysis({ kind: 'page', target: url.toString(), report: slug, strategy, outcome: 'rate_limited', source });
         return NextResponse.json({ error: 'Trop d’analyses en peu de temps. Réessayez dans quelques minutes.', code: 'rate_limited' }, { status: 429 });
     }
 
     const key = `${strategy}:${slug}`;
+    const started = Date.now();
     try {
         let job = running.get(key) as Promise<Awaited<ReturnType<typeof analyzeWebsite>>> | undefined;
         if (!job) {
@@ -74,10 +82,15 @@ export async function POST(request: NextRequest) {
         }
         const result = await job.finally(() => running.delete(key));
         await saveResult(slug, result);
+        await logAnalysis({
+            kind: 'page', target: url.toString(), report: slug, strategy, outcome: 'done',
+            grade: result.grade, co2: result.co2PerVisit, bytes: result.totalBytes, durationMs: Date.now() - started, source,
+        });
         return NextResponse.json({ slug, result, cached: false });
     } catch (error) {
         const message = error instanceof Error ? error.message : 'Erreur inconnue';
         const status = message.includes('(429)') ? 503 : 502;
+        await logAnalysis({ kind: 'page', target: url.toString(), report: slug, strategy, outcome: 'error', error: message, durationMs: Date.now() - started, source });
         return NextResponse.json({ error: message, code: codeFromMessage(message) }, { status });
     }
 }

@@ -2,6 +2,7 @@ import 'server-only';
 import { NextRequest, NextResponse } from 'next/server';
 import { hostFor, readSite } from '@/utils/siteStore';
 import { isRunning, startSiteAnalysis } from '@/utils/siteJobs';
+import { logAnalysis, sourceOf } from '@/utils/analysisLog';
 
 // POST { url } : lance l'analyse d'un site entier (en arrière-plan). GET ?url= : état ou résultat.
 const SITE_REFRESH_MS = 24 * 60 * 60 * 1000; // un même site au plus une fois par jour
@@ -28,18 +29,27 @@ export async function POST(request: NextRequest) {
     } catch {
         return NextResponse.json({ error: 'Requête invalide', code: 'invalid_url' }, { status: 400 });
     }
+    const source = sourceOf(request.headers);
     const host = typeof body.url === 'string' ? hostFor(body.url) : null;
-    if (!host) return NextResponse.json({ error: 'Adresse invalide', code: 'invalid_url' }, { status: 400 });
+    if (!host) {
+        await logAnalysis({ kind: 'site', target: String(body.url ?? '').slice(0, 300), outcome: 'invalid', source });
+        return NextResponse.json({ error: 'Adresse invalide', code: 'invalid_url' }, { status: 400 });
+    }
 
     const existing = await readSite(host);
     if (existing && (isRunning(host) || (existing.status === 'done' && existing.finishedAt
         && Date.now() - new Date(existing.finishedAt).getTime() < SITE_REFRESH_MS))) {
+        await logAnalysis({
+            kind: 'site', target: host, report: host, outcome: 'reused', source,
+            grade: existing.summary?.grade, co2: existing.summary?.avgCo2, bytes: existing.summary?.avgBytes, pages: existing.summary?.pagesMeasured,
+        });
         return NextResponse.json({ host, status: existing.status, reused: true });
     }
     if (rateLimited(request)) {
+        await logAnalysis({ kind: 'site', target: host, report: host, outcome: 'rate_limited', source });
         return NextResponse.json({ error: 'Trop d’analyses de site en peu de temps. Réessayez dans une heure.', code: 'site_rate_limited' }, { status: 429 });
     }
-    const site = await startSiteAnalysis(host);
+    const site = await startSiteAnalysis(host, source);
     return NextResponse.json({ host, status: site.status, reused: false }, { status: 202 });
 }
 

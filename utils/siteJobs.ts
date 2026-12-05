@@ -4,6 +4,7 @@ import { freshResult, saveResult, slugFor } from './reportStore';
 import { discoverPages } from './siteCrawler';
 import { readSite, writeSite } from './siteStore';
 import type { CarbonAnalysisResult, SharedFix, SiteReport, SiteSummary } from './types';
+import { logAnalysis } from './analysisLog';
 
 export const MAX_PAGES = 15;
 const PAGE_REUSE_MS = 24 * 60 * 60 * 1000; // une page mesurée depuis moins de 24 h n'est pas remesurée
@@ -84,7 +85,7 @@ export function summarize(results: CarbonAnalysisResult[], green: boolean): Site
 }
 
 /** Lance l'analyse si elle ne tourne pas déjà. Retourne immédiatement l'état initial. */
-export async function startSiteAnalysis(host: string): Promise<SiteReport> {
+export async function startSiteAnalysis(host: string, source?: string): Promise<SiteReport> {
     const existing = await readSite(host);
     if (running.has(host) && existing) return existing;
     running.add(host);
@@ -100,11 +101,11 @@ export async function startSiteAnalysis(host: string): Promise<SiteReport> {
         summary: existing?.summary,
     };
     await writeSite(site);
-    void run(site).finally(() => running.delete(host));
+    void run(site, source).finally(() => running.delete(host));
     return site;
 }
 
-async function run(site: SiteReport): Promise<void> {
+async function run(site: SiteReport, source?: string): Promise<void> {
     let writes = Promise.resolve();
     const save = () => (writes = writes.then(() => writeSite(site)).catch(() => undefined));
 
@@ -154,4 +155,11 @@ async function run(site: SiteReport): Promise<void> {
     site.finishedAt = new Date().toISOString();
     await save();
     await writes;
+    // Une seule ligne par analyse de site, écrite à la fin avec le résultat.
+    await logAnalysis({
+        at: site.startedAt, kind: 'site', target: site.host, report: site.host, outcome: site.status === 'done' ? 'done' : 'error',
+        grade: site.summary?.grade, co2: site.summary?.avgCo2, bytes: site.summary?.avgBytes, pages: site.summary?.pagesMeasured,
+        error: site.status === 'error' ? site.error : undefined,
+        durationMs: new Date(site.finishedAt).getTime() - new Date(site.startedAt).getTime(), source,
+    });
 }

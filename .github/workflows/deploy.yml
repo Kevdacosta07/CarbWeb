@@ -38,9 +38,17 @@ jobs:
       - name: Write server environment
         env:
           PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
+          ADMIN_CODE_TO: ${{ secrets.ADMIN_CODE_TO }}
+          ADMIN_SESSION_SECRET: ${{ secrets.ADMIN_SESSION_SECRET }}
+          MAIL_HOST: ${{ secrets.MAIL_HOST }}
+          MAIL_PORT: ${{ secrets.MAIL_PORT }}
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASS: ${{ secrets.MAIL_PASS }}
         run: |
           if [ -n "$PAGESPEED_API_KEY" ]; then
-            printf 'PAGESPEED_API_KEY=%s\n' "$PAGESPEED_API_KEY" | ssh -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }} 'umask 077 && cat > /home/docker/carbweb/.env.local'
+            # Accès à /admin et envoi du code par e-mail (créés par scripts/setup-admin.mjs). Sans eux, la connexion reste désactivée.
+            printf 'PAGESPEED_API_KEY=%s\nADMIN_CODE_TO=%s\nADMIN_SESSION_SECRET=%s\nMAIL_HOST=%s\nMAIL_PORT=%s\nMAIL_USER=%s\nMAIL_PASS=%s\n' \
+              "$PAGESPEED_API_KEY" "$ADMIN_CODE_TO" "$ADMIN_SESSION_SECRET" "$MAIL_HOST" "$MAIL_PORT" "$MAIL_USER" "$MAIL_PASS" | ssh -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }} 'umask 077 && cat > /home/docker/carbweb/.env.local'
           else
             echo "::warning::Secret PAGESPEED_API_KEY absent : les analyses échoueront tant qu'il n'est pas défini."
             ssh -o StrictHostKeyChecking=no -i ~/.ssh/id_ed25519 ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }} 'touch /home/docker/carbweb/.env.local'
