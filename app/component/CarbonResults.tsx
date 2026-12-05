@@ -60,7 +60,10 @@ export function CarbonResults({ data }: { data: CarbonAnalysisResult }) {
     // Trois décimales sous 0,1 g, sinon deux pages légères afficheraient la même valeur avant et après corrections.
     const formatGrams = (g: number, d?: number) => nbsp(fg(g, d ?? (g < 0.1 ? 3 : 2), lang));
     const bytes = (b: number) => nbsp(formatBytes(b, lang));
-    const num = (n: number, d = 1) => n.toLocaleString(lang === 'fr' ? 'fr-CH' : lang === 'de' ? 'de-CH' : 'en-GB', { maximumFractionDigits: d });
+    // Node et les navigateurs n'utilisent pas le même séparateur de milliers suisse (' ou ’, espace fine ou insécable) :
+    // on l'uniformise pour que le rendu serveur et le rendu navigateur soient identiques.
+    const num = (n: number, d = 1) => n.toLocaleString(lang === 'fr' ? 'fr-CH' : lang === 'de' ? 'de-CH' : 'en-GB', { maximumFractionDigits: d })
+        .replace(/['\u2019]/g, '\u2019').replace(/[\u00a0\u202f]/g, '\u202f');
     const device = data.strategy === 'mobile' ? ui.analyzer.deviceMobile : ui.analyzer.deviceDesktop;
 
     // 1. Verdict
