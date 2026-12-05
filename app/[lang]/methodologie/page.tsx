@@ -29,6 +29,9 @@ const COEFFICIENTS = [
     { key: 'devices', operational: 0.08, embodied: 0.081, share: 54 },
 ] as const;
 
+// Rang parmi les pages du web associé à chaque note (Sustainable Web Design, CO2.js).
+const TOP_PCT: Record<string, number> = { 'A+': 5, A: 10, B: 20, C: 30, D: 40, E: 50 };
+
 const RATINGS = [
     { grade: 'A+', max: 0.04, color: 'text-emerald-500' },
     { grade: 'A', max: 0.079, color: 'text-emerald-500' },
@@ -51,6 +54,9 @@ const SOURCES = {
         { key: 'greencheck', title: 'Green Web Foundation: Greencheck API v3', url: 'https://developers.thegreenwebfoundation.org/api/greencheck/v3/check-single-domain/' },
         { key: 'almanac', title: 'HTTP Archive: Web Almanac 2024, Page Weight', url: 'https://almanac.httparchive.org/en/2024/page-weight' },
         { key: 'ember', title: 'Ember: electricity data', url: 'https://ember-energy.org/data/' },
+        { key: 'purdue', title: 'Purdue University: Dark mode may not save your phone’s battery life as much as you think (2021)', url: 'https://www.purdue.edu/newsroom/releases/2021/Q3/dark-mode-may-not-save-your-phones-battery-life-as-much-as-you-think,-but-there-are-a-few-silver-linings.html' },
+        { key: 'omdia', title: 'Omdia (via OLED-Info): OLED smartphone display penetration to exceed 60% in 2025', url: 'https://www.oled-info.com/omdia-oled-smartphone-display-penetration-exceed-60-2025' },
+        { key: 'wcag', title: 'W3C: WCAG 2.2, relative luminance', url: 'https://www.w3.org/TR/WCAG22/#dfn-relative-luminance' },
     ],
 } as const;
 
@@ -71,8 +77,11 @@ export default async function MethodologiePage({ params }: Props) {
         { id: 'data-collection', title: t.nav.data, icon: 'chart' },
         { id: 'calculations', title: t.nav.calc, icon: 'calculator' },
         { id: 'rating', title: t.nav.rating, icon: 'tag' },
+        { id: 'read', title: t.nav.read, icon: 'layers' },
         { id: 'score', title: t.nav.score, icon: 'trend' },
+        { id: 'screen', title: t.nav.screen, icon: 'smartphone' },
         { id: 'site', title: t.nav.site, icon: 'folders' },
+        { id: 'updates', title: t.nav.updates, icon: 'clock' },
         { id: 'limitations', title: t.nav.limits, icon: 'alert' },
         { id: 'bibliography', title: t.nav.sources, icon: 'book' },
     ];
@@ -189,15 +198,25 @@ export default async function MethodologiePage({ params }: Props) {
                         <section id="rating" className="scroll-mt-32">
                             <h2 className={h2}><span className="flex items-center justify-center w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 shrink-0"><Icon name="tag" /></span> {t.nav.rating}</h2>
                             <div className={card}>
-                                <p className={`${muted} mb-6`}>{t.ratingText}</p>
+                                <p className={`${muted} mb-4`}>{t.ratingText}</p>
+                                <p className={`${muted} mb-6`}>{t.ratingRank}</p>
                                 <ul className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-3">
                                     {RATINGS.map((r) => (
                                         <li key={r.grade} className="p-4 bg-stone-50 dark:bg-stone-800/50 rounded-2xl border border-stone-100 dark:border-stone-800 text-center">
                                             <div className={`text-3xl font-bold ${r.color}`}>{r.grade}</div>
                                             <div className="text-xs font-mono text-stone-500 mt-1 whitespace-nowrap">{r.grade === 'F' ? '>' : '≤'} {n(r.max)} g</div>
+                                            <div className="text-xs text-stone-500 mt-1">{TOP_PCT[r.grade] ? t.ratingTop.replace('{pct}', String(TOP_PCT[r.grade])) : t.ratingBottom}</div>
                                         </li>
                                     ))}
                                 </ul>
+                            </div>
+                        </section>
+
+                        <section id="read" className="scroll-mt-32">
+                            <h2 className={h2}><span className="flex items-center justify-center w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 shrink-0"><Icon name="layers" /></span> {t.nav.read}</h2>
+                            <div className={card}>
+                                <p className={`${muted} mb-4`}>{t.readIntro}</p>
+                                <ul className={`${muted} text-sm space-y-2 list-disc pl-5`}>{t.readPoints.map((p) => <li key={p}><Rich text={p} lang={lang} /></li>)}</ul>
                             </div>
                         </section>
 
@@ -226,6 +245,28 @@ export default async function MethodologiePage({ params }: Props) {
                             </div>
                         </section>
 
+                        <section id="screen" className="scroll-mt-32">
+                            <h2 className={h2}><span className="flex items-center justify-center w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 shrink-0"><Icon name="smartphone" /></span> {t.nav.screen}</h2>
+                            <div className="space-y-6">
+                                <div className={card}>
+                                    <p className={muted}>{t.screenIntro}</p>
+                                </div>
+                                <div className={card}>
+                                    <h3 className="text-lg font-bold mb-3">{t.screenMeasureTitle}</h3>
+                                    <ul className={`${muted} text-sm space-y-2 list-disc pl-5`}>{t.screenMeasurePoints.map((p) => <li key={p}>{p}</li>)}</ul>
+                                </div>
+                                <div className={card}>
+                                    <h3 className="text-lg font-bold mb-3">{t.screenEstTitle}</h3>
+                                    <p className={`${muted} text-sm mb-4`}>{t.screenEstText}</p>
+                                    <div className="p-4 bg-stone-900 dark:bg-black rounded-xl mb-4 overflow-x-auto">
+                                        <code className="text-emerald-400 font-mono text-sm whitespace-nowrap">{t.screenFormula}</code>
+                                    </div>
+                                    <p className={`${muted} text-sm mb-4`}>{t.screenAvgText}</p>
+                                    <p className={`${muted} text-sm`}>{t.screenLimit}</p>
+                                </div>
+                            </div>
+                        </section>
+
                         <section id="site" className="scroll-mt-32">
                             <h2 className={h2}><span className="flex items-center justify-center w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 shrink-0"><Icon name="folders" /></span> {t.siteTitle}</h2>
                             <div className={card}>
@@ -233,6 +274,14 @@ export default async function MethodologiePage({ params }: Props) {
                                 <ul className={`${muted} text-sm space-y-2 list-disc pl-5 mb-4`}>{t.sitePoints.map((p) => <li key={p}><Rich text={p} lang={lang} /></li>)}</ul>
                                 <p className={`${muted} text-sm mb-4`}><Rich text={t.siteAverage} lang={lang} /></p>
                                 <p className={`${muted} text-sm`}>{t.siteLimit}</p>
+                            </div>
+                        </section>
+
+                        <section id="updates" className="scroll-mt-32">
+                            <h2 className={h2}><span className="flex items-center justify-center w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 shrink-0"><Icon name="clock" /></span> {t.nav.updates}</h2>
+                            <div className={card}>
+                                <p className={`${muted} mb-4`}>{t.updatesIntro}</p>
+                                <ul className={`${muted} text-sm space-y-2 list-disc pl-5`}>{t.updatesPoints.map((p) => <li key={p}>{p}</li>)}</ul>
                             </div>
                         </section>
 
