@@ -10,3 +10,25 @@ export function HelveitLogo({ className }: { className?: string }) {
         </svg>
     );
 }
+
+// Symbole « H » du favicon de helveit.ch, sur une grille de 32.
+const FAVICON_H = 'M4 10H12V15L4 19ZM20 2H28V7L20 11ZM4 22L28 10V30H20V20L12 24V30H4Z';
+
+/** Favicon de Helveit : le « H » blanc sur un carré rouge. */
+export function HelveitFavicon({ className }: { className?: string }) {
+    return (
+        <svg className={className} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <rect width="64" height="64" fill="#f52639" />
+            <path fill="#fff" transform="translate(4 4) scale(1.75)" d={FAVICON_H} />
+        </svg>
+    );
+}
+
+/** Le « H » de Helveit seul, dans la couleur du texte (filigrane). */
+export function HelveitMark({ className }: { className?: string }) {
+    return (
+        <svg className={className} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d={FAVICON_H} />
+        </svg>
+    );
+}

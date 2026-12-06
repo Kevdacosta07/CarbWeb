@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { CarbonResults } from '@/app/component/CarbonResults';
+import { HelveitFavicon, HelveitMark } from '@/app/component/HelveitLogo';
 import type { StoredReport, Strategy } from '@/utils/types';
 import { formatBytes, formatDate, formatGrams, GRADE_TEXT_COLORS } from '@/utils/format';
 import { useLocale } from '@/i18n/LocaleProvider';
@@ -176,12 +177,16 @@ export function ReportView({ report, initialStrategy }: { report: StoredReport; 
                 </section>
             )}
 
-            {/* Appel à l'action */}
-            <section className="rounded-3xl p-8 bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900">
-                <h2 className="text-2xl font-bold mb-2">{t.ctaTitle}</h2>
-                <p className="text-stone-300 dark:text-stone-600 mb-6 max-w-2xl">{t.ctaText}</p>
-                <a href="https://helveit.ch/contact?source=carbweb" className="inline-block px-5 py-3 rounded-xl bg-emerald-500 text-stone-950 font-semibold hover:bg-emerald-400">
+            {/* Appel à l'action : carte aux couleurs de Helveit, avec son favicon et son « H » en filigrane.
+                Le dégradé reste assez foncé sous le texte blanc pour un contraste suffisant. */}
+            <section className="relative overflow-hidden rounded-3xl p-7 sm:p-8 text-white bg-[radial-gradient(120%_140%_at_0%_0%,#e11d2e,#b0111f_55%,#7f0d17)]">
+                <HelveitMark className="pointer-events-none absolute -right-8 -bottom-12 w-56 h-56 text-white/[.14]" />
+                <HelveitFavicon className="relative w-11 h-11 rounded-[10px] shadow-lg shadow-black/25" />
+                <h2 className="relative mt-5 text-2xl font-bold">{t.ctaTitle.replace(/ \?$/, '\u00a0?')}</h2>
+                <p className="relative mt-2 mb-6 max-w-2xl leading-relaxed text-rose-100">{t.ctaText}</p>
+                <a href="https://helveit.ch/contact?source=carbweb" className="group relative inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-[#b0111f] font-semibold hover:bg-rose-50">
                     {t.ctaButton}
+                    <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
                 </a>
             </section>
         </div>
