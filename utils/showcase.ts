@@ -1,6 +1,6 @@
 import { readEmbeds, type EmbedKind } from './embedStore';
 import { readReport } from './reportStore';
-import { readSite } from './siteStore';
+import { readSite, siteIsNewer } from './siteStore';
 
 export interface ShowcaseEntry {
     host: string;
@@ -24,9 +24,12 @@ export async function getShowcase(): Promise<ShowcaseEntry[]> {
     const entries = await Promise.all(embeds.map(async (e): Promise<ShowcaseEntry> => {
         const own = e.slugs.find((s) => bare(s.split('/')[0]) === e.host);
         const slug = own || e.slugs[0];
-        const site = slug.includes('/') ? null : (await readSite(slug))?.summary;
         const report = await readReport(slug);
         const page = report?.latest.mobile ?? report?.latest.desktop;
+        // Même règle que le badge et le widget : la moyenne du site seulement si son analyse est la plus récente,
+        // sinon la dernière mesure de la page. La note affichée ici suit donc chaque nouvelle analyse.
+        const siteReport = slug.includes('/') ? null : await readSite(slug);
+        const site = siteIsNewer(siteReport, page?.analyzedAt) ? siteReport?.summary : undefined;
         return {
             host: e.host,
             slug,
