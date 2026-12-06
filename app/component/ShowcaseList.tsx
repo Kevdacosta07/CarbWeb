@@ -10,9 +10,9 @@ const GRADE_BG: Record<string, string> = {
 
 export function ShowcaseList({ entries, lang, t }: { entries: ShowcaseEntry[]; lang: Locale; t: Dict['showcase'] }) {
     return (
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <ul className="carbweb-glass-glow grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {entries.map((e) => (
-                <li key={e.host} className="rounded-3xl p-6 border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 flex flex-col gap-4">
+                <li key={e.host} className="carbweb-glass-card rounded-3xl p-6 flex flex-col gap-4">
                     <div className="flex items-center gap-4">
                         <div className={`shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center text-xl font-bold text-white ${(e.grade && GRADE_BG[e.grade]) || 'bg-stone-400 dark:bg-stone-700'}`}>{e.grade || '–'}</div>
                         <div className="min-w-0">

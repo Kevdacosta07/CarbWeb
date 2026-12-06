@@ -15,7 +15,7 @@ function Pill({ e, lang, hidden = false }: { e: ShowcaseEntry; lang: Locale; hid
             <Link
                 href={href}
                 tabIndex={hidden ? -1 : undefined}
-                className="flex items-center gap-3 rounded-full border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 pl-2 pr-5 py-2 hover:border-emerald-500/60 transition-colors whitespace-nowrap"
+                className="carbweb-glass-card flex items-center gap-3 rounded-full pl-2 pr-5 py-2 whitespace-nowrap"
             >
                 <SiteFavicon host={e.host} />
                 <span className="font-semibold">{e.host}</span>

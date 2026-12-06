@@ -43,7 +43,7 @@ export default async function SitesPage({ params }: Props) {
                 ) : (
                     <div className="rounded-3xl p-10 border border-dashed border-stone-300 dark:border-stone-700 text-center">
                         <p className="text-lg mb-6">{t.empty}</p>
-                        <Link href={localePath(lang, '/developpeurs')} className="inline-block px-5 py-3 rounded-xl bg-stone-900 text-white dark:bg-white dark:text-stone-900 font-semibold">
+                        <Link href={localePath(lang, '/badge-carbone')} className="inline-block px-5 py-3 rounded-xl bg-stone-900 text-white dark:bg-white dark:text-stone-900 font-semibold">
                             {t.cta}
                         </Link>
                     </div>

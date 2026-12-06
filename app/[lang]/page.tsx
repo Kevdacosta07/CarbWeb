@@ -9,7 +9,6 @@ import { HelveitLogo } from '@/app/component/HelveitLogo';
 import { segmentSplit } from '@/app/component/ReportCharts';
 import { getShowcase } from '@/utils/showcase';
 import { ShowcaseMarquee } from '@/app/component/ShowcaseMarquee';
-import { CopySnippet } from '@/app/component/CopySnippet';
 import { Icon, isIconName } from '@/app/component/Icon';
 
 // Rendue à chaque visite : la liste « Ils utilisent CarbWeb » vient des fichiers du serveur, absents au moment
@@ -103,12 +102,12 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                                 {dict.showcase.homeTitle.slice(0, dict.showcase.homeTitle.length - 'CarbWeb'.length)}<span className="text-emerald-600 dark:text-emerald-400">CarbWeb</span>
                             </h2>
                             <p className="mt-3 text-stone-600 dark:text-stone-400">{dict.showcase.homeText}</p>
-                            <div className="mt-10 -mx-6 md:mx-0">
+                            <div className="carbweb-glass-glow mt-10 -mx-6 md:mx-0 py-4">
                                 <ShowcaseMarquee entries={showcase} lang={lang} />
                             </div>
-                            <div className="mt-10 flex justify-center px-0 sm:px-6">
-                                <CopySnippet code={'<script src="https://carbweb.ch/widget.js" defer></script>'} copyLabel={dict.showcase.copy} copiedLabel={dict.showcase.copied} />
-                            </div>
+                            <Link href={localePath(lang, '/badge-carbone')} className="mt-10 inline-block rounded-full bg-emerald-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-emerald-500">
+                                {dict.showcase.homeBadge}
+                            </Link>
                             <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold">
                                 <Link href={localePath(lang, '/sites')} className="text-emerald-700 dark:text-emerald-400 hover:underline underline-offset-4">{dict.showcase.homeLink}</Link>
                                 <span aria-hidden="true" className="hidden sm:block h-4 w-px bg-stone-300 dark:bg-stone-700" />
