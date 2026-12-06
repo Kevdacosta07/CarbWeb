@@ -37,13 +37,14 @@ export function HomeHero({ dict }: { dict: Dict; lang: Locale }) {
                 {/* Badge Helveit, au-dessus de la feuille */}
                 <a
                     href="https://helveit.ch/?source=carbweb-hero"
-                    className="mb-8 sm:mb-10 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[.06] backdrop-blur-md py-1.5 pl-1.5 pr-4 text-[13px] sm:text-sm text-stone-200 transition-colors hover:border-emerald-400/50 hover:bg-white/10"
+                    className="carbweb-glass mb-8 sm:mb-10 inline-flex h-9 items-center gap-2 sm:gap-2.5 whitespace-nowrap rounded-full py-1.5 pl-1.5 pr-3.5 sm:pr-4 text-[11.5px] sm:text-sm text-stone-100 transition-transform hover:-translate-y-px"
                 >
+                    <span aria-hidden="true" className="carbweb-scan" />
                     <HelveitFavicon className="h-6 w-6 rounded-full" />
                     <span>
                         {dict.ui.nav.byHelveit} <strong className="font-semibold text-white">Helveit</strong>
-                        <span className="mx-1.5 text-stone-500" aria-hidden="true">·</span>
-                        <span className="text-emerald-300">{dict.ui.nav.helveitTag}</span>
+                        <span className="carbweb-led mx-1.5 sm:mx-2.5" aria-hidden="true" />
+                        <span className="font-medium text-white">{dict.ui.nav.helveitTag}</span>
                     </span>
                 </a>
 
@@ -73,7 +74,8 @@ export function HomeHero({ dict }: { dict: Dict; lang: Locale }) {
                 </h1>
                 <p className="mt-5 mb-9 mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-stone-100 [text-shadow:0_1px_10px_rgba(0,0,0,.8)]">{t.intro}</p>
 
-                <div className="w-full max-w-3xl mx-auto rounded-[28px] bg-white/95 dark:bg-stone-950/75 dark:backdrop-blur-md p-3 sm:p-5 border border-white/20 dark:border-white/10 shadow-2xl shadow-black/40 text-stone-900 dark:text-stone-100">
+                {/* Verre dépoli, comme le badge, sans animation */}
+                <div className="carbweb-glass-panel w-full max-w-3xl mx-auto rounded-[28px] p-3 sm:p-5 text-stone-900 dark:text-stone-100">
                     <CarbonAnalyzer />
                 </div>
             </div>

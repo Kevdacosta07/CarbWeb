@@ -101,3 +101,64 @@ html.menu-open .page-layer {
     .page-layer { transition: none; }
     html.menu-open .page-layer { transform: none; }
 }
+
+/* Badge Helveit du hero, style tech : verre dépoli, deux rails lumineux qui filent en sens opposés sur les arêtes
+   du haut et du bas, un balayage de lumière qui traverse le verre, et un voyant vert qui pulse. */
+@keyframes carbweb-rail { from { transform: translateX(-100%); } to { transform: translateX(350%); } }
+@keyframes carbweb-rail-back { from { transform: translateX(350%); } to { transform: translateX(-100%); } }
+@keyframes carbweb-scan { 0% { transform: translateX(-120%) skewX(-20deg); } 45%, 100% { transform: translateX(420%) skewX(-20deg); } }
+@keyframes carbweb-ping { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
+
+.carbweb-glass {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: linear-gradient(135deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04) 60%);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    backdrop-filter: blur(18px) saturate(1.5);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 10px 30px -10px rgba(0, 0, 0, .6);
+}
+.carbweb-glass::before, .carbweb-glass::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 28%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(110, 231, 183, .9) 60%, #fff 90%, transparent);
+    pointer-events: none;
+}
+.carbweb-glass::before { top: 0; animation: carbweb-rail 2.6s linear infinite; }
+.carbweb-glass::after { bottom: 0; background: linear-gradient(270deg, transparent, rgba(110, 231, 183, .9) 60%, #fff 90%, transparent); animation: carbweb-rail-back 2.6s linear -1.3s infinite; }
+.carbweb-scan {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 24%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .16), transparent);
+    animation: carbweb-scan 5s linear infinite;
+    pointer-events: none;
+}
+.carbweb-led { position: relative; display: inline-block; width: 6px; height: 6px; border-radius: 9999px; background: #34d399; vertical-align: middle; }
+.carbweb-led::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: #34d399; animation: carbweb-ping 1.8s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+    .carbweb-glass::before, .carbweb-glass::after, .carbweb-scan { display: none; }
+    .carbweb-led::after { animation: none; opacity: 0; }
+}
+
+/* Même verre dépoli que le badge Helveit, sans animation : cadre de l'analyseur dans le hero.
+   Le site suit le thème du système : verre blanc givré en clair (le contenu de l'analyseur y est sombre),
+   verre sombre identique au badge en sombre. */
+.carbweb-glass-panel {
+    border: 1px solid rgba(255, 255, 255, .55);
+    background: linear-gradient(135deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .86) 60%);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    backdrop-filter: blur(18px) saturate(1.5);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 24px 60px -20px rgba(0, 0, 0, .7);
+}
+@media (prefers-color-scheme: dark) {
+    .carbweb-glass-panel {
+        border-color: rgba(255, 255, 255, .14);
+        background: linear-gradient(135deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04) 60%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 24px 60px -20px rgba(0, 0, 0, .7);
+    }
+}
