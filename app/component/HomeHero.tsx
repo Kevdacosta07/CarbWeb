@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { CarbonAnalyzer } from '@/app/component/CarbonAnalyzer';
+import { HelveitFavicon } from '@/app/component/HelveitLogo';
 import type { Locale } from '@/i18n/config';
 import type { Dict } from '@/i18n/dictionaries/fr';
 
@@ -33,6 +34,19 @@ export function HomeHero({ dict }: { dict: Dict; lang: Locale }) {
             <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(4,7,5,.15),rgba(4,7,5,.55)_38%,rgba(4,7,5,.85)_62%,#040705)]" />
 
             <div className="relative mx-auto max-w-6xl px-5 sm:px-8 pt-24 sm:pt-32 pb-16 sm:pb-24 text-center">
+                {/* Badge Helveit, au-dessus de la feuille */}
+                <a
+                    href="https://helveit.ch/?source=carbweb-hero"
+                    className="mb-8 sm:mb-10 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[.06] backdrop-blur-md py-1.5 pl-1.5 pr-4 text-[13px] sm:text-sm text-stone-200 transition-colors hover:border-emerald-400/50 hover:bg-white/10"
+                >
+                    <HelveitFavicon className="h-6 w-6 rounded-full" />
+                    <span>
+                        {dict.ui.nav.byHelveit} <strong className="font-semibold text-white">Helveit</strong>
+                        <span className="mx-1.5 text-stone-500" aria-hidden="true">·</span>
+                        <span className="text-emerald-300">{dict.ui.nav.helveitTag}</span>
+                    </span>
+                </a>
+
                 {/* Feuille-circuit : le contour se trace, puis les pistes, puis l'énergie y circule */}
                 <div aria-hidden="true" className="relative mx-auto h-48 sm:h-64 w-48 sm:w-64 pointer-events-none select-none">
                     <div className="carbweb-glow absolute inset-[-25%] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,.28),transparent_62%)]" />

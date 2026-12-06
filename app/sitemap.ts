@@ -7,6 +7,7 @@ const PAGES: { path: string; changeFrequency: 'weekly' | 'monthly'; priority: nu
     { path: '/', changeFrequency: 'weekly', priority: 1 },
     { path: '/barometre', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/methodologie', changeFrequency: 'monthly', priority: 0.8 },
+    { path: '/badge-carbone', changeFrequency: 'monthly', priority: 0.7 },
     { path: '/developpeurs', changeFrequency: 'monthly', priority: 0.6 },
     { path: '/sites', changeFrequency: 'weekly', priority: 0.6 },
     { path: '/extension', changeFrequency: 'monthly', priority: 0.6 },

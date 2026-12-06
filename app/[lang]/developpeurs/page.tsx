@@ -50,6 +50,7 @@ export default async function DeveloppeursPage({ params }: Props) {
        alt="CarbWeb – exemple.ch" height="24">
 </a>`}</code>
                     <p className="text-sm text-stone-500 mt-3"><Rich text={t.badgeNote} lang={lang} /></p>
+                    <p className="text-sm font-semibold mt-3"><Rich text={t.badgeGuide} lang={lang} /></p>
                 </section>
 
                 <section className={card} aria-labelledby="analyze">
