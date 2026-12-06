@@ -61,3 +61,25 @@ html {
     from { transform: rotate(-62deg); }
     to { transform: rotate(62deg); }
 }
+
+/* Hero de l'accueil : une feuille dessinée comme un circuit. Le contour se trace, les nervures-pistes suivent,
+   puis des impulsions d'énergie y circulent. Les tracés utilisent pathLength="1". */
+@keyframes carbweb-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes carbweb-pop { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: none; } }
+@keyframes carbweb-flow { from { stroke-dashoffset: .1; } to { stroke-dashoffset: -1.1; } }
+@keyframes carbweb-node { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes carbweb-breathe { 0%, 100% { opacity: .5; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.05); } }
+
+.carbweb-leaf .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: carbweb-draw var(--d, 1.2s) ease-out var(--w, 0s) forwards; }
+.carbweb-leaf .node { transform-box: fill-box; transform-origin: center; opacity: 0;
+    animation: carbweb-pop .35s ease-out var(--w, 0s) forwards, carbweb-node 2.4s ease-in-out calc(var(--w, 0s) + .4s) infinite; }
+.carbweb-leaf .flow { stroke-dasharray: .1 1.2; stroke-dashoffset: .1;
+    animation: carbweb-flow var(--d, 2.4s) linear var(--w, 0s) infinite; }
+.carbweb-glow { animation: carbweb-breathe 6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+    .carbweb-leaf .draw { animation: none; stroke-dashoffset: 0; }
+    .carbweb-leaf .node { animation: none; opacity: 1; }
+    .carbweb-leaf .flow { display: none; }
+    .carbweb-glow { animation: none; }
+}

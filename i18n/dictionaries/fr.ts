@@ -397,10 +397,6 @@ export const fr = {
         titleA: 'Calculez l’empreinte carbone',
         titleB: 'de votre site web',
         intro: 'Entrez une adresse : en 20 secondes, CarbWeb mesure le poids de la page, estime les grammes de CO₂ émis à chaque visite, donne une note de A+ à F et liste les fichiers à corriger pour l’alléger.',
-        heroOver: 'Un site web plus',
-        heroWord: 'LÉGER',
-        heroCaption: 'Baromètre CarbWeb du {date}',
-        heroLink: 'Voir le classement des 26 cantons',
 
         featuresTitle: 'Ce que vous obtenez',
         ecoTitle: 'Et pour aller plus loin : un site éco-responsable',

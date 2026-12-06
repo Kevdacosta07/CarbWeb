@@ -396,10 +396,6 @@ export const en: Dict = {
         titleA: 'Calculate the carbon footprint',
         titleB: 'of your website',
         intro: 'Enter an address: in 20 seconds, CarbWeb measures the page weight, estimates the grams of CO₂ emitted on each visit, gives a rating from A+ to F and lists the files to fix to make it lighter.',
-        heroOver: 'Make your website',
-        heroWord: 'LIGHTER',
-        heroCaption: 'CarbWeb barometer of {date}',
-        heroLink: 'See the ranking of all 26 cantons',
 
         featuresTitle: 'What you get',
         ecoTitle: 'Going further: an eco-friendly website',
