@@ -22,6 +22,19 @@ export function Navigation() {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
+    // Menu ouvert : la page ne défile plus derrière, et Échap le referme.
+    useEffect(() => {
+        if (!isOpen) return;
+        const previous = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setIsOpen(false); };
+        document.addEventListener('keydown', onKey);
+        return () => {
+            document.body.style.overflow = previous;
+            document.removeEventListener('keydown', onKey);
+        };
+    }, [isOpen]);
+
     const navItems: { href: string; path: string; label: string; external?: boolean }[] = [
         { path: '/methodologie', label: t.nav.methodology },
         { path: '/barometre', label: t.nav.barometer },
@@ -83,34 +96,49 @@ export function Navigation() {
                         className="md:hidden p-2 text-stone-900 dark:text-white"
                         aria-label={t.nav.toggleMenu}
                         aria-expanded={isOpen}
+                        aria-controls="menu-mobile"
                     >
-                        <div className="w-6 flex flex-col gap-1.5 items-end">
-                            <span className={`h-0.5 bg-current transition-all duration-300 ${isOpen ? 'w-6 rotate-45 translate-y-2' : 'w-6'}`} />
-                            <span className={`h-0.5 bg-current transition-all duration-300 ${isOpen ? 'opacity-0' : 'w-4'}`} />
-                            <span className={`h-0.5 bg-current transition-all duration-300 ${isOpen ? 'w-6 -rotate-45 -translate-y-2' : 'w-5'}`} />
-                        </div>
+                        {/* Trois traits qui se croisent en douceur : celui du milieu s'efface en glissant */}
+                        <span aria-hidden="true" className="relative block h-5 w-6">
+                            <span className={`absolute right-0 h-0.5 rounded-full bg-current transition-all duration-500 ease-[cubic-bezier(.65,0,.35,1)] ${isOpen ? 'top-[9px] w-6 rotate-45' : 'top-[3px] w-6'}`} />
+                            <span className={`absolute right-0 top-[9px] h-0.5 rounded-full bg-current transition-all duration-300 ease-out ${isOpen ? 'w-0 opacity-0 translate-x-2' : 'w-4 opacity-100'}`} />
+                            <span className={`absolute right-0 h-0.5 rounded-full bg-current transition-all duration-500 ease-[cubic-bezier(.65,0,.35,1)] ${isOpen ? 'top-[9px] w-6 -rotate-45' : 'top-[15px] w-5'}`} />
+                        </span>
                     </button>
                 </div>
             </nav>
 
-            {/* Mobile Menu Overlay */}
-            <div 
-                className={`fixed inset-0 z-40 bg-stone-50 dark:bg-stone-950 transition-transform duration-500 ease-in-out md:hidden ${
-                    isOpen ? 'translate-y-0' : '-translate-y-full'
+            {/* Menu mobile : un voile flou apparaît en fondu, puis les liens sortent du flou l'un après l'autre */}
+            <div
+                id="menu-mobile"
+                aria-hidden={!isOpen}
+                inert={!isOpen}
+                className={`fixed inset-0 z-40 md:hidden bg-stone-50/70 dark:bg-stone-950/70 transition-[opacity,backdrop-filter,-webkit-backdrop-filter] duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
+                    isOpen ? 'opacity-100 backdrop-blur-2xl' : 'pointer-events-none opacity-0 backdrop-blur-none'
                 }`}
             >
                 <div className="flex flex-col items-center justify-center h-full gap-8">
-                    {navItems.map((item) => (
+                    {navItems.map((item, i) => (
                         <Link
                             key={item.label}
                             href={item.href}
                             onClick={() => setIsOpen(false)}
-                            className="text-3xl font-bold text-stone-900 dark:text-white hover:text-emerald-500 transition-colors"
+                            style={{ transitionDelay: isOpen ? `${120 + i * 60}ms` : '0ms' }}
+                            className={`text-3xl font-bold text-stone-900 dark:text-white hover:text-emerald-500 transition-[opacity,transform,filter,color] duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
+                                isOpen ? 'opacity-100 translate-y-0 blur-0' : 'opacity-0 translate-y-3 blur-sm'
+                            }`}
                         >
                             {item.label}
                         </Link>
                     ))}
-                    <LanguageMenu lang={lang} label={t.nav.language} targetFor={targetFor} onNavigate={() => setIsOpen(false)} large />
+                    <div
+                        style={{ transitionDelay: isOpen ? `${120 + navItems.length * 60}ms` : '0ms' }}
+                        className={`transition-[opacity,transform,filter] duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
+                            isOpen ? 'opacity-100 translate-y-0 blur-0' : 'opacity-0 translate-y-3 blur-sm'
+                        }`}
+                    >
+                        <LanguageMenu lang={lang} label={t.nav.language} targetFor={targetFor} onNavigate={() => setIsOpen(false)} large />
+                    </div>
                 </div>
             </div>
         </>
