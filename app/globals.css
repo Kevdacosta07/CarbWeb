@@ -83,3 +83,21 @@ html {
     .carbweb-leaf .flow { display: none; }
     .carbweb-glow { animation: none; }
 }
+
+/* Menu mobile ouvert : la page (barre du haut, contenu, pied de page) se floute, recule un peu et s'efface.
+   On anime filter, transform et opacity, que le navigateur confie au GPU : l'animation reste fluide. */
+.page-layer {
+    transition: filter .5s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1), opacity .5s cubic-bezier(.22,1,.36,1),
+        background-color .3s, border-color .3s, padding .3s; /* les trois dernières : barre du haut au défilement */
+}
+html.menu-open .page-layer {
+    filter: blur(22px);
+    transform: scale(.94);
+    transform-origin: 50% var(--menu-y, 50vh);
+    opacity: .35;
+    will-change: filter, transform, opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+    .page-layer { transition: none; }
+    html.menu-open .page-layer { transform: none; }
+}

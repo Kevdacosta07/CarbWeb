@@ -4,11 +4,13 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLocale } from '@/i18n/LocaleProvider';
+import { HelveitFavicon } from '@/app/component/HelveitLogo';
 import { localeNames, localePath, locales, stripLocale, type Locale } from '@/i18n/config';
 
 export function Navigation() {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const closeButton = useRef<HTMLButtonElement>(null);
     const pathname = usePathname();
     const { lang, t } = useLocale();
     const current = stripLocale(pathname).path;
@@ -27,10 +29,15 @@ export function Navigation() {
         if (!isOpen) return;
         const previous = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
+        // La page recule vers le centre de l'écran, pas vers le milieu du document.
+        document.documentElement.style.setProperty('--menu-y', `${window.scrollY + window.innerHeight / 2}px`);
+        document.documentElement.classList.add('menu-open');
+        closeButton.current?.focus({ preventScroll: true });
         const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setIsOpen(false); };
         document.addEventListener('keydown', onKey);
         return () => {
             document.body.style.overflow = previous;
+            document.documentElement.classList.remove('menu-open');
             document.removeEventListener('keydown', onKey);
         };
     }, [isOpen]);
@@ -51,7 +58,7 @@ export function Navigation() {
     return (
         <>
             <nav 
-                className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+                className={`page-layer fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
                     scrolled 
                         ? 'bg-white/80 dark:bg-stone-950/80 backdrop-blur-md border-b border-stone-200 dark:border-stone-800 py-4' 
                         : 'bg-transparent py-6'
@@ -108,36 +115,73 @@ export function Navigation() {
                 </div>
             </nav>
 
-            {/* Menu mobile : un voile flou apparaît en fondu, puis les liens sortent du flou l'un après l'autre */}
+            {/* Menu mobile plein écran : la page se floute et s'efface, puis le menu sort du flou en glissant un peu depuis la gauche */}
             <div
                 id="menu-mobile"
-                aria-hidden={!isOpen}
+                role="dialog"
+                aria-modal="true"
+                aria-label={t.nav.toggleMenu}
                 inert={!isOpen}
-                className={`fixed inset-0 z-40 md:hidden bg-stone-50/70 dark:bg-stone-950/70 transition-[opacity,backdrop-filter,-webkit-backdrop-filter] duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
-                    isOpen ? 'opacity-100 backdrop-blur-2xl' : 'pointer-events-none opacity-0 backdrop-blur-none'
+                className={`fixed inset-0 z-[60] md:hidden flex flex-col bg-stone-50/60 dark:bg-[#050505]/60 transition-[opacity,visibility] duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
+                    isOpen ? 'visible opacity-100' : 'invisible pointer-events-none opacity-0'
                 }`}
             >
-                <div className="flex flex-col items-center justify-center h-full gap-8">
-                    {navItems.map((item, i) => (
-                        <Link
-                            key={item.label}
-                            href={item.href}
-                            onClick={() => setIsOpen(false)}
-                            style={{ transitionDelay: isOpen ? `${120 + i * 60}ms` : '0ms' }}
-                            className={`text-3xl font-bold text-stone-900 dark:text-white hover:text-emerald-500 transition-[opacity,transform,filter,color] duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
-                                isOpen ? 'opacity-100 translate-y-0 blur-0' : 'opacity-0 translate-y-3 blur-sm'
-                            }`}
-                        >
-                            {item.label}
+                <div
+                    className={`flex h-full flex-col will-change-[transform,filter,opacity] transition-[opacity,transform,filter] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
+                        isOpen ? 'opacity-100 translate-x-0 blur-0 duration-500 delay-[120ms]' : 'opacity-0 -translate-x-5 blur-lg duration-300'
+                    }`}
+                >
+                    <div className="flex items-center justify-between px-6 pt-6 pb-2">
+                        <Link href={localePath(lang, '/')} onClick={() => setIsOpen(false)} className="font-bold text-xl tracking-tight text-stone-900 dark:text-white">
+                            CarbWeb<span className="text-emerald-500">.</span>
                         </Link>
-                    ))}
-                    <div
-                        style={{ transitionDelay: isOpen ? `${120 + navItems.length * 60}ms` : '0ms' }}
-                        className={`transition-[opacity,transform,filter] duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
-                            isOpen ? 'opacity-100 translate-y-0 blur-0' : 'opacity-0 translate-y-3 blur-sm'
-                        }`}
-                    >
-                        <LanguageMenu lang={lang} label={t.nav.language} targetFor={targetFor} onNavigate={() => setIsOpen(false)} large />
+                        <button
+                            ref={closeButton}
+                            type="button"
+                            onClick={() => setIsOpen(false)}
+                            aria-label={t.nav.toggleMenu}
+                            className="grid h-10 w-10 place-items-center rounded-full bg-stone-900/5 dark:bg-white/10 text-stone-900 dark:text-white"
+                        >
+                            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                                <path d="M6 6l12 12M18 6 6 18" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <nav className="flex-1 overflow-y-auto px-6 pt-6">
+                        <ul className="space-y-1">
+                            {navItems.map((item) => (
+                                <li key={item.label}>
+                                    <Link
+                                        href={item.href}
+                                        onClick={() => setIsOpen(false)}
+                                        aria-current={isActive(item.path) ? 'page' : undefined}
+                                        className={`flex items-center gap-4 rounded-2xl py-3 text-xl font-semibold transition-colors ${
+                                            isActive(item.path) ? 'text-emerald-600 dark:text-emerald-400' : 'text-stone-900 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400'
+                                        }`}
+                                    >
+                                        <NavIcon path={item.path} />
+                                        {item.label}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                        <p className="mt-8 mb-3 text-sm font-medium text-stone-500 dark:text-stone-400">{t.nav.language}</p>
+                        <LanguageMenu lang={lang} label={t.nav.language} targetFor={targetFor} onNavigate={() => setIsOpen(false)} alignLeft />
+                    </nav>
+
+                    {/* Mention Helveit, en bas */}
+                    <div className="px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4">
+                        <a
+                            href="https://helveit.ch/?source=carbweb-menu"
+                            className="flex items-center gap-3 rounded-2xl border border-stone-900/10 dark:border-white/10 bg-white/60 dark:bg-white/5 p-3 transition-colors hover:border-emerald-500/50"
+                        >
+                            <HelveitFavicon className="h-10 w-10 shrink-0 rounded-xl" />
+                            <span className="leading-tight">
+                                <span className="block text-xs text-stone-500 dark:text-stone-400">{t.nav.byHelveit} <strong className="font-semibold text-stone-900 dark:text-white">Helveit</strong></span>
+                                <span className="block text-sm font-medium text-emerald-700 dark:text-emerald-400">{t.nav.helveitTag}</span>
+                            </span>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -145,12 +189,28 @@ export function Navigation() {
     );
 }
 
-function LanguageMenu({ lang, label, targetFor, onNavigate, large = false }: {
+/** Icône de chaque lien du menu mobile. */
+function NavIcon({ path }: { path: string }) {
+    const d: Record<string, string> = {
+        '/methodologie': 'M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z',
+        '/barometre': 'M4 20h16M7 16V10M12 16V5M17 16v-4',
+        '/developpeurs': 'M8 7l-5 5 5 5M16 7l5 5-5 5',
+        '/blog': 'M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16zM13.5 6.5l4 4',
+    };
+    return (
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6 shrink-0 opacity-80" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+            <path d={d[path] ?? 'M5 12h14'} />
+        </svg>
+    );
+}
+
+function LanguageMenu({ lang, label, targetFor, onNavigate, large = false, alignLeft = false }: {
     lang: Locale;
     label: string;
     targetFor: (l: Locale) => string;
     onNavigate?: () => void;
     large?: boolean;
+    alignLeft?: boolean;
 }) {
     const [open, setOpen] = useState(false);
     const root = useRef<HTMLDivElement>(null);
@@ -201,7 +261,7 @@ function LanguageMenu({ lang, label, targetFor, onNavigate, large = false }: {
                 <ul
                     aria-label={label}
                     className={`absolute z-50 mt-2 min-w-40 overflow-hidden rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 py-1.5 shadow-lg shadow-stone-900/5 ${
-                        large ? 'left-1/2 -translate-x-1/2' : 'right-0'
+                        large ? 'left-1/2 -translate-x-1/2' : alignLeft ? 'left-0' : 'right-0'
                     }`}
                 >
                     {locales.map((l) => (

@@ -80,8 +80,8 @@ export default async function LangLayout({ children, params }: { children: React
             <body className="bg-stone-50 dark:bg-stone-950 text-stone-900 dark:text-stone-50 antialiased overflow-x-hidden font-sans flex flex-col min-h-screen">
                 <LocaleProvider lang={lang as Locale} t={dict.ui}>
                     <Navigation />
-                    <div className="flex-grow">{children}</div>
-                    <Footer />
+                    <div className="page-layer flex-grow">{children}</div>
+                    <div className="page-layer"><Footer /></div>
                     <SiteWidget />
                 </LocaleProvider>
             </body>

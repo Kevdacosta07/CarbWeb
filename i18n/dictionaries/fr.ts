@@ -22,6 +22,8 @@ export const fr = {
             cta: 'Lancer l’analyse',
             toggleMenu: 'Ouvrir ou fermer le menu',
             language: 'Langue',
+            byHelveit: 'Un projet de',
+            helveitTag: 'Sites web éco-responsables',
         },
         footer: {
             showcase: 'Ils utilisent CarbWeb',

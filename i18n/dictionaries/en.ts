@@ -21,6 +21,8 @@ export const en: Dict = {
             cta: 'Start analysis',
             toggleMenu: 'Open or close the menu',
             language: 'Language',
+            byHelveit: 'A project by',
+            helveitTag: 'Eco-friendly websites',
         },
         footer: {
             showcase: 'Who uses CarbWeb',
