@@ -15,7 +15,7 @@ function median(values: number[]): number {
 }
 
 /**
- * Haut de la page d'accueil : un mot géant (« LÉGER ») derrière un mélèze détouré, sur un sous-bois sombre, puis le
+ * Haut de la page d'accueil : un mot géant (« LÉGER ») derrière un mélèze vert détouré, sur un sous-bois sombre, puis le
  * titre, l'analyseur et les chiffres du dernier baromètre des cantons. Le mot géant est décoratif : le titre de la
  * page reste le H1. Le visuel reste sombre quel que soit le thème choisi.
  */
@@ -44,22 +44,22 @@ export function HomeHero({ dict, lang }: { dict: Dict; lang: Locale }) {
                     alt="" width={1536} height={1024} fetchPriority="high" decoding="async"
                     className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_30%] opacity-80" />
             </picture>
-            {/* Halo doré derrière l'arbre */}
-            <div aria-hidden="true" className="absolute left-1/2 top-[48%] -z-10 h-[70vw] w-[70vw] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(circle,rgba(234,179,8,.26),transparent_60%)]" />
+            {/* Halo vert derrière l'arbre */}
+            <div aria-hidden="true" className="absolute left-1/2 top-[48%] -z-10 h-[70vw] w-[70vw] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(circle,rgba(16,185,129,.24),transparent_60%)]" />
 
             <div aria-hidden="true" className="pointer-events-none select-none absolute inset-x-0 top-[calc(5rem+4vh)] text-center">
-                <p className="text-[11px] sm:text-sm font-medium uppercase tracking-[.6em] sm:tracking-[.9em] text-amber-200 pl-[.9em]">{t.heroOver}</p>
-                <p className="mt-5 sm:mt-10 font-black leading-[.8] tracking-[-.04em] text-[#fff8e1] [text-shadow:0_0_80px_rgba(234,179,8,.25)] whitespace-nowrap" style={{ fontSize: wordSize }}>
+                <p className="text-[11px] sm:text-sm font-medium uppercase tracking-[.6em] sm:tracking-[.9em] text-emerald-200 pl-[.9em]">{t.heroOver}</p>
+                <p className="mt-5 sm:mt-10 font-black leading-[.8] tracking-[-.04em] text-[#ecfdf5] [text-shadow:0_0_80px_rgba(52,211,153,.3)] whitespace-nowrap" style={{ fontSize: wordSize }}>
                     {t.heroWord}
                 </p>
             </div>
 
             {/* Mélèze détouré, devant le mot */}
             <picture>
-                <source type="image/avif" srcSet="/hero/meleze-420.avif 420w, /hero/meleze-720.avif 720w" sizes="(max-width: 640px) 60vw, 460px" />
-                <img src="/hero/meleze-720.webp" srcSet="/hero/meleze-420.webp 420w, /hero/meleze-720.webp 720w" sizes="(max-width: 640px) 60vw, 460px"
+                <source type="image/avif" srcSet="/hero/meleze-vert-420.avif 420w, /hero/meleze-vert-720.avif 720w" sizes="(max-width: 640px) 60vw, 460px" />
+                <img src="/hero/meleze-vert-720.webp" srcSet="/hero/meleze-vert-420.webp 420w, /hero/meleze-vert-720.webp 720w" sizes="(max-width: 640px) 60vw, 460px"
                     alt="" width={720} height={1146} decoding="async"
-                    className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[34%] sm:bottom-[-6%] h-[52%] sm:h-[78%] w-auto max-w-none [filter:drop-shadow(0_0_40px_rgba(234,179,8,.25))]" />
+                    className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[34%] sm:bottom-[-6%] h-[52%] sm:h-[78%] w-auto max-w-none [filter:drop-shadow(0_0_40px_rgba(52,211,153,.22))]" />
             </picture>
             {/* Fondu vers le bas, pour lire le texte */}
             <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[55%] sm:h-[48%] bg-[linear-gradient(transparent,rgba(4,7,5,.85)_60%,#040705)]" />
@@ -69,7 +69,7 @@ export function HomeHero({ dict, lang }: { dict: Dict; lang: Locale }) {
                 <div className="relative isolate">
                     <div aria-hidden="true" className="absolute -inset-x-6 -inset-y-8 -z-10 rounded-[50%] bg-[radial-gradient(closest-side,rgba(4,7,5,.82),rgba(4,7,5,.55)_60%,transparent)] blur-xl" />
                     <h1 className="text-[2rem] sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-balance leading-[1.05] [text-shadow:0_2px_20px_rgba(0,0,0,.6)]">
-                        {t.titleA} <span className="text-amber-300">{t.titleB}</span>
+                        {t.titleA} <span className="text-emerald-300">{t.titleB}</span>
                     </h1>
                     <p className="mt-4 mb-7 mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-stone-100 [text-shadow:0_1px_10px_rgba(0,0,0,.9)]">{t.intro}</p>
                 </div>
@@ -91,7 +91,7 @@ export function HomeHero({ dict, lang }: { dict: Dict; lang: Locale }) {
                         <p className="mt-6 text-sm text-stone-400">
                             {fmt(t.heroCaption, { date: formatDate(edition.date, lang, false) })}
                             {' · '}
-                            <Link href={localePath(lang, '/barometre')} className="text-amber-200 hover:text-amber-100 underline-offset-4 hover:underline">{t.heroLink}</Link>
+                            <Link href={localePath(lang, '/barometre')} className="text-emerald-200 hover:text-emerald-100 underline-offset-4 hover:underline">{t.heroLink}</Link>
                         </p>
                     </>
                 )}

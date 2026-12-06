@@ -90,10 +90,11 @@ export const fr = {
         extension: {
             metaTitle: 'Votre bilan IA | Extension Chrome CarbWeb',
             metaDescription: "L'extension Chrome CarbWeb estime l'énergie et le CO₂ de vos réponses d'IA (ChatGPT, Claude, Gemini) et affiche votre bilan, sans rien envoyer à CarbWeb.",
-            title: 'Votre bilan IA',
+            title: 'Votre bilan IA et web',
             subtitle: 'Statistiques de votre extension Chrome CarbWeb, depuis le {since}. Exportées le {at}.',
             subtitleNoSince: 'Statistiques de votre extension Chrome CarbWeb, exportées le {at}.',
-            privacy: "Ces chiffres viennent de votre navigateur. L'extension les a écrits dans l'adresse de cette page, après le « # » : cette partie n'est jamais envoyée au serveur. CarbWeb ne les reçoit pas et ne les enregistre pas. Ils restent lisibles dans cet onglet jusqu'à sa fermeture.",
+            privacy: "Ces chiffres viennent de votre navigateur. L'extension les a écrits dans l'adresse de cette page, après le « # » : cette partie n'est jamais envoyée au serveur. Pour les pages web, seul le domaine des sites y figure, jamais l'adresse complète. CarbWeb ne les reçoit pas et ne les enregistre pas. Ils restent lisibles dans cet onglet jusqu'à sa fermeture.",
+            co2Ai: 'CO₂ des réponses IA',
             co2: 'CO₂ estimé',
             range: 'Fourchette : {range}',
             energy: 'Énergie',
@@ -136,6 +137,20 @@ export const fr = {
             invalid: "Ce lien de bilan est incomplet ou abîmé. Rouvrez-le depuis l'extension.",
             loading: 'Lecture du bilan...',
             svcGoogle: 'Aperçu IA Google',
+            webTitle: 'Sites consultés',
+            webSince: 'Pages mesurées depuis le {since}.',
+            webPages: 'Pages consultées',
+            webWeight: 'Poids reçu',
+            webPerPage: 'Par page, en moyenne',
+            colSite: 'Site',
+            colPages: 'Pages',
+            colWeight: 'Poids',
+            colPerPage: 'Par page',
+            webSiteMeta: '{n} pages · {weight}',
+            webAll: 'Voir les {n} sites',
+            webLess: 'Voir moins de sites',
+            webNote: "Poids des fichiers reçus par le navigateur, sans les fichiers déjà en cache, converti avec le modèle Sustainable Web Design v4 (0,148 g de CO₂ par Mo). L'hébergement vert n'est pas vérifié : un site hébergé en vert émet jusqu'à 18 % de moins. Les moteurs de recherche ne sont pas comptés. La note est celle d'une page moyenne du site.",
+            webOff: "Activez « Activer la mesure des pages » dans l'extension pour voir ici les sites que vous consultez, leur poids et leur CO₂.",
         },
 
         errors: {
@@ -388,6 +403,9 @@ export const fr = {
         heroLink: 'Voir le classement des 26 cantons',
 
         featuresTitle: 'Ce que vous obtenez',
+        ecoTitle: 'Et pour aller plus loin : un site éco-responsable',
+        ecoText: 'Helveit, l’agence web genevoise qui a créé CarbWeb, réalise des sites éco-responsables : légers, rapides et sobres en énergie, mesurés avec CarbWeb dès la conception.',
+        ecoLink: 'Voir les réalisations de Helveit',
 
         featureGroups: ['Mesurer', 'Corriger', 'Partager'],
         features: [
@@ -409,6 +427,7 @@ export const fr = {
         ],
 
         guideTitle: 'L’empreinte carbone d’un site web, en clair',
+        guideRead: 'Lire',
         guide: [
             {
                 title: 'Qu’est-ce que l’empreinte carbone d’un site web ?',
@@ -461,14 +480,15 @@ export const fr = {
         devTitle: 'Widget, badge et API',
         devText: 'Affichez la note de votre site dans un coin de l’écran ou avec un badge, ou récupérez les rapports en JSON.',
         faqTitle: 'Questions fréquentes',
+        faqAll: 'Voir les {n} questions',
         faqMore: 'Le détail du calcul et ses limites sont expliqués dans la [méthodologie](/methodologie).',
         ctaTitle: 'Votre site est trop lourd ?',
         ctaAccent: 'trop lourd ?',
-        ctaOffers: ['Appliquer les corrections de votre rapport', 'Créer un site léger et rapide', 'Améliorer votre référencement'],
-        ctaAgency: 'Agence web à Genève',
+        ctaOffers: ['Appliquer les corrections de votre rapport', 'Créer un site éco-responsable, léger et rapide', 'Améliorer votre référencement'],
+        ctaAgency: 'Agence web à Genève · sites éco-responsables',
         ctaRating: '{rating} sur Google · {total} avis',
         ctaQuote: 'Devis sous 24 h',
-        ctaText: 'CarbWeb est développé par Helveit, agence web à Genève.',
+        ctaText: 'Helveit, l’agence web genevoise derrière CarbWeb, réalise des sites éco-responsables.',
         ctaButton: 'Parler à Helveit',
     },
 

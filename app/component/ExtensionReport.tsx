@@ -5,7 +5,8 @@ import { useLocale } from '@/i18n/LocaleProvider';
 import { fmt, intlLocale } from '@/i18n/config';
 import { Rich } from '@/i18n/Rich';
 import { AI_MODELS } from '@/utils/aiFootprint';
-import { dailySeries, decodeFragment, mid, midWh, sumTotal, type ExtensionReport as Report, type ServiceId } from '@/utils/extensionReport';
+import { dailySeries, decodeFragment, mid, midWh, sumTotal, webGrade, webGrams, type ExtensionReport as Report, type ServiceId, type WebReport } from '@/utils/extensionReport';
+import { formatBytes } from '@/utils/format';
 
 // Mêmes facteurs que l'onglet « Votre IA » et l'extension (sources dans la méthodologie).
 const CAR_G_PER_KM = 193;
@@ -15,6 +16,10 @@ const SESSION_KEY = 'carbweb-extension-report';
 const SERVICE_NAMES: Record<Exclude<ServiceId, 'google'>, string> = {
     chatgpt: 'ChatGPT', claude: 'Claude', gemini: 'Gemini', mistral: 'Le Chat', perplexity: 'Perplexity', copilot: 'Copilot',
 };
+
+// Couleurs des notes, comme dans l'extension et les rapports CarbWeb.
+const GRADE_COLORS: Record<string, string> = { 'A+': '#059669', A: '#10b981', B: '#14b8a6', C: '#eab308', D: '#f97316', E: '#ef4444', F: '#dc2626' };
+const WEB_SITES_SHOWN = 15;
 
 const card = 'bg-white dark:bg-stone-900 rounded-3xl p-6 border border-stone-200 dark:border-stone-800';
 
@@ -128,7 +133,7 @@ function Filled({ report }: { report: Report }) {
 
             <section className={`${card} grid gap-6 md:grid-cols-[1.2fr_1fr]`} aria-live="polite">
                 <div>
-                    <div className="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">{e.co2}</div>
+                    <div className="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">{e.co2Ai}</div>
                     <div className="mt-1 text-5xl font-bold text-emerald-600 dark:text-emerald-400">{grams(g)}</div>
                     <div className="mt-1 text-sm text-stone-500 dark:text-stone-400">{fmt(e.range, { range: `${grams(total.gMin)} - ${grams(total.gMax)}` })}</div>
                     <dl className="mt-5 grid grid-cols-3 gap-3 text-sm">
@@ -189,6 +194,8 @@ function Filled({ report }: { report: Report }) {
                 {total.guessed > 0 && <p className="mt-3 text-xs text-stone-500 dark:text-stone-400">{fmt(e.guessed, { n: int(total.guessed) })}</p>}
             </section>
 
+            <WebSites web={report.web} grams={grams} int={int} dateLong={dateLong} parseDay={parseDay} />
+
             <section className={card}>
                 <h2 className="text-xl font-bold">{e.avoidedTitle}</h2>
                 <p className="mt-3 text-stone-700 dark:text-stone-300">
@@ -235,5 +242,100 @@ function Filled({ report }: { report: Report }) {
 
             <p className="text-sm leading-relaxed text-stone-500 dark:text-stone-400">{e.privacy}</p>
         </div>
+    );
+}
+
+/** Sites consultés : pages, poids reçu et CO2 de chaque site, du plus lourd au plus léger. */
+function WebSites({ web, grams, int, dateLong, parseDay }: {
+    web: WebReport | null;
+    grams: (g: number) => string;
+    int: (v: number) => string;
+    dateLong: Intl.DateTimeFormat;
+    parseDay: (d: string) => Date;
+}) {
+    const { lang, t } = useLocale();
+    const e = t.extension;
+    const [all, setAll] = useState(false);
+
+    if (!web) {
+        return (
+            <section className={card}>
+                <h2 className="text-xl font-bold">{e.webTitle}</h2>
+                <p className="mt-3 text-stone-700 dark:text-stone-300"><Rich text={e.webOff} lang={lang} /></p>
+            </section>
+        );
+    }
+
+    const g = webGrams(web.bytes);
+    const perPage = web.pages ? g / web.pages : 0;
+    const max = web.sites.length ? web.sites[0].bytes : 0;
+    const shown = all ? web.sites : web.sites.slice(0, WEB_SITES_SHOWN);
+    const avgGrade = webGrade(perPage);
+
+    return (
+        <section className={card}>
+            <h2 className="text-xl font-bold">{e.webTitle}</h2>
+            {web.since && <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">{fmt(e.webSince, { since: dateLong.format(parseDay(web.since)) })}</p>}
+
+            <dl className="mt-5 grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                <div><dt className="text-stone-500 dark:text-stone-400">{e.co2}</dt><dd className="mt-0.5 text-2xl font-bold text-emerald-600 dark:text-emerald-400">{grams(g)}</dd></div>
+                <div><dt className="text-stone-500 dark:text-stone-400">{e.webPages}</dt><dd className="mt-0.5 text-2xl font-semibold">{int(web.pages)}</dd></div>
+                <div><dt className="text-stone-500 dark:text-stone-400">{e.webWeight}</dt><dd className="mt-0.5 text-2xl font-semibold">{formatBytes(web.bytes, lang)}</dd></div>
+                <div>
+                    <dt className="text-stone-500 dark:text-stone-400">{e.webPerPage}</dt>
+                    <dd className="mt-0.5 flex items-center gap-2 text-2xl font-semibold">
+                        {grams(perPage)}
+                        <span className="rounded-md px-1.5 py-0.5 text-xs font-bold text-white" style={{ background: GRADE_COLORS[avgGrade] }}>{avgGrade}</span>
+                    </dd>
+                </div>
+            </dl>
+
+            {web.sites.length > 0 && (
+                <div className="mt-6 overflow-x-auto">
+                    <table className="w-full text-sm">
+                        <thead>
+                            <tr className="text-left text-xs uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                                <th className="py-2 pr-4 font-semibold">{e.colSite}</th>
+                                <th className="hidden sm:table-cell py-2 pr-4 text-right font-semibold">{e.colPages}</th>
+                                <th className="hidden sm:table-cell py-2 pr-4 text-right font-semibold">{e.colWeight}</th>
+                                <th className="py-2 pr-4 text-right font-semibold">{e.colPerPage}</th>
+                                <th className="py-2 text-right font-semibold">{e.colCo2}</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-stone-200 dark:divide-stone-800">
+                            {shown.map((s) => {
+                                const sg = webGrams(s.bytes);
+                                const pp = s.pages ? sg / s.pages : 0;
+                                const gr = webGrade(pp);
+                                return (
+                                    <tr key={s.host}>
+                                        <td className="py-2 pr-4">
+                                            <div className="font-medium break-all">{s.host}</div>
+                                            <div className="sm:hidden text-xs text-stone-500 dark:text-stone-400">{fmt(e.webSiteMeta, { n: int(s.pages), weight: formatBytes(s.bytes, lang) })}</div>
+                                            <div className="mt-1 h-1 max-w-48 overflow-hidden rounded-full bg-stone-100 dark:bg-stone-800">
+                                                <div className="h-full rounded-full bg-emerald-500" style={{ width: `${max ? Math.max(2, (s.bytes / max) * 100) : 0}%` }} />
+                                            </div>
+                                        </td>
+                                        <td className="hidden sm:table-cell py-2 pr-4 text-right tabular-nums">{int(s.pages)}</td>
+                                        <td className="hidden sm:table-cell py-2 pr-4 text-right tabular-nums whitespace-nowrap">{formatBytes(s.bytes, lang)}</td>
+                                        <td className="py-2 pr-4 text-right tabular-nums whitespace-nowrap">
+                                            {grams(pp)}{' '}
+                                            <span className="ml-1 inline-block min-w-7 rounded-md px-1 py-0.5 text-center text-xs font-bold text-white" style={{ background: GRADE_COLORS[gr] }}>{gr}</span>
+                                        </td>
+                                        <td className="py-2 text-right font-semibold tabular-nums whitespace-nowrap">{grams(sg)}</td>
+                                    </tr>
+                                );
+                            })}
+                        </tbody>
+                    </table>
+                </div>
+            )}
+            {web.sites.length > WEB_SITES_SHOWN && (
+                <button type="button" onClick={() => setAll(!all)} className="mt-4 text-sm font-semibold text-emerald-700 hover:underline dark:text-emerald-400">
+                    {all ? e.webLess : fmt(e.webAll, { n: int(web.sites.length) })}
+                </button>
+            )}
+            <p className="mt-4 text-xs leading-relaxed text-stone-500 dark:text-stone-400">{e.webNote}</p>
+        </section>
     );
 }

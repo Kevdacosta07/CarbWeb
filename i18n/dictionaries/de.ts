@@ -89,10 +89,11 @@ export const de: Dict = {
         extension: {
             metaTitle: 'Ihre KI-Bilanz | Chrome-Erweiterung CarbWeb',
             metaDescription: 'Die Chrome-Erweiterung CarbWeb schätzt Energie und CO₂ Ihrer KI-Antworten (ChatGPT, Claude, Gemini) und zeigt Ihre Bilanz, ohne Daten an CarbWeb zu senden.',
-            title: 'Ihre KI-Bilanz',
+            title: 'Ihre KI- und Web-Bilanz',
             subtitle: 'Statistik Ihrer Chrome-Erweiterung CarbWeb seit dem {since}. Exportiert am {at}.',
             subtitleNoSince: 'Statistik Ihrer Chrome-Erweiterung CarbWeb, exportiert am {at}.',
-            privacy: 'Diese Zahlen stammen aus Ihrem Browser. Die Erweiterung hat sie in die Adresse dieser Seite geschrieben, nach dem „#“: Dieser Teil wird nie an den Server gesendet. CarbWeb erhält und speichert sie nicht. Sie bleiben in diesem Tab lesbar, bis Sie ihn schliessen.',
+            privacy: 'Diese Zahlen stammen aus Ihrem Browser. Die Erweiterung hat sie in die Adresse dieser Seite geschrieben, nach dem „#“: Dieser Teil wird nie an den Server gesendet. Bei Webseiten ist nur die Domain jeder Website enthalten, nie die vollständige Adresse. CarbWeb erhält und speichert sie nicht. Sie bleiben in diesem Tab lesbar, bis Sie ihn schliessen.',
+            co2Ai: 'CO₂ der KI-Antworten',
             co2: 'Geschätztes CO₂',
             range: 'Spanne: {range}',
             energy: 'Energie',
@@ -135,6 +136,20 @@ export const de: Dict = {
             invalid: 'Dieser Bilanz-Link ist unvollständig oder beschädigt. Öffnen Sie ihn erneut aus der Erweiterung.',
             loading: 'Bilanz wird gelesen...',
             svcGoogle: 'Google KI-Übersicht',
+            webTitle: 'Besuchte Websites',
+            webSince: 'Seiten gemessen seit dem {since}.',
+            webPages: 'Besuchte Seiten',
+            webWeight: 'Empfangene Daten',
+            webPerPage: 'Pro Seite, im Durchschnitt',
+            colSite: 'Website',
+            colPages: 'Seiten',
+            colWeight: 'Gewicht',
+            colPerPage: 'Pro Seite',
+            webSiteMeta: '{n} Seiten · {weight}',
+            webAll: 'Alle {n} Websites anzeigen',
+            webLess: 'Weniger Websites anzeigen',
+            webNote: 'Gewicht der vom Browser empfangenen Dateien, ohne bereits zwischengespeicherte Dateien, umgerechnet mit dem Modell Sustainable Web Design v4 (0,148 g CO₂ pro MB). Grünes Hosting wird nicht geprüft: Eine grün gehostete Website verursacht bis zu 18 % weniger. Suchmaschinen werden nicht gezählt. Die Note ist die einer durchschnittlichen Seite der Website.',
+            webOff: 'Aktivieren Sie „Messung der Seiten aktivieren“ in der Erweiterung, um hier die besuchten Websites mit Gewicht und CO₂ zu sehen.',
         },
 
         errors: {
@@ -387,6 +402,9 @@ export const de: Dict = {
         heroLink: 'Zur Rangliste der 26 Kantone',
 
         featuresTitle: 'Das erhalten Sie',
+        ecoTitle: 'Noch einen Schritt weiter: eine nachhaltige Website',
+        ecoText: 'Helveit, die Genfer Webagentur, die CarbWeb entwickelt hat, erstellt nachhaltige Websites: leicht, schnell und sparsam im Energieverbrauch, von Anfang an mit CarbWeb gemessen.',
+        ecoLink: 'Projekte von Helveit ansehen',
 
         featureGroups: ['Messen', 'Korrigieren', 'Teilen'],
         features: [
@@ -408,6 +426,7 @@ export const de: Dict = {
         ],
 
         guideTitle: 'Der CO2-Fussabdruck einer Website, einfach erklärt',
+        guideRead: 'Lesen',
         guide: [
             {
                 title: 'Was ist der CO2-Fussabdruck einer Website?',
@@ -460,14 +479,15 @@ export const de: Dict = {
         devTitle: 'Widget, Badge und API',
         devText: 'Zeigen Sie die Note Ihrer Website in einer Bildschirmecke oder mit einem Badge an, oder rufen Sie die Berichte als JSON ab.',
         faqTitle: 'Häufige Fragen',
+        faqAll: 'Alle {n} Fragen anzeigen',
         faqMore: 'Die Details der Berechnung und ihre Grenzen werden in der [Methodik](/methodologie) erklärt.',
         ctaTitle: 'Ist Ihre Website zu schwer?',
         ctaAccent: 'zu schwer?',
-        ctaOffers: ['Die Korrekturen aus Ihrem Bericht umsetzen', 'Eine leichte, schnelle Website erstellen', 'Ihre Sichtbarkeit bei Google verbessern'],
-        ctaAgency: 'Webagentur in Genf',
+        ctaOffers: ['Die Korrekturen aus Ihrem Bericht umsetzen', 'Eine nachhaltige, leichte und schnelle Website erstellen', 'Ihre Sichtbarkeit bei Google verbessern'],
+        ctaAgency: 'Webagentur in Genf · nachhaltige Websites',
         ctaRating: '{rating} bei Google · {total} Bewertungen',
         ctaQuote: 'Offerte innert 24 h',
-        ctaText: 'CarbWeb wird von Helveit entwickelt, einer Webagentur in Genf.',
+        ctaText: 'Helveit, die Genfer Webagentur hinter CarbWeb, erstellt nachhaltige Websites.',
         ctaButton: 'Mit Helveit sprechen',
     },
 

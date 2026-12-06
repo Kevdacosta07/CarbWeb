@@ -14,10 +14,15 @@ export interface ExtensionReport {
     days: Record<string, Partial<Record<ServiceId, Bucket>>>;
     recent: RecentItem[];
     avoided: { total: number; days: Record<string, number> };
+    /** Pages web visitées, si la mesure des pages est activée dans l'extension. */
+    web: WebReport | null;
 }
+export interface WebSite { host: string; pages: number; bytes: number }
+export interface WebReport { since: string | null; pages: number; bytes: number; days: Record<string, { pages: number; bytes: number }>; sites: WebSite[] }
 
 const MAX_DAYS = 400;
 const MAX_RECENT = 50;
+const MAX_SITES = 100;
 const MAX_ENCODED = 2_000_000;
 
 const isService = (s: unknown): s is ServiceId => typeof s === 'string' && (SERVICE_IDS as readonly string[]).includes(s);
@@ -48,6 +53,37 @@ function fromBase64url(s: string): Uint8Array {
     const out = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
     return out;
+}
+
+// Empreinte des pages web, comme l'extension (carbweb-chrome/src/pages.js) : Sustainable Web Design v4, moyenne
+// mondiale, 0,300 kWh par Go x 494 g CO2/kWh. L'hébergement vert n'est pas vérifié.
+export const WEB_G_PER_BYTE = (0.3 * 494) / 1e9;
+const WEB_GRADES: [string, number][] = [['A+', 0.04], ['A', 0.079], ['B', 0.145], ['C', 0.209], ['D', 0.278], ['E', 0.359]];
+export const webGrams = (bytes: number) => bytes * WEB_G_PER_BYTE;
+/** Note A+ à F d'une page, d'après ses grammes de CO2 (seuils Sustainable Web Design v4). */
+export function webGrade(grams: number): string {
+    for (const [g, max] of WEB_GRADES) if (grams <= max) return g;
+    return 'F';
+}
+
+// Domaine seul (lettres, chiffres, points, tirets), comme l'enregistre l'extension.
+const isHost = (h: unknown): h is string => typeof h === 'string' && h.length <= 253 && /^[a-z0-9.-]+$/i.test(h) && h.includes('.');
+
+function parseWeb(v: unknown): WebReport | null {
+    if (!v || typeof v !== 'object') return null;
+    const w = v as Record<string, unknown>;
+    const total = Array.isArray(w.total) ? w.total.map(num) : [0, 0];
+    if (!total[0]) return null;
+    const days: WebReport['days'] = {};
+    if (w.days && typeof w.days === 'object') {
+        for (const [d, x] of Object.entries(w.days)) if (isDay(d) && Array.isArray(x)) days[d] = { pages: num(x[0]), bytes: num(x[1]) };
+    }
+    const sites: WebSite[] = [];
+    if (Array.isArray(w.sites)) {
+        for (const x of w.sites.slice(0, MAX_SITES)) if (Array.isArray(x) && isHost(x[0])) sites.push({ host: x[0].toLowerCase(), pages: num(x[1]), bytes: num(x[2]) });
+    }
+    sites.sort((a, b) => b.bytes - a.bytes);
+    return { since: typeof w.since === 'string' && isDay(w.since) ? w.since : null, pages: total[0], bytes: total[1] || 0, days, sites };
 }
 
 /** Valide et normalise les données décodées : tout ce qui n'est pas attendu est ignoré. */
@@ -85,6 +121,7 @@ export function parseReport(raw: unknown): ExtensionReport | null {
         days,
         recent,
         avoided: { total: num(a.total), days: avoidedDays },
+        web: parseWeb(r.web),
     };
 }
 
